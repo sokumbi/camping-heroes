@@ -1218,7 +1218,10 @@ async function fieldTap(p){
   tiles.sort((a,b)=>a.c-b.c);const t=tiles[0];busy=true;
   if(t.c>0&&await walkTo(pathTo(R,t.x,t.y)))return;faceTo(leaderU,tgt);if(npc)faceTo(npc,leaderU);busy=false;
   await interact(npc?npc.npc:obj.act);return;}
- if(p.sym){busy=true;await encounter(p);return;}
+ const foe=units.find(u=>u.sym&&u.x===p.x&&u.y===p.y);
+ if(foe){if(Math.max(Math.abs(foe.x-leaderU.x),Math.abs(foe.y-leaderU.y))<=2){busy=true;await encounter(foe);return;}
+  let best=null;for(const n of R.values()){const d=Math.abs(n.x-foe.x)+Math.abs(n.y-foe.y);if(!best||d<best.d||(d===best.d&&n.c<best.c))best={d,c:n.c,n};}
+  if(best&&best.c>0){busy=true;const done=await walkTo(pathTo(R,best.n.x,best.n.y));if(!done)busy=false;}return;}
  if(R.has(K(p.x,p.y))&&!(p.x===leaderU.x&&p.y===leaderU.y)){busy=true;const done=await walkTo(pathTo(R,p.x,p.y));if(!done)busy=false;}}
 function say(lines){return new Promise(res=>playDialogue(lines,res,false));}
 function ask(q,opts){return new Promise(res=>{infoEl.innerHTML=`<div class="hint">${q}</div>`;setActs([opts.map((o,i)=>btn(o,i?'gray':'fire',()=>res(i)))]);});}
