@@ -330,7 +330,7 @@ button .sv{margin-right:6px;vertical-align:-3px}
 // ================= 유틸 =================
 let LW=480,LH=300,OX=240;let MW=12,MH=12,OY=78;
 const RS=2;const cv=document.getElementById('cv'),ctx=cv.getContext('2d');cv.width=LW*RS;cv.height=LH*RS;
-const SPR=new Image();SPR.src='sprites.png';const SMAP={"bear_atk":[0,0,153,146],"sebi_skill":[155,0,49,146],"bear":[206,0,98,140,50],"hongi_atk":[306,0,85,115],"bandal_skill":[393,0,73,114],"bandal_atk":[0,148,56,105],"wani_skill":[58,148,79,101],"wani":[139,148,51,100,27],"camper2":[192,148,43,98,24],"fisher":[237,148,56,98,29],"owner":[295,148,54,98,25],"wani_walk":[351,148,52,98],"shop":[405,148,49,96,22],"sol":[456,148,38,96,18],"wani_run":[0,255,54,96],"hongi":[56,255,51,95,27],"sebi":[109,255,47,95,18],"sick":[158,255,39,94,21],"hongi_run":[199,255,72,94],"hongi_walk":[273,255,57,94],"sol_skill":[332,255,50,94],"sol_walk":[384,255,46,93],"sol_atk":[432,255,61,92],"hongi_atk2":[0,353,58,89],"sebi_walk":[60,353,47,88],"sebi_atk":[109,353,86,87],"hongi_shield":[197,353,71,86],"hongi_bbq":[270,353,65,80],"wani_atk":[337,353,59,77],"kid":[398,353,31,76,16],"catfish_atk":[431,353,68,64],"bandal":[0,444,56,62,39],"hongi_ko":[58,444,99,62],"bandal_walk":[159,444,86,61],"catfish":[247,444,88,56,47],"bandal_run":[337,444,90,55],"dog":[429,444,70,50,35],"cat":[0,508,45,48,38],"cat_atk":[47,508,46,47],"piglet":[95,508,64,46,33],"piglet_atk":[161,508,51,45],"snakehead_atk":[214,508,40,45],"snake":[256,508,49,44,17],"bandal_ko":[307,508,93,44],"dog_atk":[402,508,62,44],"raccoon":[0,558,52,42,26],"wani_ko":[54,558,93,42],"snake_atk":[149,558,33,41],"crow":[184,558,48,40,25],"snakehead":[234,558,63,40,18],"squirrel":[299,558,41,40,23],"raccoon_atk":[342,558,52,40],"mole_atk":[396,558,39,39],"otter_atk":[0,602,103,39],"squirrel_atk":[105,602,39,37],"mole":[146,602,44,36,21],"otter":[192,602,50,36,31],"crow_atk":[244,602,30,35],"rat_atk":[276,602,38,33],"rat":[316,602,55,32,25],"sebi_ko":[373,602,90,32],"sol_ko":[0,643,53,30],"drone":[55,643,23,11,12]};
+const SPR=new Image();SPR.src='sprites.png';const SMAP={"bear_atk":[0,0,153,146],"sebi_skill":[155,0,49,146],"bear":[206,0,98,140,50],"hongi_atk":[306,0,85,115],"bandal_skill":[393,0,73,114],"bandal_atk":[0,148,56,105],"wani_skill":[58,148,79,101],"wani":[139,148,51,100,27],"camper2":[192,148,43,98,24],"fisher":[237,148,56,98,29],"owner":[295,148,54,98,25],"wani_walk":[351,148,52,98],"shop":[405,148,49,96,22],"sol":[456,148,38,96,18],"wani_run":[0,255,54,96],"hongi":[56,255,51,95,27],"sebi":[109,255,47,95,18],"sick":[158,255,39,94,21],"hongi_run":[199,255,72,94],"hongi_walk":[273,255,57,94],"sol_skill":[332,255,50,94],"police":[384,255,43,94,22],"ranger":[429,255,45,94,19],"sol_walk":[0,353,46,93],"sol_atk":[48,353,61,92],"mudang":[111,353,51,90,32],"hongi_atk2":[164,353,58,89],"haenyeo":[224,353,52,89,30],"sebi_walk":[278,353,47,88],"sebi_atk":[327,353,86,87],"hongi_shield":[415,353,71,86],"hareubang":[0,448,69,86],"staff":[71,448,45,85,17],"hongi_bbq":[118,448,65,80],"wani_atk":[185,448,59,77],"kid":[246,448,31,76,16],"golem":[279,448,96,74],"tiger":[377,448,100,70],"boarking":[0,536,99,66],"catfish_atk":[101,536,68,64],"owl":[171,536,98,64],"kingcrab":[271,536,95,63],"bandal":[368,536,56,62,39],"hongi_ko":[0,604,99,62],"bandal_walk":[101,604,86,61],"catfish":[189,604,88,56,47],"bandal_run":[279,604,90,55],"goral":[371,604,61,53],"police_ko":[0,668,94,51],"dog":[96,668,70,50,35],"dokkaebi":[168,668,48,49],"hornet":[218,668,58,49],"cat":[278,668,45,48,38],"roe":[325,668,42,48],"cat_atk":[369,668,46,47],"piglet":[417,668,64,46,33],"piglet_atk":[0,721,51,45],"snakehead_atk":[53,721,40,45],"fox":[95,721,65,45],"snake":[162,721,49,44,17],"bandal_ko":[213,721,93,44],"dog_atk":[308,721,62,44],"boar":[372,721,62,43],"trashbag":[436,721,51,43],"wisp":[0,768,33,43],"raccoon":[35,768,52,42,26],"wani_ko":[89,768,93,42],"pony":[184,768,62,42],"snake_atk":[248,768,33,41],"gorani":[283,768,57,41],"crow":[342,768,48,40,25],"snakehead":[392,768,63,40,18],"squirrel":[457,768,41,40,23],"raccoon_atk":[0,813,52,40],"mole_atk":[54,813,39,39],"otter_atk":[95,813,103,39],"squirrel_atk":[200,813,39,37],"mole":[241,813,44,36,21],"otter":[287,813,50,36,31],"magpie":[339,813,54,36],"crow_atk":[395,813,30,35],"badger":[427,813,55,35],"crab":[0,855,58,35],"gull":[60,855,61,35],"pigeon":[123,855,47,35],"starfish":[172,855,50,35],"rat_atk":[224,855,38,33],"rat":[264,855,55,32,25],"sebi_ko":[321,855,90,32],"weasel":[413,855,62,32],"sol_ko":[0,892,53,30],"centipede":[55,892,71,27],"drone":[128,892,23,11,12]};
 const sprOK=()=>SPR.complete&&SPR.naturalWidth>0;
 const $=id=>document.getElementById(id);
 const iso=(x,y,h)=>[OX+(x-y)*16,OY+(x+y)*8-h*8];
@@ -403,7 +403,7 @@ function skFx(s){return s.fx||({shield:'shield',sweep:'sweep',bbq:'aoeheal'}[s.i
 function skKind(s){const f=skFx(s);if(f==='pee')return 'atk';return f==='shield'?'def':(f==='aoeheal'||s.kind==='heal')?'sup':'atk';}
 function makeOffer(hid,lv){const P=G.party[hid];const pool=(SKP[hid]||[]).filter(s=>!knownSkillIds(hid).includes(s.id));if(pool.length<1)return null;
  const R=rng(lv*97+hid.length*13);const a=pool.splice(Math.floor(R()*pool.length),1)[0];const b=pool.length?pool[Math.floor(R()*pool.length)]:null;return [a.id,...(b?[b.id]:[])];}
-const RANK=lv=>lv>=20?'프로캠퍼':lv>=10?'숙련 캠퍼':'초보 캠퍼';
+const RANK=lv=>lv>=25?'전설의 캠퍼':lv>=20?'프로캠퍼':lv>=10?'숙련 캠퍼':'초보 캠퍼';
 
 // ================= 데이터: 장(맵·대사) =================
 const CH=[
@@ -472,6 +472,7 @@ const CH=[
   ['owner','우리 산장 뒤에도 하나 생겼어. 밤마다 그 안에서 곰 울음소리가 들려.'],
   ['L',{sebi:'…그 동굴, 저희가 들어가 보겠습니다.',wani:'동굴? 곰? …가, 가야지 뭐! 우리가 누군데!',hongi:'잠깐, 곰이라고요? 곰이요? …좋아요, 논리적으로 우리가 제일 강하니까 가죠.'}]]},
 {title:'5장 · 산장 뒤 동굴',pal:'cave',hint:'보스 <b>흑화 반달곰</b>! 가스통 폭발과 드론·착화제를 활용하세요.',
+ tev:{2:'police'},
  T:["XXXXCCCCXXXX","XXXCCCCCCXXX","XXCCCCCCCCXX","XCCCCWWCCCCX","XCCCCWWCCCCX","CCCCCCCCCCCX","CCXCCCCCCXCC","CCXCCCCCCXCC","CCCCCCCCCCCC","XCCCCCCCCCCX","XXCCCCCCCCXX","XXXCCCCCCXXX"],
  H:["555533335555","555333333555","553333333355","522222222225","522222222225","222222222225","225222222522","225222222522","111111111111","511111111115","551111111155","555111111555"],
  objs:[{k:'crystal',x:3,y:9},{k:'crystal',x:10,y:5},{k:'crystal',x:2,y:2},{k:'gas',x:4,y:4},{k:'gas',x:7,y:2},{k:'rock',x:8,y:9}],
@@ -490,7 +491,7 @@ const CH=[
   ['hongi','촌스럽, 아니 괜찮네? 논리적으로 아주 적절한 이름이야!'],
   ['N','캠핑히어로즈, 결성!']]},
 ];
-const SPK={N:'',sebi:'서비',wani:'와니',hongi:'홍이',sol:'솔이',owner:'산장 주인',cat:'짬타이거',bear:'흑화 반달곰',bandal:'반달이',
+const SPK={N:'',sebi:'서비',wani:'와니',hongi:'홍이',sol:'솔이',owner:'산장 주인',cat:'짬타이거',bear:'흑화 반달곰',police:'경찰관',bandal:'반달이',
  shop:'매점 사장님',kid:'꼬마 준이',fisher:'낚시꾼 아저씨',sick:'앓는 캠퍼',camper2:'옆 사이트 캠퍼',catfish:'메기 대왕',otter:'수달'};
 const EQ={
  knife:{name:'캠핑 나이프',slot:'wpn',r:1,atk:2,ic:0,desc:'가볍고 손에 익은 기본 칼.'},
@@ -582,6 +583,207 @@ const QDEF={storage:{name:'매점 창고의 들쥐',st:['','매점 왼쪽 뒤 �
  kite:{name:'준이의 연',st:['','계곡 쪽 큰 나무에서 연을 꺼내자','놀이터의 준이에게 돌려주자','완료']},
  bag:{name:'낚시꾼의 가방',st:['','하류 갈대숲에서 가방을 찾자','낚시꾼에게 돌려주자','완료']}};
 
+// ================= 2막: 전국 캠핑장 =================
+// 절차적 전투 맵 (12x12, 아래쪽 3줄은 아군 출발 구역)
+function bmap(seed,o){const R=rng(seed);const W=12,H=12;const g=[];for(let y=0;y<H;y++){g.push([]);for(let x=0;x<W;x++)g[y].push(o.base);}
+ const safe=(x,y)=>y>=9&&x>=2&&x<=9;
+ if(o.cave){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const e=Math.min(x,y,W-1-x,H-1-y);if(e===0&&!(y>=8&&x>=3&&x<=8)&&R()<.8)g[y][x]='X';if(e===1&&R()<.18&&!safe(x,y))g[y][x]='X';}}
+ for(const [t,n,rad] of (o.alt||[]))for(let i=0;i<n;i++){const cx=R()*W,cy=R()*8.5,r=rad*(.7+R()*.6);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.hypot(x-cx,(y-cy)*1.1)<=r&&!safe(x,y)&&g[y][x]!=='X')g[y][x]=t;}
+ if(o.river){const t=o.river;let x0=2+Math.floor(R()*7);for(let y=0;y<H;y++){if(y%3===0)x0+=R()<.5?-1:1;x0=Math.max(1,Math.min(W-3,x0));for(const dx of [0,1])if(g[y][x0+dx]!=='X')g[y][x0+dx]=(y===4||y===9)?(o.bridge||'P'):t;}}
+ if(o.road){const t=o.road;for(let y=0;y<H;y++)for(const x of [5,6])if(g[y][x]!=='X'&&g[y][x]!=='W')g[y][x]=t;for(const x of [1,2,3,4,7,8,9,10])if(g[5][x]!=='X'&&g[5][x]!=='W')g[5][x]=t;}
+ const T=g.map(r=>r.join(''));const objs=[];const occ=new Set();
+ const ok=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!occ.has(x+','+y)&&!safe(x,y)&&g[y][x]!=='X'&&g[y][x]!=='W'&&!(x>=4&&x<=7&&y>=8);
+ for(const [k,n,ex] of (o.objs||[]))for(let i=0;i<n;i++){for(let tr=0;tr<30;tr++){const x=Math.floor(R()*W),y=Math.floor(R()*9.5);if(!ok(x,y))continue;occ.add(x+','+y);objs.push(Object.assign({k,x,y},ex||{}));break;}}
+ const enemies=[];const boss=(o.foes||[]).filter(t=>MON[t]&&MON[t].boss);const rest=(o.foes||[]).filter(t=>!(MON[t]&&MON[t].boss));
+ for(const t of boss){let p=[6,1];for(const [x,y] of [[6,1],[5,1],[6,2],[5,2],[7,1],[4,2]])if(ok(x,y)){p=[x,y];break;}occ.add(p.join(','));enemies.push({t,x:p[0],y:p[1]});}
+ for(const t of rest){const M=MON[t]||{};for(let tr=0;tr<60;tr++){const x=Math.floor(R()*W),y=Math.floor(R()*6.5);if(occ.has(x+','+y)||safe(x,y)||g[y][x]==='X')continue;if(g[y][x]==='W'&&!M.swim&&!M.fly)continue;if(objs.some(b=>b.x===x&&b.y===y))continue;occ.add(x+','+y);enemies.push({t,x,y});break;}}
+ return {T,objs,enemies,spawn:[[4,11],[5,11],[6,11],[7,11],[5,10]]};}
+
+// 캠핑장 필드 맵 공통 틀 (14x14) — 테마 문자 치환
+const FIELD_TPL=["aaaaaaaaaaaaaa","aaaa##aaaa##aa","aa#########aaa","aa#aaa#aa#aaaa","aa#aaa#aa#aaaa","aa##########aa","aaaaa#aaaa#aaa","aaaaa#aaaa#aaa","aa######aa#aaa","aaaaa#aa###aaa","aaa###aaa#aaaa","aaa#aaaaa#aaaa","aaa#aaaaaaaaaa","aaa#aaaaaaaaaa"];
+function fieldT(a,p,mods){const T=FIELD_TPL.map(r=>r.replace(/a/g,a).replace(/#/g,p).split(''));for(const [t,cells] of (mods||[]))for(const [x,y] of cells)if(T[y]&&T[y][x]!=null)T[y][x]=t;return T.map(r=>r.join(''));}
+const fill=(x0,y0,x1,y1)=>{const c=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)c.push([x,y]);return c;};
+
+// 새 NPC: 스프라이트 별칭 + 이름
+const NPCS={ranger:['ranger','관리소 직원 미나'],gw_camper:['camper2','동계 캠퍼'],gw_sick:['sick','덜덜 떠는 캠퍼'],
+ ta_chief:['fisher','어촌계장'],ta_kid:['kid','갯벌 꼬마 하늘이'],ta_camper:['camper2','차박 캠퍼'],
+ staff:['staff','글램핑 매니저'],se_shop:['shop','편의점 사장님'],se_influ:['sick','인플루언서 캠퍼'],
+ mudang:['mudang','무당 할머니'],ji_keeper:['owner','지리산 산지기'],ji_camper:['camper2','백패커'],
+ haenyeo:['haenyeo','해녀 삼춘'],je_kid:['kid','귤밭 꼬마 한결이'],je_camper:['camper2','오름 캠퍼'],
+ sg_owner:['owner','산장 주인'],sg_mudang:['mudang','무당 할머니']};
+for(const k in NPCS)SPK[k]=NPCS[k][1];
+Object.assign(SPK,{police:'경찰관',owl:'흑화 수리부엉이',kingcrab:'대왕 꽃게',golem:'쓰레기 골렘',boarking:'멧돼지 대장',hareubang:'돌하르방',tiger:'산군'});
+
+// 새 몬스터 (기본값 — 아래 공통 난이도 보정이 다시 적용됨)
+const MON2={
+ weasel:{name:'설원 족제비',hp:16,atk:9,def:2,mv:5,r:[1,1],ar:8,ht:22,t:2},
+ gorani:{name:'흑화 고라니',hp:20,atk:10,def:3,mv:5,r:[1,1],ar:8,ht:30,t:2},
+ goral:{name:'산양',hp:24,atk:10,def:5,mv:4,r:[1,1],ar:7,ht:30,fx:'slam',t:2},
+ owl:{name:'흑화 수리부엉이',hp:100,atk:15,def:6,mv:4,r:[1,2],ar:8,ht:44,boss:1,fly:1,t:2},
+ crab:{name:'흑화 꽃게',hp:22,atk:11,def:7,mv:3,r:[1,1],ar:6,ht:20,swim:1,t:3},
+ gull:{name:'갈매기',hp:16,atk:11,def:3,mv:6,r:[1,1],ar:9,ht:34,fly:1,t:3},
+ starfish:{name:'가시 불가사리',hp:26,atk:10,def:5,mv:2,r:[1,2],ar:5,ht:20,fx:'acorn',swim:1,t:3},
+ kingcrab:{name:'대왕 꽃게',hp:120,atk:17,def:9,mv:3,r:[1,1],ar:7,ht:40,boss:1,swim:1,t:3},
+ pigeon:{name:'돌연변이 비둘기',hp:18,atk:12,def:3,mv:6,r:[1,1],ar:9,ht:30,fly:1,t:4},
+ trashbag:{name:'쓰레기봉투 요괴',hp:30,atk:12,def:7,mv:3,r:[1,1],ar:6,ht:26,t:4},
+ magpie:{name:'흑화 까치',hp:20,atk:13,def:4,mv:6,r:[1,2],ar:9,ht:30,fly:1,fx:'acorn',t:4},
+ golem:{name:'쓰레기 골렘',hp:140,atk:19,def:9,mv:3,r:[1,2],ar:7,ht:56,boss:1,fx:'slam',t:4},
+ boar:{name:'멧돼지',hp:34,atk:15,def:6,mv:4,r:[1,1],ar:7,ht:30,t:5},
+ badger:{name:'오소리',hp:28,atk:15,def:6,mv:4,r:[1,1],ar:7,ht:24,t:5},
+ hornet:{name:'장수말벌',hp:18,atk:15,def:3,mv:6,r:[1,1],ar:9,ht:30,fly:1,t:5},
+ boarking:{name:'멧돼지 대장',hp:165,atk:21,def:10,mv:4,r:[1,1],ar:8,ht:44,boss:1,t:5},
+ roe:{name:'흑화 노루',hp:30,atk:16,def:6,mv:6,r:[1,1],ar:9,ht:32,t:6},
+ pony:{name:'제주마',hp:36,atk:17,def:7,mv:6,r:[1,1],ar:9,ht:36,t:6},
+ centipede:{name:'왕지네',hp:30,atk:18,def:7,mv:4,r:[1,1],ar:7,ht:20,t:6},
+ hareubang:{name:'돌하르방',hp:190,atk:22,def:13,mv:2,r:[1,2],ar:9,ht:56,boss:1,fx:'slam',t:6},
+ fox:{name:'구미호',hp:36,atk:19,def:7,mv:5,r:[1,3],ar:9,ht:32,fx:'fireball',t:7},
+ wisp:{name:'도깨비불',hp:24,atk:19,def:5,mv:5,r:[1,3],ar:10,ht:30,fly:1,fx:'fireball',t:7},
+ dokkaebi:{name:'도깨비',hp:44,atk:20,def:9,mv:4,r:[1,1],ar:8,ht:40,fx:'slam',t:7},
+ tiger:{name:'흑화 산군',hp:210,atk:25,def:12,mv:5,r:[1,2],ar:12,ht:60,boss:1,t:7},
+};
+for(const k in MON2){const M=MON2[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}MON[k]=M;}
+
+Object.assign(ITEM,{
+ hotpack:{name:'고급 핫팩 세트',for:'all',def:1,hp:4,desc:'전원 방어 +1 · HP +4 · 강원 정화 보상'},
+ compass:{name:'등대지기 나침반',for:'all',atk:1,hp:4,desc:'전원 공격 +1 · HP +4 · 태안 정화 보상'},
+ powerbank:{name:'대용량 파워뱅크',for:'all',atk:1,def:1,desc:'전원 공격·방어 +1 · 도심 정화 보상'},
+ honeycomb:{name:'지리산 토종꿀',for:'all',hp:8,desc:'전원 HP +8 · 지리산 정화 보상'},
+ stonecharm:{name:'돌하르방 부적',for:'all',atk:1,def:1,hp:4,desc:'전원 공격·방어 +1 · HP +4 · 제주 정화 보상'},
+});
+
+const CAMP2={
+ gangwon:{name:'강원 고랭지 캠핑장',pal:['snowc','snow'],start:[4,12],reward:'hotpack',
+  T:fieldT('S','D',[['I',fill(11,0,13,4)],['B',fill(0,9,1,13)]]),
+  objs:[['cave',0,1,'A'],['cave',6,0,'C',1],['cave',11,1,'B'],['car',4,12,'car'],['fire',9,11,'rest'],['sign',2,13,'sign'],
+   ['tent',3,3],['tent',7,3],['bigtent',7,11,0,0,{w:2,h:2}],['tree',1,0],['tree',3,0],['tree',9,0],['tree',0,4],['tree',13,7],['tree',0,13],['tree',12,12],['rock',12,9],['rock',4,7]],
+  npcs:[['ranger',6,6,1,[['ranger','동계 캠핑 성지에 오신 걸 환영… 아니, 지금은 오시면 안 되는데…'],['ranger','동계 캠퍼들이 저체온증처럼 쓰러져요. 그런데 병원에선 체온이 정상이래요.'],['ranger','왼쪽 설원 동굴엔 하얀 족제비, 오른쪽 얼음 협곡엔 고라니 떼. 그리고 꼭대기 부엉이 바위에선 밤마다 울음소리가…']],
+    [['ranger','부엉이 울음소리가 멈췄어요! 다들 텐트 밖으로 나와서 눈사람 만들어요.']]],
+   ['gw_camper',4,4,1,[['gw_camper','핫팩을 열 개나 붙였는데 손이 덜덜 떨려요… 이건 추위가 아니에요.'],['hongi','핫팩 열 개면 화상 위험이 있어요! 그건 논리적으로 안전 수칙 위반이에요!']],[['gw_camper','이제 핫팩 하나면 충분해요. 이게 동계 캠핑이지!']]],
+   ['gw_sick',8,4,-1,[['gw_sick','으으… 밤에 텐트 밖에서 커다란 눈이 저를 내려다봤어요… 노란 눈이었어요.'],['sol','허브티 드세요. 몸을 녹이면 조금 나아질 거예요.']],[['gw_sick','악몽이 사라졌어요! 오늘은 푹 잘 수 있겠어요.']]]],
+  intro:[['N','강원 고랭지 캠핑장. 눈 덮인 배추밭 너머로 텐트들이 늘어서 있지만, 불 켜진 텐트가 거의 없다.'],['wani','으으, 추워! 드론 배터리가 얼어붙겠어!'],['sebi','추위만이 아니야. 공기에 요기가 섞여 있다. 눈밭은 걷기 힘드니 이동에 주의하자.'],['N','(눈밭·풀숲·진흙은 이동력을 2 쓰고, 오르막은 1을 더 써요)']],
+  battles:{
+   A:{title:'던전 · 설원 족제비 굴',pal:'snowc',hint:'<b>눈밭</b>은 이동 2칸 소모. <b>빙판</b>은 이동이 쉬워요.',map:[101,{base:'S',alt:[['I',2,2],['D',1,2]],objs:[['tree',4,{g:1}],['rock',3],['gas',1]]}],
+    foes:['weasel','weasel','weasel','gorani','gorani','crow'],pre:[['N','눈보라 속, 새하얀 족제비들이 눈밭을 미끄러지듯 달려온다.'],['wani','하얀 족제비… 귀엽잖아? 이빨만 빼면!']],post:[['N','설원 족제비 굴이 정화되었다!']]},
+   B:{title:'던전 · 얼음 협곡',pal:'snowc',hint:'고라니는 빠르고, 산양은 <b>들이받아 밀쳐내요</b>.',map:[102,{base:'S',alt:[['C',2,2]],river:'I',bridge:'D',objs:[['rock',5],['tree',2,{g:1}]]}],
+    foes:['gorani','gorani','goral','goral','weasel','crow'],pre:[['N','얼어붙은 협곡. 송곳니를 드러낸 고라니와 뿔 달린 산양이 길을 막는다.'],['hongi','고라니는 원래 송곳니가 있대. 근데 저건 너무 길잖아! 규격 초과야!']],post:[['N','얼음 협곡이 정화되었다!'],['N','산꼭대기 부엉이 바위에서 날카로운 울음소리가 울려 퍼졌다.']]},
+   C:{title:'보스 · 부엉이 바위',pal:'snowc',boss:1,hint:'보스 <b>흑화 수리부엉이</b>는 날아다녀요. 둘 이상 붙어서 <b>협공</b>하세요!',map:[103,{base:'S',cave:1,alt:[['I',2,2],['C',1,2]],objs:[['crystal',3],['gas',2],['rock',2]]}],
+    foes:['owl','goral','weasel','weasel','gorani','crow'],
+    pre:[['N','부엉이 바위. 거대한 수리부엉이가 노란 눈을 번뜩이며 날개를 펼쳤다.'],['owl','부우우… 부우…!'],['sol','저 눈… 캠퍼들 꿈에 나왔다는 그 노란 눈이에요!'],['sebi','협공으로 몰아붙인다. 혼자 덤비면 튕겨 나갈 거야!']],
+    post:[['N','수리부엉이의 눈빛이 맑아지더니, 녀석은 한 바퀴 크게 돌고 숲으로 날아갔다.'],['N','부엉이가 앉아 있던 바위에는… 사람 머리만 한 거대한 발자국이 찍혀 있었다.'],['hongi','이, 이건 고양이과 발자국이야. 근데 크기가… 논리적으로 고양이일 리가 없어!'],['sebi','…호랑이다.'],['N','강원 고랭지 캠핑장 정화 완료! 보상: 고급 핫팩 세트 (전원 방어 +1 · HP +4)']]}}},
+
+ taean:{name:'태안 해변 캠핑장',pal:['dayc','day'],start:[4,12],reward:'compass',
+  T:fieldT('Y','P',[['W',fill(12,0,13,13)],['M',fill(9,10,11,13)],['G',fill(0,0,3,1)]]),
+  objs:[['cave',0,1,'A'],['cave',6,0,'C',1],['cave',11,1,'B'],['car',4,12,'car'],['fire',7,11,'rest'],['sign',2,13,'sign'],
+   ['tent',3,3,0,0,{c:'#2ab0a0'}],['tent',7,3,0,0,{c:'#f08030'}],['rock',11,6],['rock',11,8],['reed',10,12],['tree',0,4,0,0,{g:1}],['tree',1,0,0,0,{g:1}],['rock',4,7]],
+  npcs:[['ta_chief',8,6,-1,[['ta_chief','갯벌에 꽃게가 바글바글한데, 이놈들이 사람을 물어! 어민들이 바다에 못 나가.'],['ta_chief','왼쪽 갯벌 동굴, 오른쪽 등대 바위. 그리고 위쪽 큰 동굴에선 집채만 한 집게발이 보였다는구먼.']],[['ta_chief','꽃게들이 순해졌어! 오늘 저녁은 꽃게탕이다… 아니, 놓아줘야지 허허.']]],
+   ['ta_kid',3,7,1,[['ta_kid','아저씨들, 갈매기가 제 새우깡을 봉지째 가져갔어요! 원래 한 개씩만 가져가는데!'],['wani','갈매기한테 새우깡 주면 안 돼. 그러니까 버릇이 나빠지지!']],[['ta_kid','갈매기들이 이제 사람을 피해요. 원래 이래야 하는 거래요!']]],
+   ['ta_camper',10,4,-1,[['ta_camper','차박하러 왔는데 밤새 차 문을 똑똑 두드리는 소리가… 아침에 보니 집게 자국이 잔뜩!'],['hongi','차 문을 집게로 두드리는 건 명백한 기물 파손이야!']],[['ta_camper','오늘 밤은 노을 보면서 편하게 차박할 수 있겠어요!']]]],
+  intro:[['N','태안 해변 캠핑장. 끝없는 모래사장과 갯벌, 그런데 파도 소리 사이로 딱딱 집게 부딪치는 소리가 들린다.'],['sol','바다 냄새… 좋긴 한데, 요기도 섞여 있어요.'],['hongi','모래사장은 걷기 힘들어. 이동력 계산 잘해야 해!']],
+  battles:{
+   A:{title:'던전 · 갯벌 꽃게밭',pal:'swamp',hint:'<b>진흙 갯벌</b>은 이동 2칸. 꽃게는 <b>단단해요</b> — 불과 협공으로!',map:[201,{base:'M',alt:[['Y',3,2],['W',2,1.5]],objs:[['rock',4],['reed',3],['gas',1]]}],
+    foes:['crab','crab','crab','gull','gull','starfish'],pre:[['N','물 빠진 갯벌. 붉은 눈의 꽃게들이 집게발을 치켜든다.'],['wani','꽃게는 찜으로 먹는 거지, 싸우는 게 아니잖아!']],post:[['N','갯벌 꽃게밭이 정화되었다!']]},
+   B:{title:'던전 · 갈매기 등대',pal:'day',hint:'갈매기는 <b>날아서</b> 빠르게 다가와요. 불가사리는 가시를 던져요.',map:[202,{base:'Y',alt:[['W',3,2],['P',1,1.5]],objs:[['rock',6],['crate',2],['gas',1]]}],
+    foes:['gull','gull','gull','starfish','starfish','crab'],pre:[['N','낡은 등대 아래. 갈매기 떼가 하늘을 새까맣게 덮었다.'],['sol','새우깡 냄새가 나요… 다 저 녀석들이 가져간 거예요!']],post:[['N','갈매기 등대가 정화되었다!'],['N','위쪽 큰 동굴에서 거대한 집게가 바위를 부수는 소리가 났다.']]},
+   C:{title:'보스 · 대왕 꽃게 소굴',pal:'cave',boss:1,hint:'보스 <b>대왕 꽃게</b>는 방어가 매우 높아요. <b>협공</b>과 가스통 폭발을 노리세요.',map:[203,{base:'C',cave:1,alt:[['W',3,1.6],['Y',1,2]],objs:[['crystal',3],['gas',2],['rock',2]]}],
+    foes:['kingcrab','crab','crab','starfish','gull','gull'],
+    pre:[['N','바닷물이 고인 해식 동굴. 집채만 한 꽃게가 집게발을 부딪쳤다. 딱! 딱!'],['kingcrab','…딱딱딱딱!!'],['hongi','저 껍질은 폴대로는 무리야! 동시에 여러 방향에서 쳐야 해!']],
+    post:[['N','대왕 꽃게의 등껍질에서 보랏빛 연기가 빠져나가고, 녀석은 옆걸음으로 바다로 돌아갔다.'],['N','동굴 벽에는 발톱으로 긁은 거대한 줄무늬 자국이 있었다.'],['wani','또 그 발자국 주인이야? 전국을 돌아다니는 거야?'],['N','태안 해변 캠핑장 정화 완료! 보상: 등대지기 나침반 (전원 공격 +1 · HP +4)']]}}},
+
+ seoul:{name:'도심 글램핑장',pal:['city','cityok'],start:[4,12],reward:'powerbank',
+  T:fieldT('G','K',[['P',fill(6,9,8,10)],['K',fill(0,12,2,13)]]),
+  objs:[['cave',0,1,'A'],['cave',6,0,'C',1],['cave',11,1,'B'],['car',4,12,'car'],['fire',9,11,'rest'],['sign',2,13,'sign'],
+   ['bigtent',3,3,0,0,{w:2,h:2}],['bigtent',7,3,0,0,{w:2,h:2}],['bld',12,6,0,0,{w:2,h:2,wall:'#d8d8e0',roof:'#4a4a6a'}],['trash',11,9],['trash',4,9],['bench',8,7],['bench',3,7],['tree',0,4,0,0,{g:1}],['tree',13,13,0,0,{g:1}]],
+  npcs:[['staff',6,6,1,[['staff','어서 오세요, 도심 속 힐링 글램핑장… 이었는데요.'],['staff','손님들이 쓰레기를 몰래 버리고 가더니, 그 쓰레기들이 밤마다 움직여요! 진짜예요!'],['staff','왼쪽 광장엔 비둘기 떼, 오른쪽 분리수거장엔 쓰레기봉투 요괴. 위쪽 지하 주차장엔 뭔가 거대한 게…']],[['staff','쓰레기가 다 사라졌어요! 앞으로는 분리수거 철저히 할게요!']]],
+   ['se_shop',10,6,-1,[['se_shop','손님들이 다 피곤하다며 에너지 드링크만 사 가요. 근데 마셔도 기운이 안 난대요.']],[['se_shop','오늘은 다들 고기랑 채소를 사 가네요! 캠핑 분위기가 살아났어요.']]],
+   ['se_influ',4,4,1,[['se_influ','라이브 방송 켰는데 화면에 계속 보랏빛 노이즈가… 구독자가 다 나갔어요.'],['sol','저도 유튜버라 그 마음 알아요… 같이 힘내요!']],[['se_influ','방송 복구! 캠핑히어로즈님들 얘기 해도 되죠? 구독자 폭발이에요!']]]],
+  intro:[['N','도심 글램핑장. 빌딩 숲 한가운데 하얀 글램핑 텐트들이 줄지어 있다. 그런데 곳곳에 쓰레기 더미가…'],['hongi','캠핑장에 쓰레기를 버리고 가다니! 이건 명백한 매너 위반이야!'],['sebi','버려진 쓰레기에 요기가 깃든 것 같군. 정리하자.']],
+  battles:{
+   A:{title:'던전 · 비둘기 광장',pal:'city',hint:'비둘기와 까치는 <b>날아다녀요</b>. 까치는 2칸 거리에서도 공격해요.',map:[301,{base:'K',alt:[['G',2,2],['P',1,2]],road:'P',objs:[['bench',3],['trash',3],['tree',2,{g:1}],['gas',1]]}],
+    foes:['pigeon','pigeon','pigeon','magpie','magpie','rat'],pre:[['N','텅 빈 광장. 수백 마리 비둘기가 일제히 고개를 돌렸다.'],['wani','비둘기는 원래 무섭다고! 눈이 빨가면 더 무섭고!']],post:[['N','비둘기 광장이 정화되었다!']]},
+   B:{title:'던전 · 분리수거장',pal:'city',hint:'<b>쓰레기봉투 요괴</b>는 단단해요. 착화제로 태워 버리세요!',map:[302,{base:'K',alt:[['D',2,2],['M',1,1.5]],objs:[['trash',5],['crate',3],['gas',2]]}],
+    foes:['trashbag','trashbag','trashbag','rat','rat','pigeon'],pre:[['N','넘쳐나는 쓰레기 더미가 꿈틀거리며 일어났다.'],['hongi','분리수거를 안 하니까 이렇게 된 거야! 플라스틱은 플라스틱끼리!']],post:[['N','분리수거장이 정화되었다!'],['N','지하 주차장 쪽에서 쿵, 쿵, 무거운 발소리가 울린다.']]},
+   C:{title:'보스 · 지하 주차장',pal:'cave',boss:1,hint:'보스 <b>쓰레기 골렘</b>은 내려찍기로 밀쳐내요. 협공 필수!',map:[303,{base:'K',cave:1,alt:[['D',2,2]],objs:[['car',2],['trash',3],['gas',2],['crate',2]]}],
+    foes:['golem','trashbag','trashbag','magpie','pigeon','rat'],
+    pre:[['N','어두운 지하 주차장. 부서진 캠핑 의자와 쓰레기봉투가 뭉쳐 거인이 되었다.'],['golem','쿠우우우웅…!'],['sol','저기… 제가 예전에 버린 컵라면 용기도 보이는 것 같아요…'],['sebi','그럼 직접 치워야겠군. 간다!']],
+    post:[['N','쓰레기 골렘이 무너져 내리고, 요기가 빠진 쓰레기는 그냥 쓰레기가 되었다.'],['N','일행은 밤새 분리수거를 했다. 홍이가 가장 열심이었다.'],['hongi','종이는 종이, 캔은 캔! 이게 진짜 정화야!'],['N','쓰레기 더미 맨 아래, 호랑이 털 한 움큼이 끼어 있었다.'],['N','도심 글램핑장 정화 완료! 보상: 대용량 파워뱅크 (전원 공격·방어 +1)']]}}},
+
+ jiri:{name:'지리산 캠핑장',pal:['forestc','forest'],start:[4,12],reward:'honeycomb',
+  T:fieldT('B','D',[['G',fill(3,6,9,8)],['W',fill(12,8,13,13)]]),
+  objs:[['cave',0,1,'A'],['cave',6,0,'C',1],['cave',11,1,'B'],['car',4,12,'car'],['fire',7,11,'rest'],['sign',2,13,'sign'],
+   ['tent',4,7,0,0,{c:'#5a8a3a'}],['tent',8,7,0,0,{c:'#c8a030'}],['tree',1,0,0,0,{g:1}],['tree',3,0,0,0,{g:1}],['tree',9,0,0,0,{g:1}],['tree',13,3,0,0,{g:1}],['tree',0,4,0,0,{g:1}],['tree',0,11,0,0,{g:1}],['tree',11,11,0,0,{g:1}],['tree',13,6,0,0,{g:1}],['rock',12,4]],
+  npcs:[['mudang',6,6,1,[['mudang','왔구먼. 바람이 너희가 올 거라고 하더라.'],['mudang','이 땅의 산들은 백두대간으로 이어져 있지. 그 등줄기를 지키던 분이 계셨어. 산의 임금, 산군. 호랑이 수호정령이지.'],['mudang','명당마다 캠핑장이 들어서고, 쓰레기와 소음으로 산의 숨길이 막히자… 그분이 노하셨어. 아니, 아프신 게야.'],['mudang','전국에 던전을 만든 것도, 캠퍼들 정기를 빠는 것도, 너희를 처음 숲에서 길 잃게 한 것도 다 그 때문이지.'],['sebi','…그렇다면 싸워서 이기는 게 아니라, 산군을 낫게 해야겠군요.'],['mudang','그래. 남은 던전을 정화하면 산군의 기운이 약해질 게야. 그때 백두대간 영산으로 가거라.']],
+    [['mudang','지리산이 숨을 쉬는구나. 이제 제주만 남았어. 한라의 돌할아버지가 길을 알려 줄 게야.']]],
+   ['ji_keeper',9,4,-1,[['ji_keeper','멧돼지 떼가 캠핑장을 들쑤시고 다녀. 대장 놈은 트럭만 하다니까.'],['ji_keeper','왼쪽 오소리 굴, 오른쪽 말벌 숲. 위쪽 큰 굴이 대장 놈 소굴이야.']],[['ji_keeper','멧돼지들이 깊은 산으로 돌아갔어. 이제야 등산로를 다시 열 수 있겠구먼.']]],
+   ['ji_camper',3,4,1,[['ji_camper','종주하다 쉬러 왔는데 다리에 힘이 하나도 안 들어가요…'],['bandal','크르릉…'],['ji_camper','어… 곰이 저를 걱정해 주는 건가요?']],[['ji_camper','다시 천왕봉까지 갈 힘이 생겼어요! 감사합니다!']]]],
+  intro:[['N','지리산 캠핑장. 울창한 숲이 하늘을 가린다. 풀숲이 무성해 길을 벗어나면 걷기 힘들다.'],['bandal','크릉! 크르릉!'],['sol','반달이가 신났어요. 고향 같은 곳인가 봐요.'],['sebi','숲이 짙을수록 매복도 쉽다. 길을 따라가자.']],
+  battles:{
+   A:{title:'던전 · 오소리 굴',pal:'forestc',hint:'<b>풀숲</b>은 이동 2칸이지만 방어 +2. 숨어서 싸우세요.',map:[401,{base:'B',alt:[['G',3,2],['D',1,2]],objs:[['tree',6,{g:1}],['rock',3],['gas',1]]}],
+    foes:['badger','badger','badger','hornet','hornet','snake'],pre:[['N','흙냄새 짙은 굴 입구. 오소리들이 이빨을 드러낸다.'],['wani','오소리는 꿀오소리 사촌이지? 겁이 없다던데!']],post:[['N','오소리 굴이 정화되었다!']]},
+   B:{title:'던전 · 말벌 숲',pal:'forestc',hint:'<b>장수말벌</b>은 빠르고 아파요. 착화제 불길로 쫓아내세요!',map:[402,{base:'G',alt:[['B',4,2]],river:'W',objs:[['tree',7,{g:1}],['gas',1]]}],
+    foes:['hornet','hornet','hornet','boar','boar','badger'],pre:[['N','웅웅웅… 거대한 말벌집이 나무마다 매달려 있다.'],['hongi','말벌은 검은색을 공격한대! 내 패딩 네이비인데… 이건 검은색 아니지?!']],post:[['N','말벌 숲이 정화되었다!'],['N','위쪽 굴에서 땅을 울리는 콧김 소리가 들린다.']]},
+   C:{title:'보스 · 멧돼지 대장의 굴',pal:'forestc',boss:1,hint:'보스 <b>멧돼지 대장</b>! 정면 돌격이 강해요. 사방에서 협공하세요.',map:[403,{base:'D',cave:1,alt:[['B',3,2],['M',2,1.5]],objs:[['tree',3,{g:1}],['rock',3],['gas',2]]}],
+    foes:['boarking','boar','boar','badger','hornet','hornet'],
+    pre:[['N','굴 안쪽. 트럭만 한 멧돼지가 앞발로 땅을 긁는다.'],['boarking','꾸에에에엑!!'],['wani','저거 트럭보다 커! 트럭보다!'],['sebi','돌진은 피하고, 옆과 뒤를 잡는다!']],
+    post:[['N','멧돼지 대장이 콧김을 한 번 길게 내쉬더니, 새끼들을 이끌고 깊은 산으로 사라졌다.'],['mudang','잘했다. 산군의 기운이 한결 약해졌어.'],['N','지리산 캠핑장 정화 완료! 보상: 지리산 토종꿀 (전원 HP +8)']]}}},
+
+ jeju:{name:'제주 오름 캠핑장',pal:['windc','wind'],start:[4,12],reward:'stonecharm',
+  T:fieldT('G','A',[['B',fill(0,0,2,2)],['Y',fill(11,10,13,13)],['W',fill(13,0,13,9)]]),
+  objs:[['cave',0,1,'A'],['cave',6,0,'C',1],['cave',11,1,'B'],['car',4,12,'car'],['fire',8,11,'rest'],['sign',2,13,'sign'],
+   ['tent',3,3,0,0,{c:'#f0a020'}],['tent',7,3,0,0,{c:'#3a8ad0'}],['rock',4,7],['rock',8,7],['rock',12,6],['rock',0,6],['tree',0,13,0,0,{g:1}],['tree',12,4,0,0,{g:1}],['reed',10,12],['reed',6,13]],
+  npcs:[['haenyeo',8,6,-1,[['haenyeo','어서 옵서예. 바당도 오름도 요즘 이상허우다.'],['haenyeo','왼쪽 오름엔 노루랑 말들이 사납고, 오른쪽 용암 동굴엔 왕지네가 우글거려요.'],['haenyeo','그리고 위쪽 큰 동굴 앞… 돌하르방이 걸어 다녀요. 우리 섬을 지키던 할아버지가요.']],[['haenyeo','돌하르방이 제자리로 돌아왔수다. 고맙수다, 캠퍼님들!']]],
+   ['je_kid',3,7,1,[['je_kid','귤 따러 가야 하는데 제주마가 길을 막고 안 비켜줘요!'],['wani','말한테 당근 주면 되잖아. …뭐? 당근을 안 먹어? 그럼 귤은?']],[['je_kid','말들이 다시 순해졌어요! 귤 하나 드릴게요!']]],
+   ['je_camper',10,4,-1,[['je_camper','오름 위에서 일출 보려고 캠핑 왔는데, 아침마다 해가 보랏빛이에요…']],[['je_camper','오늘 아침 해는 진짜 주황빛이었어요! 평생 못 잊을 일출이에요.']]]],
+  intro:[['N','제주 오름 캠핑장. 바람이 세차게 불고, 오름 능선 위로 돌담이 이어진다.'],['hongi','바람이 이렇게 세면 텐트 팩을 두 배로 박아야 해. 이건 상식이야.'],['sol','저 멀리… 돌하르방이 움직인 것 같은데요?']],
+  battles:{
+   A:{title:'던전 · 노루 오름',pal:'windc',hint:'노루와 제주마는 <b>이동력 6</b>! 오르막에서 맞서면 유리해요.',map:[501,{base:'G',alt:[['B',3,1.8],['A',1,2]],objs:[['rock',6],['tree',2,{g:1}],['gas',1]]}],
+    foes:['roe','roe','roe','pony','pony','crow'],pre:[['N','오름 비탈. 붉은 눈의 노루와 제주마가 바람을 가르며 달려온다.'],['bandal','크르르…!']],post:[['N','노루 오름이 정화되었다!']]},
+   B:{title:'던전 · 용암 동굴',pal:'cave',hint:'<b>왕지네</b>는 공격력이 높아요. 좁은 통로에서 홍이가 막아 주세요.',map:[502,{base:'C',cave:1,alt:[['X',2,1],['D',1,2]],objs:[['crystal',3],['rock',3],['gas',2]]}],
+    foes:['centipede','centipede','centipede','roe','pony','snake'],pre:[['N','현무암 용암 동굴. 다리가 백 개는 되는 왕지네들이 천장을 기어 다닌다.'],['wani','다리 많은 건 진짜 싫어! 진짜 싫다고!!']],post:[['N','용암 동굴이 정화되었다!'],['N','쿵… 쿵… 돌이 땅을 딛는 소리가 다가온다.']]},
+   C:{title:'보스 · 돌하르방의 길',pal:'windc',boss:1,hint:'보스 <b>돌하르방</b>은 방어가 매우 높아요. 가스통 폭발과 협공으로!',map:[503,{base:'A',alt:[['G',3,2],['B',2,1.5]],objs:[['rock',6],['gas',2]]}],
+    foes:['hareubang','pony','pony','centipede','centipede','roe'],
+    pre:[['N','큰 동굴 앞 돌길. 집채만 한 돌하르방이 두 손을 배에 모은 채 일행을 내려다본다.'],['hareubang','…돌아…가…라… 산군께서… 노하셨…다…'],['sebi','알고 있습니다. 그래서 가는 겁니다. 산군을 낫게 하러!']],
+    post:[['N','돌하르방의 눈에서 보랏빛이 사라졌다. 돌할아버지는 천천히 북쪽을 가리켰다.'],['hareubang','…백두대간… 영산… 산군께서… 기다리신다…'],['N','돌하르방은 다시 돌이 되어, 원래 자리에서 섬을 지키기 시작했다.'],['N','제주 오름 캠핑장 정화 완료! 보상: 돌하르방 부적 (전원 공격·방어 +1 · HP +4)'],['N','전국 지도에 새로운 장소가 나타났다: 백두대간 영산']]}}},
+
+ sangun:{name:'백두대간 영산',pal:['spirit','dawn'],start:[4,12],reward:null,final:1,
+  T:fieldT('R','D',[['C',fill(4,0,9,1)],['X',[[0,0],[13,0],[12,0],[0,1],[13,1]]]]),
+  objs:[['cave',2,1,'A'],['cave',6,0,'C',1],['car',4,12,'car'],['fire',9,11,'rest'],['sign',2,13,'sign'],
+   ['crystal',1,6],['crystal',12,4],['crystal',11,9],['tree',0,4,0,0,{g:1}],['tree',13,7,0,0,{g:1}],['tree',0,13,0,0,{g:1}],['tree',12,12,0,0,{g:1}],['rock',4,7],['rock',9,7]],
+  npcs:[['sg_mudang',6,6,1,[['sg_mudang','왔구나. 여기가 산군의 거처, 백두대간 영산이야.'],['sg_mudang','붉은 땅은 산군의 아픔이 스민 곳이지. 그 위에 서 있으면 기운이 빠져. 오래 머물지 마라.'],['sg_mudang','먼저 도깨비 고개를 넘어야 해. 산군의 문지기들이 지키고 있어.']],[['sg_mudang','산군께서 다시 웃으신다. 너희가 해냈어.']]],
+   ['sg_owner',8,9,-1,[['sg_owner','허허, 자네들. 결국 여기까지 왔구먼. 나도 산장 일 제쳐 두고 따라왔지.'],['sg_owner','산군은 원래 산에서 길 잃은 사람을 마을까지 데려다주던 분이었어. 그걸 잊지 말게.']],[['sg_owner','이제 산에서 길 잃을 일은 없겠구먼. 자네들 같은 캠퍼가 있으니까.']]]],
+  intro:[['N','백두대간 영산. 하늘이 붉게 물들고, 땅에서 보랏빛 요기가 피어오른다.'],['wani','여, 여기가 끝판왕 집이야? 분위기 장난 아닌데?'],['hongi','논리적으로 마지막 던전이 제일 어려워. 장비 점검 철저히!'],['sebi','모두, 여기까지 함께 와 줘서 고마워. 끝내러 가자.'],['N','(붉은 저주받은 땅 위에서는 매 턴 체력이 2씩 줄어요)']],
+  battles:{
+   A:{title:'최종 던전 · 도깨비 고개',pal:'spirit',hint:'<b>저주받은 땅</b>은 매 턴 체력 -2. 구미호와 도깨비불은 멀리서 불을 던져요.',map:[601,{base:'R',alt:[['D',3,1.8],['C',2,1.5]],objs:[['crystal',4],['rock',3],['tree',2,{g:1}],['gas',1]]}],
+    foes:['fox','fox','wisp','wisp','dokkaebi','dokkaebi'],
+    pre:[['N','안개 낀 고갯길. 푸른 도깨비불이 떠다니고, 아홉 꼬리 여우가 웃는다.'],['N','"방망이 맛 좀 볼 테냐!" 도깨비가 길을 막아섰다.'],['sol','전래동화에서만 보던 애들이에요…!']],
+    post:[['N','도깨비들이 방망이를 내려놓고 고개를 숙였다. 구미호는 꼬리를 흔들며 길을 비켰다.'],['N','고개 너머, 거대한 동굴 안에서 산이 울리는 포효가 들려왔다.']]},
+   C:{title:'최종 결전 · 산군',pal:'spirit',boss:1,hint:'최종 보스 <b>흑화 산군</b>! 도깨비불을 불러내요. 둘 이상 붙어서 <b>협공</b>하고 회복을 아끼지 마세요.',map:[603,{base:'C',cave:1,alt:[['R',3,2]],objs:[['crystal',5],['gas',2]]}],
+    foes:['tiger','fox','wisp','wisp','dokkaebi'],tev:{3:'tiger',6:'tiger',9:'tiger'},
+    pre:[['N','영산의 심장. 집채보다 큰 호랑이가 보랏빛 불꽃에 휩싸여 몸을 일으켰다.'],['tiger','어흐으으으응!!!'],['tiger','…인간… 산을… 함부로 쓰고… 버리는… 인간…'],['sebi','맞습니다. 우리가 잘못했어요. 그래서 왔습니다. 당신을 낫게 하려고.'],['tiger','…증명해 보아라!!'],['N','최종 결전! 산군은 도깨비불을 불러내고, 혼자 덤비는 공격은 튕겨 낸다.']],
+    post:[['N','마지막 일격과 함께, 산군을 감싸던 보랏빛 불꽃이 하늘로 흩어졌다.'],['N','붉은 땅이 초록으로 물들고, 영산에 새벽빛이 쏟아졌다.'],['tiger','…오랜만에… 숨이 쉬어지는구나.'],['tiger','인간들이여. 산은 빌려 쓰는 것이다. 왔던 자리는 왔을 때처럼 두고 가거라.'],
+     ['sebi','약속하겠습니다. 흔적을 남기지 않는 캠핑. 우리가 먼저 지키고, 알리겠습니다.'],['wani','쓰레기는 무조건 되가져가기! 내가 방송으로도 할게!'],['sol','그건 제가 할게요. 와니 님은 구독자가 없잖아요.'],['hongi','그리고 불은 꼭 화로대에서! 이건 토론의 여지가 없어!'],['bandal','크르릉♪'],
+     ['tiger','…좋다. 길 잃은 캠퍼가 있거든, 내가 마을까지 데려다주마. 예전처럼.'],['N','산군은 한 번 크게 포효하고, 백두대간 능선을 따라 달려 사라졌다.'],['N','그날 이후, 전국 캠핑장에서 앓던 사람들이 모두 털고 일어났다.']],
+    end:1}}},
+};
+// 월드 지도 노드
+WORLD.length=0;
+WORLD.push({id:'gapyeong',name:'가평 계곡 캠핑장',x:228,y:62,desc:'맑은 계곡 캠핑장. 원인 모를 병에 걸린 캠퍼가 가장 많다.'},
+ {id:'gangwon',name:'강원 고랭지 캠핑장',x:284,y:82,req:'gapyeong',desc:'눈 덮인 동계 캠핑의 성지. 밤마다 노란 눈이 텐트를 내려다본다는 소문.'},
+ {id:'taean',name:'태안 해변 캠핑장',x:182,y:130,req:'gangwon',desc:'갯벌 옆 해변 캠핑장. 집채만 한 꽃게 소문.'},
+ {id:'seoul',name:'도심 글램핑장',x:190,y:96,req:'taean',desc:'빌딩 숲 속 글램핑장. 버려진 쓰레기가 밤마다 움직인다.'},
+ {id:'jiri',name:'지리산 캠핑장',x:224,y:198,req:'seoul',desc:'깊은 숲의 캠핑장. 트럭만 한 멧돼지 목격담.'},
+ {id:'jeju',name:'제주 오름 캠핑장',x:222,y:281,req:'jiri',desc:'바람의 오름. 돌하르방이 걸어 다닌다는 소문.'},
+ {id:'sangun',name:'백두대간 영산',x:268,y:40,req:'jeju',hidden:1,desc:'산군의 거처. 모든 이야기가 끝나는 곳.'});
+function wOpen(w){return !w.req||!!G.flags[w.req+'_clean'];}
+function wShow(w){return !w.hidden||wOpen(w);}
+
+// CAMP 등록
+function buildCamp(id,D){const O=D.objs.map(([k,x,y,act,boss,ex])=>{const o=Object.assign({k,x,y},ex||{});if(act){o.act=(k==='cave')?'cv_'+id+'_'+act:act==='car'||act==='rest'||act==='sign'?(act==='sign'?'sg_'+id:act):act;}if(boss)o.boss=1;return o;});
+ const C={name:D.name,key:id,pal:()=>G.flags[id+'_clean']?D.pal[1]:D.pal[0],start:D.start,T:D.T,objs:O,npcs:D.npcs.map(([nid,x,y,face])=>({id:nid,x,y,face})),intro:D.intro,battles:{}};
+ for(const b in D.battles){const B=D.battles[b];const M=bmap(B.map[0],Object.assign({},B.map[1],{foes:B.foes}));
+  C.battles[b]=Object.assign({title:B.title,pal:B.pal,hint:B.hint,pre:B.pre,post:B.post,tev:B.tev,end:B.end},M,{onWin:()=>{G.flags[id+'_'+b]=1;if(B.boss){G.flags[id+'_clean']=1;if(D.reward&&!G.gear.includes(D.reward))G.gear.push(D.reward);}}});}
+ CAMP[id]=C;}
+for(const id in CAMP2)buildCamp(id,CAMP2[id]);
+
 // ================= 상태 =================
 let G=null;            // 저장되는 진행 데이터
 let scene='title';     // title, select, story, battle, end
@@ -592,7 +794,9 @@ let soundOn=true,view='iso',fogOn=false,zoom=1,panX=0,panY=0;
 // ================= 지도 =================
 const terr=document.createElement('canvas');terr.width=LW*RS;terr.height=LH*RS;
 function setLogical(w,h){if(w===LW&&h===LH)return;LW=w;LH=h;cv.width=LW*RS;cv.height=LH*RS;terr.width=LW*RS;terr.height=LH*RS;}
-const TOP={A:'#d8c08a',G:'#6f9436',B:'#5c8a2e',D:'#a5845a',M:'#5e4a32',P:'#a06c3a',C:'#4c4460',X:'#5a5068',W:'#2b5f7c'};
+const TOP={A:'#d8c08a',G:'#6f9436',B:'#5c8a2e',D:'#a5845a',M:'#5e4a32',P:'#a06c3a',C:'#4c4460',X:'#5a5068',W:'#2b5f7c',S:'#e6eef6',I:'#9ccfe6',Y:'#e4cf96',K:'#56565e',R:'#6a2a3a'};
+const TCOST={B:2,M:2,S:2,Y:2};const TNAME={G:'풀밭',B:'풀숲 (이동 2 · 방어 +2)',D:'흙길',M:'진흙 (이동 2)',P:'나무 데크',A:'모래',C:'동굴 바닥',W:'물',S:'눈밭 (이동 2)',I:'빙판',Y:'모래사장 (이동 2)',K:'아스팔트',R:'저주받은 땅 (매 턴 -2)'};
+function moveCost(u,x,y,fromH){if(u.fly)return 1;const T=ter[y][x];let c=T.t==='W'?1:(TCOST[T.t]||1);if(T.h>fromH)c+=1;return c;}
 function loadMap(C){
  view='iso';MH=C.T.length;MW=C.T[0].length;ter=[];let mh=1;for(const r of (C.H||[]))for(const ch of r)mh=Math.max(mh,+ch);
  setLogical(Math.max(480,(MW+MH)*16+48),Math.max(300,(MW+MH)*8+mh*8+80));OX=Math.round(LW/2+(MH-MW)*8);OY=40+mh*8+Math.max(0,Math.round((LH-((MW+MH)*8+mh*8+80))/2));
@@ -652,7 +856,7 @@ function bricks(c,sx,sy,sd,face,col){
 function tileTop(x,y){const T=ter[y][x];return T.t==='W'?-0.5:T.h;}
 function drawTile(c,x,y){
  const T=ter[y][x],R=rng(x*97+y*131+7+curPal.length);const th=tileTop(x,y);const [sx,sy]=iso(x,y,th);const sd=(th+1.8)*8;
- const stone=T.t==='C'||T.t==='X';const side=stone?'#3e3850':T.t==='W'?'#1d4256':T.t==='P'?'#5a3a1e':'#6e5a46';
+ const stone=T.t==='C'||T.t==='X';const side=stone?'#3e3850':T.t==='W'?'#1d4256':T.t==='P'?'#5a3a1e':T.t==='S'||T.t==='I'?'#8a9aae':T.t==='K'?'#3a3a40':T.t==='R'?'#3a1420':T.t==='Y'?'#a88a5a':'#6e5a46';
  poly(c,[[sx-16,sy+8],[sx,sy+16],[sx,sy+16+sd],[sx-16,sy+8+sd]],shade(side,.9));
  poly(c,[[sx,sy+16],[sx+16,sy+8],[sx+16,sy+8+sd],[sx,sy+16+sd]],shade(side,.66));
  if(stone){bricks(c,sx,sy,sd,-1,'rgba(10,6,20,.5)');bricks(c,sx,sy,sd,1,'rgba(10,6,20,.5)');}
@@ -668,10 +872,15 @@ function drawTile(c,x,y){
  }else if(T.t==='P'){for(let k=1;k<5;k++){const a=lerp([sx-16,sy+8],[sx,sy],k/5),b=lerp([sx,sy+16],[sx+16,sy+8],k/5);line(c,a[0],a[1],b[0],b[1],'#6a4220');}}
  else if(stone){const cols=T.t==='C'?['#5c5274','#3a3248','#6a3a8a']:['#6a607a','#48405a'];for(let i=0;i<20;i++){const [a,b]=pt();rect(c,a,b,1,1,cols[i%cols.length]);}
   if(T.t==='C'&&R()<.3){const [a,b]=pt();rect(c,a,b,2,1,'#b070ff');}}
+ else if(T.t==='S'){for(let i=0;i<16;i++){const [a,b]=pt();rect(c,a,b,1+(R()<.4?1:0),1,R()<.5?'#ffffff':'#c8d6e6');}}
+ else if(T.t==='I'){for(let i=0;i<4;i++){const [a,b]=pt();line(c,a-4,b+2,a+4,b-2,'rgba(255,255,255,.55)');}}
+ else if(T.t==='Y'){for(let i=0;i<22;i++){const [a,b]=pt();rect(c,a,b,1,1,['#f4e2b0','#c8b078','#fff2cc'][i%3]);}if(R()<.15){const [a,b]=pt();rect(c,a,b,2,1,'#f0a0a0');}}
+ else if(T.t==='K'){for(let i=0;i<14;i++){const [a,b]=pt();rect(c,a,b,1,1,R()<.5?'#6a6a72':'#46464c');}if((x+y)%4===0)line(c,sx-6,sy+5,sx+6,sy+11,'#e8d24a');}
+ else if(T.t==='R'){for(let i=0;i<16;i++){const [a,b]=pt();rect(c,a,b,1+(R()<.3?1:0),1,['#8a3a4a','#4a1828','#b04a6a'][i%3]);}if(R()<.3){const [a,b]=pt();rect(c,a,b,2,1,'#ff5a8a');}}
  else{for(let i=0;i<10;i++){const [a,b]=pt();rect(c,a,b,2+Math.round(R()*2),1,R()<.5?'#3a7896':'#22506a');}}
 }
 function prerender(){const c=terr.getContext('2d');c.setTransform(RS,0,0,RS,0,0);
- const bg={day:['#1a2a12','#060a05'],dusk:['#2a1a10','#080504'],eve:['#141420','#050508'],cave:['#140c1c','#030205'],cursed:['#1a1424','#06040a'],swamp:['#14200f','#040804']}[curPal];
+ const bg={day:['#1a2a12','#060a05'],dusk:['#2a1a10','#080504'],eve:['#141420','#050508'],cave:['#140c1c','#030205'],cursed:['#1a1424','#06040a'],swamp:['#14200f','#040804'],snow:['#4a5a6e','#1a2230'],snowc:['#2a2a40','#0c0c18'],dayc:['#1e2030','#0a0a12'],city:['#141430','#05050e'],cityok:['#20304a','#0a1020'],forest:['#10220e','#040a04'],forestc:['#16141e','#050408'],wind:['#1e3a4a','#0a1a24'],windc:['#1e1a2e','#08060e'],spirit:['#2a0a18','#080206'],dawn:['#3a2a3a','#140a14']}[curPal]||['#1a2a12','#060a05'];
  const g=c.createLinearGradient(0,0,0,LH);g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);c.fillStyle=g;c.fillRect(0,0,LW,LH);
  const R=rng(42);for(let i=0;i<70;i++){const x=R()*LW,y=10+R()*70;circ(c,x,y,8+R()*14,curPal==='cave'||curPal==='cursed'?(R()<.5?'#1c1226':'#24182e'):(R()<.5?'#1e2a12':'#28351a'));}
  for(let d=0;d<=MW+MH-2;d++)for(let x=0;x<MW;x++){const y=d-x;if(y>=0&&y<MH)drawTile(c,x,y);}
@@ -889,8 +1098,9 @@ function portrait(cnv,id,full){const c=cnv.getContext('2d');c.setTransform(1,0,0
  else if(id==='bear')c.drawImage(spr,24,6,56,56,0,0,cnv.width,cnv.height);
  else c.drawImage(spr,26,40,32,32,0,0,cnv.width,cnv.height);}
 const spriteKey=u=>u.hid||u.type;
-const SCALE={catfish:1.5,bear:1.15};
-const baseFace=k=>(MON[k]||k==='owner')?-1:1;
+const SCALE={catfish:1.5,bear:1.15,owl:1.25,kingcrab:1.5,golem:1.45,boarking:1.4,hareubang:1.35,tiger:1.6,pony:1.1};
+const SAL={};for(const k in NPCS){SAL[k]=NPCS[k][0];if(SMAP[NPCS[k][0]])SMAP[k]=SMAP[NPCS[k][0]];}
+const baseFace=k=>{k=SAL[k]||k;return (MON[k]||k==='owner')?-1:1;};
 const tmpc=document.createElement('canvas'),tmx=tmpc.getContext('2d');
 const AFB={sweep:'atk',bbq:'skill',shield:'skill',skill2:'skill'};
 function animKey(u,key,t){const a=u.anim;if(!a)return null;const ph=Math.floor(t*(a==='run'?9:6.5)+u.id*.37)%2;
@@ -910,7 +1120,7 @@ function blitSprite(c,u,px,py,t){const key=spriteKey(u);if(!SMAP[key]||!sprOK())
  else if(a==='hurt'){rot-=ak?.05:.22;if(mon&&!ak){sxk=.86;syk=1.12;}}
  else if(a==='ko'&&!ak){const s2=DSf(key)/RS;c.save();c.translate(px,py);c.imageSmoothingEnabled=false;
   if(mon){c.scale(f*s2,-s2);c.drawImage(img,ix,iy,w,h,-w/2,0,w,h);}else{c.scale(f*s2,s2);c.rotate(-Math.PI/2);c.drawImage(img,ix,iy,w,h,0,-h/2,w,h);}c.restore();return true;}
- const fly=key==='crow'?-10+Math.sin(t*4+u.id)*2:0;
+ const fly=(key==='crow'||(MON[key]&&MON[key].fly&&!u.dead))?-10+Math.sin(t*4+u.id)*2:0;
  const DS=DSf(key);c.save();c.translate(px,py+fly);c.rotate(rot*f);c.scale(f*DS/RS*sxk,breathe*DS/RS*syk);c.imageSmoothingEnabled=false;
  const y0=-h+(lift+bob)*RS;if(look&&look.gear)drawEqIcon(c,look.gear,-w*.32,y0+h*.55,22,-.2);
  c.drawImage(img,ix,iy,w,h,-w/2,y0,w,h);
@@ -931,10 +1141,10 @@ function recolored(key,rect,hid){const L=eqLook(hid);const E=L&&L.arm;const J=JA
 function drawEqIcon(c,E,x,y,sz,rot){if(!E||!ITM.complete||!ITM.naturalWidth)return;c.save();c.translate(x,y);c.rotate(rot||0);c.drawImage(ITM,E.ic*48,0,48,48,-sz/2,-sz/2,sz,sz);c.restore();}
 const DSf=key=>SCALE[key]||1;
 function setAnim(u,a){if(!u)return;u.anim=a;u.animT=performance.now()/1000;}
-function unitHt(u){const k=spriteKey(u),m=SMAP[k];if(m&&sprOK())return m[3]/RS*(SCALE[k]||1)+(k==='crow'?10:0);return u.hid?(u.hid==='bandal'?42:u.hid==='kid'?28:34):MON[u.type].ht;}
+function unitHt(u){const k=spriteKey(u),m=SMAP[k];if(m&&sprOK())return m[3]/RS*(SCALE[k]||1)+(k==='crow'||(MON[k]&&MON[k].fly)?10:0);return u.hid?(u.hid==='bandal'?42:u.hid==='kid'?28:34):MON[u.type].ht;}
 function drawUnit(c,u,t){
  const [sx,sy]=iso(u.fx,u.fy,u.fh);const px=Math.round(sx+u.ox),py=Math.round(sy+8+u.oy);
- c.globalAlpha=u.alpha;ell(c,px,py,spriteKey(u)==='bear'?18:9,spriteKey(u)==='bear'?6:3,'rgba(0,0,0,.35)');if(!blitSprite(c,u,px,py,t)){renderSprite(u,t);c.drawImage(spr,px-40,py-74);}c.globalAlpha=1;
+ c.globalAlpha=u.alpha;{const bz=MON[spriteKey(u)]&&MON[spriteKey(u)].boss?1:0;ell(c,px,py,bz?18:9,bz?6:3,'rgba(0,0,0,.35)');}if(!blitSprite(c,u,px,py,t)){renderSprite(u,t);c.drawImage(spr,px-40,py-74);}c.globalAlpha=1;
  if(u.npc&&G&&G.q&&hasNews(u.npc)){const by=Math.round(py-unitHt(u)-8+Math.sin(t*5)*1.5);rect(c,px-5,by-11,11,10,'#1a1208');rect(c,px-4,by-10,9,8,'#fff6d0');poly(c,[[px-2,by-1],[px+2,by-1],[px,by+2]],'#fff6d0');rect(c,px,by-9,2,4,'#e83a2a');rect(c,px,by-4,2,1,'#e83a2a');}
  if(u.dead||scene==='title'||scene==='field'||u.npc||u.ghost)return;
  const by=py-unitHt(u)-10;const A=u.side==='a';
@@ -1001,7 +1211,7 @@ function canEnter(u,x,y,fromH){if(!inB(x,y))return false;const T=ter[y][x];if(T.
 function bfs(u){const res=new Map();res.set(K(u.x,u.y),{x:u.x,y:u.y,c:0,prev:null});const q=[{x:u.x,y:u.y,c:0}];
  while(q.length){q.sort((a,b)=>a.c-b.c);const n=q.shift();
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=n.x+dx,y=n.y+dy;if(!canEnter(u,x,y,ter[n.y][n.x].h))continue;
-   const o=unitAt(x,y);if(o&&o.side!==u.side)continue;const cost=n.c+(ter[y][x].t==='M'&&!u.fly?2:1);if(cost>u.mv)continue;
+   const o=unitAt(x,y);if(o&&o.side!==u.side)continue;const cost=n.c+moveCost(u,x,y,ter[n.y][n.x].h);if(cost>u.mv)continue;
    const old=res.get(K(x,y));if(old&&old.c<=cost)continue;res.set(K(x,y),{x,y,c:cost,prev:K(n.x,n.y)});q.push({x,y,c:cost});}}
  const all=new Map(res);for(const [k,v] of [...res]){const o=unitAt(v.x,v.y);if(o&&o!==u)res.delete(k);}res.all=all;return res;}
 function pathTo(R,x,y){const p=[];let k=K(x,y);const M=R.all||R;while(k){const n=M.get(k);p.unshift({x:n.x,y:n.y});k=n.prev;}return p;}
@@ -1051,7 +1261,7 @@ async function kill(u){u.dead=true;setAnim(u,'ko');snd('ko');const [px,py]=iso(u
  else popText(px,py-28,'퇴각','#ffb0a0');
  await sleep(450);await tween(500,k=>{u.alpha=1-k;});}
 function gainExp(u,n){if(!u||!u.hid)return;const P=G.party[u.hid];P.exp+=n;let up=false;
- while(P.exp>=100&&P.lv<20){P.exp-=100;P.lv++;up=true;P.pts=(P.pts||0)+3;if(P.lv%5===0&&!P.offer){P.offer=makeOffer(u.hid,P.lv);}u.mhp+=3;u.hp+=3;u.atk+=1;if((P.lv-1)%2===0)u.def+=1;}
+ while(P.exp>=100&&P.lv<30){P.exp-=100;P.lv++;up=true;P.pts=(P.pts||0)+3;if(P.lv%5===0&&!P.offer){P.offer=makeOffer(u.hid,P.lv);}u.mhp+=3;u.hp+=3;u.atk+=1;if((P.lv-1)%2===0)u.def+=1;}
  if(up){snd('lv');const [px,py]=iso(u.fx,u.fy,u.fh);fx({t:'beam',x:px,y:py+8,h:110,w:22,col:'#ffd34a',max:1.2});fx({t:'circle',x:px,y:py+8,r:24,col:'#ffd34a',max:1.3});for(let r=0;r<3;r++)setTimeout(()=>fx({t:'ring',x:px,y:py+6,r0:4,r1:40,col:'#ffe08a',max:.7,w:3}),r*180);fx({t:'text',x:px,y:py-58,txt:'LEVEL UP!',col:'#ffd34a',max:1.8});screenFlash(.35,'255,220,120');
   for(let i=0;i<40;i++)parts.push({x:px+(Math.random()-.5)*26,y:py+6,vx:(Math.random()-.5)*20,vy:-60-Math.random()*80,life:1.1,max:1.1,col:i%3?'#ffe08a':'#fff',s:1.5,g:-10});setTimeout(()=>popText(px,py-52,'스탯 포인트 +3','#ffe08a'),300);for(let i=0;i<20;i++)parts.push({x:px,y:py-10,vx:(Math.random()-.5)*50,vy:-40-Math.random()*40,life:.9,max:.9,col:'#9ae0ff',s:1.5,g:30});}}
 async function damage(u,dm,col,src){u.hp=Math.max(0,u.hp-dm);u.aggro=true;await hurt(u,dm,col);
@@ -1090,6 +1300,37 @@ async function droneStrike0(a,tx,ty,s){s=s||{};faceTo(a,{x:tx,y:ty});a.pose=1;se
   if(u&&u.side==='e'){await damage(u,Math.max(1,a.atk+(s.pow||1)-defOf(u)),'#ffd04a',a);}
   const g=OBJ.find(o=>o.k==='gas'&&o.alive&&o.x===x&&o.y===y);if(g)await explode(g,a);}}
 async function burnTick(side){for(const u of alive(side))if(fires.has(K(u.x,u.y)))await damage(u,4,'#ff8a3a');}
+async function curseTick(){for(const u of alive('a')){if(ter[u.y][u.x].t==='R'&&u.hp>1){const v=Math.min(2,u.hp-1);u.hp-=v;const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-22,'저주 -'+v,'#ff5a8a');u.flash=.6;await sleep(120);}}}
+let evFired=new Set();
+function dlgAsync(lines){return new Promise(r=>playDialogue(lines,r,false));}
+async function battleEvent(){const B=battleDef();if(!B||!B.tev)return;const ev=B.tev[turn];if(!ev||evFired.has(turn))return;evFired.add(turn);
+ if(typeof ev==='function')await ev();else if(EVFN[ev])await EVFN[ev]();}
+const EVFN={
+ tiger:async()=>{const tg=units.find(u=>u.type==='tiger'&&!u.dead);if(!tg)return;centerOn(tg);await sleep(250);
+  const [tx,ty]=iso(tg.fx,tg.fy,tg.fh);snd('boom');shake=12;screenFlash(.45,'200,60,255');for(let r=0;r<3;r++)setTimeout(()=>fx({t:'ring',x:tx,y:ty,r0:6,r1:70,col:'#c060ff',max:.8,w:3}),r*160);popText(tx,ty-70,'어흐으응!! 도깨비불 소환','#ff8ad8',1);
+  await sleep(500);let n=0;for(const [dx,dy] of [[2,0],[-2,0],[0,2],[2,2],[-2,2],[1,3],[-1,3],[3,1],[-3,1]]){if(n>=2)break;const x=tg.x+dx,y=tg.y+dy;if(!inB(x,y)||unitAt(x,y)||blockAt(x,y)||ter[y][x].t==='X')continue;const m=mkMon('wisp',x,y);m.aggro=true;m.alpha=0;tween(400,k=>{m.alpha=k;});const [px,py]=iso(x,y,tileTop(x,y));impact(px,py-10,'#8ad8ff',1.2);n++;}
+  await sleep(500);},
+ police:async()=>{const bear=units.find(u=>u.type==='bear'&&!u.dead);if(!bear)return;
+  let spot=null;for(const [dx,dy] of [[0,2],[1,2],[-1,2],[2,1],[-2,1],[0,3],[1,3],[-1,3],[2,2],[-2,2],[3,0],[-3,0]]){const x=bear.x+dx,y=bear.y+dy;if(inB(x,y)&&!unitAt(x,y)&&!blockAt(x,y)&&ter[y][x].t!=='W'&&ter[y][x].t!=='X'){spot={x,y};break;}}
+  if(!spot)return;const p=mkNpc({id:'police',x:spot.x,y:spot.y,face:1});p.alpha=0;faceTo(p,bear);
+  centerOn(p);await tween(400,k=>{p.alpha=k;});snd('sel');
+  await dlgAsync([['N','"삐뽀삐뽀!" 동굴 입구에서 사이렌 소리가 울렸다.'],['police','멈추세요! 다들 그 자리에서 멈춰요!'],
+   ['police','반달가슴곰은 천연기념물이자 멸종위기 야생생물 1급입니다! 보호동물을 공격하면 처벌받아요!'],
+   ['wani','아니 경찰관님, 저 곰이 우리를 먼저…!'],['hongi','법적으로는 맞는 말인데… 지금 저 곰 눈이 빨갛잖아요! 논리적으로 위험하다고요!'],
+   ['police','곰은 제가 설득하겠습니다. 자, 곰아~ 착하지~ 진정하고 산으로 돌아가…']]);
+  faceTo(bear,p);centerOn(bear);await sleep(200);
+  setAnim(bear,'atk');bear.pose=1;const [bx,by]=iso(bear.x,bear.y,0),[qx,qy]=iso(p.x,p.y,0);const vx=qx-bx,vy=qy-by,l=Math.hypot(vx,vy)||1;
+  await tween(160,k=>{bear.ox=vx/l*10*k;bear.oy=vy/l*5*k;});snd('hit');
+  const [px,py]=iso(p.fx,p.fy,p.fh);impact(px,py-10,'#ff6a4a',1.6);shake=10;screenFlash(.4,'255,120,90');popText(px,py-30,'퍽!!','#ffd34a',1);
+  setAnim(p,'ko');await tween(420,k=>{p.ox=vx/l*26*k;p.oy=vy/l*13*k-Math.sin(k*Math.PI)*22;});
+  await tween(160,k=>{bear.ox=vx/l*10*(1-k);bear.oy=vy/l*5*(1-k);});setAnim(bear,null);bear.pose=0;
+  for(let i=0;i<3;i++){fx({t:'star',x:px+vx/l*26+(i-1)*7,y:py+vy/l*13-14,s:6,col:'#ffe066',max:.9});}
+  await sleep(400);
+  await dlgAsync([['bear','크와아아앙!!'],['police','으윽… 보, 보호동물… 맞는데… 지원 요청… 아니, 여러분이 좀… 알아서…'],
+   ['N','경찰관은 기절해 버렸다.'],['sebi','…곰을 해치지 말고 요기만 몰아내자. 경찰관님이 다치기 전에 끝낸다!'],['sol','경찰관님은 제가 나중에 꼭 치료해 드릴게요!']]);
+  await tween(500,k=>{p.alpha=1-k;});units.splice(units.indexOf(p),1);
+  const [ax,ay]=iso(bear.fx,bear.fy,bear.fh);popText(ax,ay-60,'분노! 공격 +2','#ff5a5a',1);bear.atk+=2;autoSel();},
+};
 async function campTick(){for(const u of alive('a')){if(u.hp<u.mhp&&OBJ.some(o=>o.k==='fire'&&Math.abs(o.x-u.x)+Math.abs(o.y-u.y)===1))await heal(u,4);}}
 
 // ================= 저장 =================
@@ -1149,11 +1390,15 @@ function enterScene(){hideOv();resetSel();$('dlg').style.display='none';dlgLines
  if(G.mode==='pre'){scene='story';phase='player';hud();showCard(null);setActs([]);autosave();playDialogue(C.pre,()=>{G.mode='battle';G.idx=0;startBattle(null);},true);}
  else if(G.mode==='battle')startBattle(G.battle||null);
  else{for(const u of alive('e')){u.dead=true;u.alpha=0;}scene='story';hud();showCard(null);setActs([]);autosave();playDialogue(C.post,afterPost,true);}}
-function afterPost(){G.idx=0;if(G.bref){G.bref=null;G.mode='field';}else{G.ch++;G.mode=G.ch>=CH.length?'world':'pre';}enterScene();}
-function startBattle(saved){scene='battle';phase='player';
+function afterPost(){G.idx=0;if(G.bref){const B=battleDef();G.bref=null;G.mode='field';if(B&&B.end){showEnding();return;}}else{G.ch++;G.mode=G.ch>=CH.length?'world':'pre';}enterScene();}
+function scaleFoes(){const A=alive('a').filter(u=>!u.npc);if(!A.length)return;const av=k=>A.reduce((s2,u)=>s2+u[k],0)/A.length;const aA=av('atk'),aD=av('def');
+ for(const e of alive('e')){const M=MON[e.type];if(!M||!M.t)continue;const b=M.boss?1:0;const tb=(M.t-2)*.6;
+  const atk=Math.round(Math.max(e.atk,aD+5+tb+b*4)),def=Math.round(Math.max(e.def,b?aA-15+tb*.5:aA-12+tb*.5));const hp=Math.round(Math.max(e.mhp,(aA-def)*(b?10:2.6)));
+  e.atk=atk;e.def=def;e.mhp=e.hp=hp;}}
+function startBattle(saved){scene='battle';phase='player';evFired=new Set();
  if(saved){turn=saved.turn;fires=new Map(saved.fires);saved.objs.forEach((a,i)=>{if(OBJ[i])OBJ[i].alive=a;});
   saved.units.forEach((s,i)=>{const u=units[i];if(!u)return;Object.assign(u,s);u.cd=[...(u.cd||[]),0,0,0].slice(0,3);u.fx=u.x;u.fy=u.y;u.fh=tileTop(u.x,u.y);if(u.dead)u.alpha=0;});}
- else{turn=1;partyAtStart=clone(G.party);}
+ else{turn=1;partyAtStart=clone(G.party);scaleFoes();}
  if(!partyAtStart)partyAtStart=clone(G.party);
  G.battle=null;hud();showCard(null);refreshActs();autosave();{const zt=Math.min(3.2,Math.max(1.4,1.3*LW/480));if(zoom<zt){zoom=zt;fit();}}setTimeout(()=>centerOn(leader()),50);if(!saved&&alive('e').some(u=>MON[u.type].boss))setTimeout(()=>toast('보스는 2명 이상 붙어서 협공해야 제대로 피해가 들어가요!'),1200);setTimeout(autoSel,1500);banner(saved?'전투 재개':'전투 시작',false);}
 function loadGame(s){if(!s)return;G=clone(s);if(G.mode==='end'){G.mode='world';}partyAtStart=null;enterScene();toast('불러왔어요');}
@@ -1172,9 +1417,9 @@ function enterWorld(){G.mode='world';view='world';setLogical(480,300);fit();unit
  autosave();worldPanel();}
 function worldPanel(){const w=WORLD.find(c=>c.id===wsel);portrait($('portrait'),null);
  const clean=WORLD.filter(c=>G.flags[c.id+'_clean']).length;
- infoEl.innerHTML=`<div><span class="nm">${w.name}</span>${G.flags[w.id+'_clean']?'<span class="tag rank">정화 완료</span>':w.open?'<span class="tag enemyb">오염됨</span>':'<span class="tag" style="background:#444">준비 중</span>'}</div>
+ infoEl.innerHTML=`<div><span class="nm">${w.name}</span>${G.flags[w.id+'_clean']?'<span class="tag rank">정화 완료</span>':wOpen(w)?'<span class="tag enemyb">오염됨</span>':'<span class="tag" style="background:#444">준비 중</span>'}</div>
  <div class="hint">${w.desc}<br>지도에서 캠핑장을 눌러 고르세요 · 정화 <b>${clean}/${WORLD.length}</b></div>`;
- setActs([[btn('파티','purple',()=>openStatus(G.hero)),btn('출발','fire',()=>travel(w),!w.open)]]);}
+ setActs([[btn('파티','purple',()=>openStatus(G.hero)),btn('출발','fire',()=>travel(w),!wOpen(w))]]);}
 async function travel(w){busy=true;setActs([]);const from=WORLD.find(c=>c.id===(G.camp||'gapyeong'));
  travelAnim={from,to:w,t0:performance.now()};snd('whoosh');await sleep(1300);travelAnim=null;busy=false;
  if(G.camp!==w.id)G.pos=null;G.camp=w.id;G.mode='field';enterScene();}
@@ -1189,14 +1434,14 @@ function drawWorld(t){const c=ctx;c.setTransform(RS,0,0,RS,0,0);
  c.restore();
  c.strokeStyle='#2e4a1e';c.lineWidth=1.5;c.beginPath();c.moveTo(KOR[0][0],KOR[0][1]);for(const q of KOR)c.lineTo(q[0],q[1]);c.closePath();c.stroke();
  c.beginPath();c.ellipse(222,282,22,9,0,0,Math.PI*2);c.stroke();
- c.setLineDash([2,3]);c.strokeStyle='rgba(255,240,200,.45)';c.beginPath();WORLD.forEach((w,i)=>i?c.lineTo(w.x,w.y):c.moveTo(w.x,w.y));c.stroke();c.setLineDash([]);
+ c.setLineDash([2,3]);c.strokeStyle='rgba(255,240,200,.45)';c.beginPath();WORLD.filter(wShow).forEach((w,i)=>i?c.lineTo(w.x,w.y):c.moveTo(w.x,w.y));c.stroke();c.setLineDash([]);
  c.font='bold 9px sans-serif';c.textAlign='center';
  for(const w of WORLD){const clean=G.flags[w.id+'_clean'];const S=w.id===wsel;
-  if(!clean&&w.open){c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(w.x,w.y,1,w.x,w.y,16);gr.addColorStop(0,`rgba(180,70,255,${.45+Math.sin(t*3)*.15})`);gr.addColorStop(1,'rgba(180,70,255,0)');c.fillStyle=gr;c.fillRect(w.x-16,w.y-16,32,32);c.restore();}
+  if(!wShow(w))continue;if(!clean&&wOpen(w)){c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(w.x,w.y,1,w.x,w.y,16);gr.addColorStop(0,`rgba(180,70,255,${.45+Math.sin(t*3)*.15})`);gr.addColorStop(1,'rgba(180,70,255,0)');c.fillStyle=gr;c.fillRect(w.x-16,w.y-16,32,32);c.restore();}
   if(S){c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.ellipse(w.x,w.y+2,10+Math.sin(t*5),5,0,0,Math.PI*2);c.stroke();}
-  const col=clean?'#ffd02a':w.open?'#e8862e':'#8a8a8a';
+  const col=clean?'#ffd02a':wOpen(w)?'#e8862e':'#8a8a8a';
   poly(c,[[w.x-7,w.y+3],[w.x,w.y-9],[w.x+7,w.y+3]],col);poly(c,[[w.x,w.y-9],[w.x+7,w.y+3],[w.x+1,w.y+3]],shade(col,.7));poly(c,[[w.x-2,w.y+3],[w.x,w.y-3],[w.x+2,w.y+3]],'#2a1a10');
-  if(!w.open){rect(c,w.x+4,w.y-3,5,4,'#555');c.strokeStyle='#555';c.lineWidth=1;c.beginPath();c.arc(w.x+6.5,w.y-3,1.8,Math.PI,0);c.stroke();}
+  if(!wOpen(w)){rect(c,w.x+4,w.y-3,5,4,'#555');c.strokeStyle='#555';c.lineWidth=1;c.beginPath();c.arc(w.x+6.5,w.y-3,1.8,Math.PI,0);c.stroke();}
   if(clean){circ(c,w.x+7,w.y-8,3,'#fff6c0');}
   const label=w.name;c.fillStyle='#000';for(const [ox,oy] of [[-1,0],[1,0],[0,-1],[0,1]])c.fillText(label,w.x+ox,w.y+15+oy);c.fillStyle=S?'#ffe08a':'#fff';c.fillText(label,w.x,w.y+15);}
  // 캠핑카
@@ -1206,7 +1451,7 @@ function drawWorld(t){const c=ctx;c.setTransform(RS,0,0,RS,0,0);
  const bob=Math.sin(t*6)*1;rect(c,cx-7,cy-6+bob,14,7,'#ece4cc');rect(c,cx-7,cy-9+bob,9,3,'#ece4cc');rect(c,cx-5,cy-8+bob,6,2,'#5a8ab0');rect(c,cx-7,cy-2+bob,14,1,'#a8a088');circ(c,cx-4,cy+2,1.8,'#222');circ(c,cx+4,cy+2,1.8,'#222');
  c.textAlign='left';c.font='bold 11px sans-serif';c.fillStyle='#000';c.fillText('전국 캠핑장 지도',13,21);c.fillStyle='#ffe08a';c.fillText('전국 캠핑장 지도',12,20);
  const vg=c.createRadialGradient(LW/2,LH/2,LH*.4,LW/2,LH/2,LH*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');c.fillStyle=vg;c.fillRect(0,0,LW,LH);}
-function worldTap(px,py){let best=null,bd=18;for(const w of WORLD){const d=Math.hypot(px-w.x,py-w.y);if(d<bd){bd=d;best=w;}}if(best){wsel=best.id;snd('sel');worldPanel();}}
+function worldTap(px,py){let best=null,bd=18;for(const w of WORLD.filter(wShow)){const d=Math.hypot(px-w.x,py-w.y);if(d<bd){bd=d;best=w;}}if(best){wsel=best.id;snd('sel');worldPanel();}}
 
 // ================= 캠핑장 탐험 =================
 let leaderU=null,followers=[];
@@ -1263,12 +1508,12 @@ function say(lines){return new Promise(res=>playDialogue(lines,res,false));}
 function ask(q,opts){return new Promise(res=>{infoEl.innerHTML=`<div class="hint">${q}</div>`;setActs([opts.map((o,i)=>btn(o,i?'gray':'fire',()=>res(i)))]);});}
 function give(id){if(!G.gear.includes(id))G.gear.push(id);snd('lv');toast('획득: '+ITEM[id].name);}
 function take(id){G.gear=G.gear.filter(g=>g!==id);}
-function hasNews(id){const q=G.q;if(id==='shop')return !q.storage||q.storage===2;if(id==='kid')return !q.kite||q.kite===2;if(id==='fisher')return !q.bag||q.bag===2;return false;}
+function hasNews(id){const q=G.q;if(id==='shop')return !q.storage||q.storage===2;if(id==='kid')return !q.kite||q.kite===2;if(id==='fisher')return !q.bag||q.bag===2;if(NPCS[id])return !G.flags['t_'+id];return false;}
 function fieldPanel(){if(scene!=='field'||dlgLines)return;portrait($('portrait'),G.hero);
- if(G.mode==='walk'){infoEl.innerHTML=`<div><span class="nm">${fdef().name}</span><span class="tag enemyb">탐색 중</span></div><div class="hint">길을 따라 숲을 빠져나가며 친구들을 찾자.<br>붉은 눈의 동물에게 다가가면 <b>전투</b>가 시작돼요.</div>`;setActs([]);return;}const f=G.flags;const n=['caveA','caveB','caveC'].filter(k=>f[k]).length;
+ if(G.mode==='walk'){infoEl.innerHTML=`<div><span class="nm">${fdef().name}</span><span class="tag enemyb">탐색 중</span></div><div class="hint">길을 따라 숲을 빠져나가며 친구들을 찾자.<br>붉은 눈의 동물에게 다가가면 <b>전투</b>가 시작돼요.</div>`;setActs([]);return;}const f=G.flags;const bk=CAMP2[G.camp]?Object.keys(CAMP[G.camp].battles):null;const n=bk?bk.filter(k=>f[G.camp+'_'+k]).length:['caveA','caveB','caveC'].filter(k=>f[k]).length;const tot=bk?bk.length:3;
  const act=Object.values(G.q).filter(v=>v===1||v===2).length;
  infoEl.innerHTML=`<div><span class="nm">${CAMP[G.camp].name}</span>${f[G.camp+'_clean']?'<span class="tag rank">정화 완료</span>':'<span class="tag enemyb">오염됨</span>'}</div>
- <div class="hint">메인: 던전 정화 <b>${n}/3</b> · 서브 미션 진행 <b>${act}</b>개<br>사람·건물·수상한 곳을 눌러 조사하세요.</div>`;
+ <div class="hint">메인: 던전 정화 <b>${n}/${tot}</b> · 서브 미션 진행 <b>${act}</b>개<br>사람·건물·수상한 곳을 눌러 조사하세요.</div>`;
  setActs([[btn('파티','purple',()=>openStatus(G.hero)),btn('퀘스트','',showQuests),btn('가방','',showBag)]]);}
 function showQuests(){const f=G.flags;const D=[['caveA','수달 굴'],['caveB','가물치 늪'],['caveC','메기 대왕의 소굴']];
  let h=`<div class="nm">퀘스트</div><div class="hint"><b>메인</b> · 던전을 정화하라: ${D.map(([k,n])=>(f[k]?'✔ ':'· ')+n).join(' / ')}`;
@@ -1327,6 +1572,19 @@ const SCRIPTS={
   if(!(G.flags.caveA&&G.flags.caveB))return say([['N','보랏빛 결계가 입구를 막고 있다.'],['sebi','다른 동굴 두 곳의 요기가 이 결계를 지탱하는 것 같아. 그쪽부터 정화하자.']]);
   if(await ask('보스 던전 「메기 대왕의 소굴」에 들어갈까요?',['들어간다','나중에'])===0)enterBattle('caveC');},
 };
+for(const id in CAMP2){const D=CAMP2[id];
+ SCRIPTS['sg_'+id]=async()=>say([['N','「'+D.name+'에 오신 것을 환영합니다」'],['N',G.flags[id+'_clean']?'안내판 아래 누군가 적어 두었다: 「캠핑히어로즈 다녀감. 쓰레기는 되가져가세요!」':'그 아래 새로 붙은 경고문: 「원인 불명의 피로 증상 주의. 동굴 출입 금지.」']]);
+ for(const n of D.npcs){const [nid,,,,pre,clean]=n;SCRIPTS[nid]=async()=>{G.flags['t_'+nid]=1;await say(G.flags[id+'_clean']?clean:pre);};}
+ const keys=Object.keys(D.battles);
+ for(const b of keys){const B=D.battles[b];SCRIPTS['cv_'+id+'_'+b]=async()=>{const nm=B.title.split('·').pop().trim();
+  if(G.flags[id+'_'+b])return say([['N','정화된 '+nm+'. 맑은 기운이 감돈다.']]);
+  if(B.boss&&!keys.filter(k=>!D.battles[k].boss).every(k=>G.flags[id+'_'+k]))return say([['N','보랏빛 결계가 입구를 막고 있다.'],['sebi','다른 던전의 요기가 결계를 지탱하고 있어. 그쪽부터 정화하자.']]);
+  if(await ask(`${B.boss?'보스 던전':'던전'} 「${nm}」에 들어갈까요?`,['들어간다','나중에'])===0)enterBattle(b);};}}
+let endingMode=false;
+function showEnding(){scene='end';busy=true;setActs([]);G.flags.ending=1;G.mode='field';autosave();endingMode=true;
+ $('overT').textContent='캠핑히어로즈 · 완';$('overT').style.color='#ffd34a';
+ $('overP').innerHTML='전국 6곳의 캠핑장과 백두대간 영산을 정화했습니다.<br>산군은 다시 길 잃은 캠퍼를 지켜 주게 되었어요.<br><br><b>Leave No Trace</b> — 왔던 자리는 왔을 때처럼.<br><br>감사합니다!';
+ $('oFlee').style.display='';$('oFlee').textContent='전국 지도로';$('oRetry').style.display='none';$('over').style.display='flex';snd('lv');}
 
 // ================= 대화 =================
 let dlgLines=null,dlgDone=null,typing=null,dIdx=0,dTrack=false;
@@ -1351,7 +1609,7 @@ function showCard(u){const pc=$('portrait');cardU=u;
   infoEl.innerHTML=`<div><span class="nm">${H.name}</span><span class="tag ally">${H.cls}</span><span class="tag rank">Lv${P.lv} ${RANK(P.lv)}</span></div>
   <div class="hpbar"><i style="width:${100*u.hp/u.mhp}%;background:#5fe04a"></i></div><div class="expbar"><i style="width:${P.exp}%"></i></div>
   <div>HP <b>${u.hp}</b>/${u.mhp} · 공격 ${u.atk} · 방어 ${defOf(u)}${u.buff?' (방패)':''} · 이동 ${u.mv}</div>
-  <div style="color:#bfae8a">${H.atkName} ${u.rmin}~${u.rmax}칸 · ${heroSkills(u.hid).map((s,i)=>`${s.name}${u.cd[i]?`(${u.cd[i]}턴)`:''}`).join(' · ')}</div>`;}
+  <div style="color:#bfae8a">지형: ${TNAME[ter[u.y][u.x].t]||'-'} · ${H.atkName} ${u.rmin}~${u.rmax}칸 · ${heroSkills(u.hid).map((s,i)=>`${s.name}${u.cd[i]?`(${u.cd[i]}턴)`:''}`).join(' · ')}</div>`;}
  else{const M=MON[u.type];infoEl.innerHTML=`<div><span class="nm">${u.name}</span><span class="tag enemyb">${M.boss?'보스':'요기 들린 동물'}</span></div>
   <div class="hpbar"><i style="width:${100*u.hp/u.mhp}%;background:#e8392a"></i></div><div>HP <b>${u.hp}</b>/${u.mhp} · 공격 ${u.atk} · 방어 ${defOf(u)}</div>
   <div style="color:#bfae8a">이동 ${u.mv} · 사거리 ${u.rmin===u.rmax?u.rmin:u.rmin+'~'+u.rmax}${u.fly?' · 비행':''}</div>`;}}
@@ -1443,9 +1701,9 @@ async function checkEnd(){const L=leader();if(!L||L.dead){defeat();return true;}
   for(const u of alive('a'))gainExp(u,20);const C=battleDef();if(C.onWin)C.onWin();G.mode='post';G.idx=0;partyAtStart=null;
   hud();showCard(null);autosave();playDialogue(C.post,afterPost,true);return true;}
  return false;}
-function defeat(){scene='end';busy=true;setActs([]);$('overT').textContent='패배';$('overT').style.color='#ff6a5a';
+function defeat(){endingMode=false;$('oRetry').style.display='';$('oFlee').textContent='캠핑장으로 후퇴';scene='end';busy=true;setActs([]);$('overT').textContent='패배';$('overT').style.color='#ff6a5a';
  $('overP').textContent=`${HERO[G.hero].name}이(가) 쓰러졌다…`;$('oFlee').style.display=G.bref?'':'none';$('over').style.display='flex';}
-$('oFlee').onclick=()=>{snd('sel');if(partyAtStart)G.party=clone(partyAtStart);partyAtStart=null;G.bref=null;G.mode='field';enterScene();};
+$('oFlee').onclick=()=>{snd('sel');if(endingMode){endingMode=false;$('over').style.display='none';$('oRetry').style.display='';$('oFlee').textContent='캠핑장으로 후퇴';busy=false;G.bref=null;G.mode='world';enterScene();return;}if(partyAtStart)G.party=clone(partyAtStart);partyAtStart=null;G.bref=null;G.mode='field';enterScene();};
 $('oRetry').onclick=()=>{snd('sel');if(partyAtStart)G.party=clone(partyAtStart);G.mode='battle';G.battle=null;partyAtStart=null;enterScene();};
 $('oLoad').onclick=()=>{snd('sel');openSlots('load');};
 $('oTitle').onclick=()=>{snd('sel');toTitle();};
@@ -1461,7 +1719,8 @@ async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
  for(const [k,v] of [...fires]){if(v<=1)fires.delete(k);else fires.set(k,v-1);}
  for(const u of alive('a')){u.acted=false;u.buff=0;u.cd=u.cd.map(c=>Math.max(0,c-1));}
  banner('아군 차례',false);centerOn(nextAlly());await sleep(800);
- await burnTick('a');await campTick();if(await checkEnd())return;
+ await burnTick('a');await campTick();await curseTick();if(await checkEnd())return;
+ await battleEvent();if(await checkEnd())return;
  busy=false;state='idle';showCard(null);refreshActs();autosave();autoSel();}
 function distField(e){const f=new Map(),q=[];for(const a of alive('a')){f.set(K(a.x,a.y),0);q.push(a);}
  while(q.length){const n=q.shift();const c=f.get(K(n.x,n.y));for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=n.x+dx,y=n.y+dy;if(f.has(K(x,y))||!canEnter(e,x,y,ter[n.y][n.x].h))continue;f.set(K(x,y),c+1);q.push({x,y});}}return f;}
@@ -1569,7 +1828,7 @@ function renderStatus(){const h=swHero,H=HERO[h],P=G.party[h];P.eq=P.eq||{};cons
  $('swIn').querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{if(swSk){equipSkill(h,swSk,+b.dataset.slot);}});}
 $('stw').addEventListener('pointerdown',e=>{if(e.target.id==='stw')closeStatus();});
 $('portrait').addEventListener('click',()=>{if(!G||!['battle','field','world'].includes(scene))return;const h=cardU&&cardU.hid&&HERO[cardU.hid]&&cardU.side==='a'?cardU.hid:(scene!=='battle'?G.hero:null);if(h&&!(scene==='battle'&&phase!=='player'))openStatus(h);});
-function dropLoot(u){const boss=MON[u.type].boss;if(!boss&&Math.random()>.35)return;const pool=Object.keys(EQ).filter(k=>!boss||EQ[k].r>=2);const w=pool.map(k=>boss?1:[0,6,3,1][EQ[k].r]);
+function dropLoot(u){const boss=MON[u.type].boss;if(!boss&&Math.random()>.35)return;const pool=Object.keys(EQ).filter(k=>!boss||EQ[k].r>=2);const tier=WORLD.filter(c=>G.flags[c.id+'_clean']).length;const w=pool.map(k=>boss?(EQ[k].r===3?1+tier:1):[0,Math.max(1,6-tier),3+tier*.5,1+tier*.6][EQ[k].r]);
  let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while(r>w[i]){r-=w[i];i++;}const id=pool[i];G.inv.push({u:G.iu++,id});const E=EQ[id];
  const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-30,'★ '+E.name,RCOL[E.r]);for(let k=0;k<18;k++)parts.push({x:px,y:py-10,vx:(Math.random()-.5)*50,vy:-30-Math.random()*40,life:.8,max:.8,col:RCOL[E.r],s:1.5,g:40});
  toast(`장비 획득: ${E.name} (${RAR[E.r]})`);}
@@ -1724,7 +1983,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.life-=dt;if(p.life<=0){pops.splice(i,1);continue;}const ag=1.2-p.life;const yy=p.y-ag*14-(p.big?Math.max(0,Math.sin(Math.min(1,ag*5)*Math.PI))*8:0);ctx.font=p.big?`900 ${Math.round(14+Math.max(0,.2-ag)*30)}px Verdana,sans-serif`:'bold 11px Verdana,sans-serif';ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle='#000';
   for(const [ox,oy] of [[-1,0],[1,0],[0,-1],[0,1],[1,1]])ctx.fillText(p.txt,p.x+ox,yy+oy);ctx.fillStyle=p.col;ctx.fillText(p.txt,p.x,yy);}
  ctx.globalAlpha=1;ctx.textAlign='left';ctx.setTransform(RS,0,0,RS,0,0);
- const tint={day:null,dusk:'rgba(255,110,40,.10)',eve:'rgba(40,40,110,.16)',cave:'rgba(70,0,110,.16)',cursed:'rgba(110,40,160,.16)',swamp:'rgba(60,90,30,.14)'}[curPal];if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,LW,LH);}
+ const tint={day:null,dusk:'rgba(255,110,40,.10)',eve:'rgba(40,40,110,.16)',cave:'rgba(70,0,110,.16)',cursed:'rgba(110,40,160,.16)',swamp:'rgba(60,90,30,.14)',snow:'rgba(180,210,255,.08)',snowc:'rgba(110,80,180,.16)',dayc:'rgba(110,40,160,.12)',city:'rgba(60,30,140,.20)',cityok:'rgba(40,60,140,.10)',forest:'rgba(20,60,20,.12)',forestc:'rgba(80,30,120,.18)',wind:null,windc:'rgba(100,40,150,.14)',spirit:'rgba(160,20,60,.18)',dawn:'rgba(255,160,120,.10)'}[curPal];if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,LW,LH);}
  if(curPal==='day'||curPal==='dusk'){ctx.globalCompositeOperation='lighter';const col=curPal==='day'?'255,215,140':'255,150,80';
   for(let i=0;i<4;i++){const ox=LW-30-i*34+Math.sin(t*.4+i)*4;const g=ctx.createLinearGradient(LW,0,ox-120,200);g.addColorStop(0,`rgba(${col},.15)`);g.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(LW+10,-10);ctx.lineTo(ox,-10);ctx.lineTo(ox-150,LH*.75);ctx.lineTo(ox-125,LH*.75);ctx.closePath();ctx.fill();}
   ctx.globalCompositeOperation='source-over';}
