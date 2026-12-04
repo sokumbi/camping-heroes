@@ -1011,7 +1011,7 @@ function startBattle(saved){scene='battle';phase='player';
   saved.units.forEach((s,i)=>{const u=units[i];if(!u)return;Object.assign(u,s);u.cd=[...(u.cd||[]),0,0,0].slice(0,3);u.fx=u.x;u.fy=u.y;u.fh=tileTop(u.x,u.y);if(u.dead)u.alpha=0;});}
  else{turn=1;partyAtStart=clone(G.party);}
  if(!partyAtStart)partyAtStart=clone(G.party);
- G.battle=null;hud();showCard(null);refreshActs();autosave();if(zoom<1.4){zoom=1.4;fit();}setTimeout(()=>centerOn(leader()),50);banner(saved?'전투 재개':'전투 시작',false);}
+ G.battle=null;hud();showCard(null);refreshActs();autosave();if(zoom<1.4){zoom=1.4;fit();}setTimeout(()=>centerOn(leader()),50);setTimeout(autoSel,1500);banner(saved?'전투 재개':'전투 시작',false);}
 function loadGame(s){if(!s)return;G=clone(s);if(G.mode==='end'){G.mode='world';}partyAtStart=null;enterScene();toast('불러왔어요');}
 function toTitle(){hideOv();scene='title';$('dlg').style.display='none';dlgLines=null;G=null;loadMap(CH[3]);units=[];uid=0;
  const demo={hongi:[5,6],sebi:[4,7],wani:[6,8],sol:[3,8]};G={party:{sebi:{lv:1},wani:{lv:1},hongi:{lv:1},sol:{lv:1}}};
@@ -1235,12 +1235,12 @@ function skillBtns(){const H=HERO[sel.hid];return H.skills.map((s,i)=>{let ok=se
 function refreshActs(){
  if(scene!=='battle'||phase!=='player'||busy){setActs([]);return;}
  if(state==='idle'||state==='inspect'){setActs([[ibtn('flag','턴 종료','gray',endTurn)]]);return;}
- if(state==='menu'||state==='action'){const tg=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);setActs([]);
+ if(state==='menu'||state==='action'){const tg=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);setActs([[ibtn('flag','턴 종료','gray',endTurn)]]);
   const items=[];if(state==='menu')items.push(cbtn('mv','move','이동',`최대 ${sel.mv}칸`,()=>{state='move';reach=bfs(sel);refreshActs();}));
   items.push(cbtn('atk','atk','공격',`${HERO[sel.hid].atkName} · ${sel.rmin}~${sel.rmax}칸`,()=>enterTarget(null),!tg.length),...skillBtns(),cbtn('def','wait','대기','이번 턴 행동 종료',()=>finishUnit(sel)));
   const sp=document.createElement('div');sp.className='sep';items.push(sp,cbtn('inf','user','상태 · 장비',G.party[sel.hid].pts?`포인트 ${G.party[sel.hid].pts} 남음`:'',()=>openStatus(sel.hid)),cbtn('neu',state==='action'?'undo':'cancel',state==='action'?'이동 취소':'취소','',cancel));
   showCmd(sel,sel.name,items,null,`HP ${sel.hp}/${sel.mhp} · ${HERO[sel.hid].cls}`);return;}
- if(state==='move'){setActs([[ibtn('cancel','취소','gray',cancel)]]);infoEl.innerHTML='<div class="hint"><b>파란 칸</b>을 눌러 이동할 곳을 고르세요.</div>';return;}
+ if(state==='move'){setActs([[ibtn('cancel','취소','gray',cancel),ibtn('flag','턴 종료','gray',endTurn)]]);infoEl.innerHTML='<div class="hint"><b>파란 칸</b>을 눌러 이동할 곳을 고르세요.</div>';return;}
  if(state==='target'){setActs([[ibtn('cancel','뒤로','gray',back)]]);return;}
  if(state==='confirm'){const a=sel,d=pending;let html;
   if(skill&&skill.kind==='area'){const hit=[[0,0],[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>unitAt(d.x+dx,d.y+dy)).filter(u=>u&&u.side==='e');html=`드론 폭격: 적 <b>${hit.length}</b>명 명중 예상 (반격 없음)`;}
@@ -1276,8 +1276,9 @@ async function doAction(){const a=sel,d=pending,s=skill;busy=true;state='busy';s
 function cancel(){if(state==='action'&&origin.moved){Object.assign(sel,{x:origin.x,y:origin.y,fx:origin.x,fy:origin.y,face:origin.face});sel.fh=tileTop(sel.x,sel.y);origin.moved=false;state='menu';reach=bfs(sel);targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);showCard(sel);refreshActs();return;}
  if(state==='move'){state='menu';reach=null;showCard(sel);refreshActs();return;}
  sel=null;reach=null;targets=null;skill=null;state='idle';showCard(null);refreshActs();}
+function autoSel(){if(scene!=='battle'||phase!=='player'||busy||state!=='idle'||dlgLines||$('stw').style.display==='flex')return;const n=nextAlly();if(n)selectUnit(n);}
 function nextAlly(){return [leader(),...alive('a')].find(u=>u&&!u.dead&&!u.acted&&!u.npc&&!u.ghost);}
-function finishUnit(u){u.acted=true;sel=null;reach=null;targets=null;pending=null;skill=null;state='idle';showCard(null);refreshActs();setTimeout(()=>centerOn(nextAlly()),250);
+function finishUnit(u){u.acted=true;sel=null;reach=null;targets=null;pending=null;skill=null;state='idle';showCard(null);refreshActs();setTimeout(autoSel,260);
  if(!alive('a').some(x=>!x.acted))setTimeout(endTurn,350);}
 function selectUnit(u){centerOn(u);sel=u;origin={x:u.x,y:u.y,face:u.face,moved:false};reach=bfs(u);state='menu';targets=targetsFrom(u,u.x,u.y,[u.rmin,u.rmax]);snd('sel');showCard(u);refreshActs();}
 function banner(txt,cls){const b=$('banner');b.className=cls===true?'enemy':cls||'';b.firstChild.textContent=txt;void b.offsetWidth;b.className+=' show';}
@@ -1305,7 +1306,7 @@ async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
  for(const u of alive('a')){u.acted=false;u.buff=0;u.cd=u.cd.map(c=>Math.max(0,c-1));}
  banner('아군 차례',false);centerOn(nextAlly());await sleep(800);
  await burnTick('a');await campTick();if(await checkEnd())return;
- busy=false;state='idle';showCard(null);refreshActs();autosave();}
+ busy=false;state='idle';showCard(null);refreshActs();autosave();autoSel();}
 function distField(e){const f=new Map(),q=[];for(const a of alive('a')){f.set(K(a.x,a.y),0);q.push(a);}
  while(q.length){const n=q.shift();const c=f.get(K(n.x,n.y));for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=n.x+dx,y=n.y+dy;if(f.has(K(x,y))||!canEnter(e,x,y,ter[n.y][n.x].h))continue;f.set(K(x,y),c+1);q.push({x,y});}}return f;}
 async function enemyAct(e){
