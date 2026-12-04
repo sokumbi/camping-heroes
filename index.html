@@ -823,7 +823,7 @@ const terr=document.createElement('canvas');terr.width=LW*RS;terr.height=LH*RS;
 function setLogical(w,h){if(w===LW&&h===LH)return;LW=w;LH=h;cv.width=LW*RS;cv.height=LH*RS;terr.width=LW*RS;terr.height=LH*RS;}
 const TOP={A:'#d8c08a',G:'#6f9436',B:'#5c8a2e',D:'#a5845a',M:'#5e4a32',P:'#a06c3a',C:'#4c4460',X:'#5a5068',W:'#2b5f7c',S:'#e6eef6',I:'#9ccfe6',Y:'#e4cf96',K:'#56565e',R:'#6a2a3a'};
 const TCOST={B:2,M:2,S:2,Y:2};const TNAME={G:'풀밭',B:'풀숲 (이동 2 · 방어 +2)',D:'흙길',M:'진흙 (이동 2)',P:'나무 데크',A:'모래',C:'동굴 바닥',W:'물',S:'눈밭 (이동 2)',I:'빙판',Y:'모래사장 (이동 2)',K:'아스팔트',R:'저주받은 땅 (매 턴 -2)'};
-function moveCost(u,x,y,fromH){if(u.fly)return 1;const T=ter[y][x];let c=T.t==='W'?1:(TCOST[T.t]||1);if(T.h>fromH)c+=T.h-fromH;return c;}
+function moveCost(u,x,y,fromH){if(u.fly)return 1;const T=ter[y][x];let c=T.t==='W'?1:(TCOST[T.t]||1);if(T.h-fromH>=2)c+=1;return c;}
 let MHMAX=1,TORDER=[];
 function buildOrder(){TORDER=[];for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)TORDER.push([x,y,dep(x,y)]);TORDER.sort((a,b)=>a[2]-b[2]);}
 function setRot(r){if(!ter.length){ROT=((r%4)+4)%4;return;}const fu=sel||leaderU||units.find(u=>u.side==='a'&&!u.dead);const scr=u=>{const rc=cv.getBoundingClientRect();const [sx,sy]=iso(u.fx,u.fy,u.fh);return [rc.left+sx*rc.width/LW,rc.top+sy*rc.height/LH];};const p0=fu?scr(fu):null;
@@ -1945,8 +1945,13 @@ function dropLoot(u){const boss=MON[u.type].boss;if(!boss&&Math.random()>.35)ret
 // ================= 입력 =================
 function toCanvas(ev){const r=cv.getBoundingClientRect();return [(ev.clientX-r.left)*LW/r.width,(ev.clientY-r.top)*LH/r.height];}
 function pickTile(px,py){for(let i=TORDER.length-1;i>=0;i--){const [x,y]=TORDER[i];const [sx,sy]=iso(x,y,tileTop(x,y));if(Math.abs(px-sx)/16+Math.abs(py-(sy+8))/8<=1)return {x,y};}return null;}
-function pick(px,py){const tp=pickTile(px,py);if(tp&&(unitAt(tp.x,tp.y)||OBJ.some(o=>o.k==='gas'&&o.alive&&o.x===tp.x&&o.y===tp.y)))return tp;
- for(const u of units.filter(u=>!u.dead&&!u.ghost).sort((a,b)=>(b.fx+b.fy)-(a.fx+a.fy))){const [sx,sy]=iso(u.fx,u.fy,u.fh);if(Math.abs(px-sx)<=9&&py<=sy+10&&py>=sy+8-unitHt(u))return {x:u.x,y:u.y};}
+function pick(px,py){const tp=pickTile(px,py);
+ const prefer=sel&&targets&&targets.length?new Set(targets.filter(t=>!t.tile).map(t=>t.x+','+t.y)):null;
+ const hits=[];for(const u of units.filter(u=>!u.dead&&!u.ghost)){const [sx,sy]=iso(u.fx,u.fy,u.fh);const hw=Math.max(10,(SMAP[spriteKey(u)]?SMAP[spriteKey(u)][2]*DSf(spriteKey(u))/RS/2:10));if(Math.abs(px-sx)<=hw&&py<=sy+14&&py>=sy+6-unitHt(u)-6)hits.push([u,dep(u.fx,u.fy)]);}
+ hits.sort((a,b)=>b[1]-a[1]);
+ if(prefer){const h=hits.find(([u])=>prefer.has(u.x+','+u.y));if(h)return {x:h[0].x,y:h[0].y};if(tp&&prefer.has(tp.x+','+tp.y))return tp;}
+ if(tp&&(unitAt(tp.x,tp.y)||OBJ.some(o=>o.k==='gas'&&o.alive&&o.x===tp.x&&o.y===tp.y)))return tp;
+ if(hits.length)return {x:hits[0][0].x,y:hits[0][0].y};
  return tp;}
 async function onTap(ev){
  if(dlgLines){advance();return;}
@@ -1966,6 +1971,9 @@ async function onTap(ev){
   if(u===sel&&state==='menu'){state='move';reach=bfs(sel);refreshActs();return;}
   const tg=targetsFrom(sel,sel.x,sel.y,atkR(sel));const t=u||gas;
   if(t&&tg.includes(t)){skill=null;targets=tg;pending=t;state='confirm';refreshActs();return;}
+  if(u&&u.side==='e'&&(state==='menu'||state==='move')&&!origin.moved){const R2=reach||bfs(sel);let best=null;for(const [,n] of R2){if(unitAt(n.x,n.y)&&!(n.x===sel.x&&n.y===sel.y))continue;if(!inRange(atkR(sel),n,u))continue;const sc=n.c+(angleOf(n,u)===2?-2:angleOf(n,u)===1?-1:0);if(!best||sc<best.sc)best={n,sc};}
+   if(best){busy=true;setActs([]);targets=null;reach=null;if(best.n.x!==sel.x||best.n.y!==sel.y)await moveAlong(sel,pathTo(R2,best.n.x,best.n.y));origin.moved=true;busy=false;state='action';centerOn(sel);const tg2=targetsFrom(sel,sel.x,sel.y,atkR(sel));if(tg2.includes(u)){skill=null;targets=tg2;pending=u;state='confirm';}else targets=tg2;refreshActs();showCard(sel);return;}
+   toast('이번 턴에는 닿을 수 없어요 — 더 가까이 이동하세요');}
   if(state==='move'&&!u){cancel();return;}if(state==='menu'&&!u){sel=null;state='idle';showCard(null);refreshActs();}return;}
  if(state==='target'||state==='confirm'){
   let t=null;if(skill&&skill.kind==='area'){t=targets.find(q=>q.x===p.x&&q.y===p.y)||null;}else{const c=u||gas;if(c&&targets&&targets.includes(c))t=c;}
