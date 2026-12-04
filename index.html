@@ -167,7 +167,10 @@ button .sv{margin-right:6px;vertical-align:-3px}
 #cmd .cb.k-atk{--c:var(--atk)}#cmd .cb.k-def{--c:var(--def)}#cmd .cb.k-sup{--c:var(--sup)}#cmd .cb.k-mv{--c:var(--mv)}#cmd .cb.k-inf{--c:var(--inf)}#cmd .cb.k-neu{--c:var(--neu)}
 #cmd #fc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;max-width:220px}
 #cmd .sep{height:1px;background:rgba(255,255,255,.07);margin:2px 0}
-@media (max-width:600px){#cmd{min-width:160px;padding:6px}#cmd button.cb{padding:4px 8px 4px 4px;font-size:13px}#cmd .cbi{width:26px;height:26px}}
+@media (max-width:600px){.cmdon #order,.cmdon #lvBtn{visibility:hidden}}
+#cmd.dockb{right:6px;bottom:6px;flex-direction:row;flex-wrap:wrap;min-width:0;padding:6px;gap:4px}
+#cmd.dockb .ct{width:100%;padding:0 2px 4px}#cmd.dockb .sep{display:none}#cmd.dockb #fc{width:100%;max-width:none}
+#cmd.dockb button.cb{width:auto;flex:1 1 30%;padding:4px 6px 4px 4px;font-size:12px;gap:5px}#cmd.dockb .cbl small{display:none}#cmd.dockb .cbi{width:24px;height:24px}#cmd.dockb .cbi .sv{width:14px;height:14px}
 #zoomUI button{border-radius:12px}
 /* 상태창 */
 #stw{background:rgba(4,6,10,.72);backdrop-filter:blur(4px);z-index:12;padding:10px}
@@ -1217,13 +1220,13 @@ const IC={move:0,atk:1,skill:2,wait:3,cancel:4,flag:5};
 function ibtn(ic,label,cls,fn,dis){const b=btn(label,cls,fn,dis);if(ic!=null)b.insertAdjacentHTML('afterbegin',svg(ic==='wait'?'wait':ic));return b;}
 function cbtn(kind,ic,label,sub,fn,dis){const b=document.createElement('button');b.className='cb k-'+kind;b.disabled=!!dis;b.innerHTML=`<span class="cbi">${svg(ic)}</span><span class="cbl">${label}${sub?`<small>${sub}</small>`:''}</span>`;b.onclick=e=>{e.stopPropagation();snd('sel');fn();};return b;}
 const cmdEl=$('cmd'),zui=$('zoomUI');let cmdU=null;
-function hideCmd(){cmdEl.style.display='none';cmdU=null;}
+function hideCmd(){cmdEl.style.display='none';cmdU=null;$('view').classList.remove('cmdon');}
 function showCmd(u,title,items,pre,sub){cmdEl.innerHTML='';if(title){const t=document.createElement('div');t.className='ct';t.innerHTML=`${u&&u.hid?'<canvas width="28" height="28"></canvas>':''}<div>${title}${sub?`<small>${sub}</small>`:''}</div>`;cmdEl.appendChild(t);const pc=t.querySelector('canvas');if(pc)portrait(pc,u.hid);}
  if(pre){const d=document.createElement('div');d.id='fc';d.innerHTML=pre;cmdEl.appendChild(d);}
- for(const b of items)cmdEl.appendChild(b);cmdEl.style.display='flex';cmdU=u;placeCmd();}
-function placeCmd(){if(!cmdU||cmdEl.style.display==='none')return;const r=cv.getBoundingClientRect(),v=$('view').getBoundingClientRect();const [sx,sy]=iso(cmdU.fx,cmdU.fy,cmdU.fh);
- const w=cmdEl.offsetWidth,h=cmdEl.offsetHeight;let x=r.left-v.left+(sx+16)*r.width/LW,y=r.top-v.top+(sy-30)*r.height/LH-h/2;
- if(x+w>v.width-6)x=r.left-v.left+(sx-16)*r.width/LW-w;x=Math.max(6,Math.min(v.width-w-6,x));y=Math.max(6,Math.min(v.height-h-6,y));cmdEl.style.left=x+'px';cmdEl.style.top=y+'px';}
+ for(const b of items)cmdEl.appendChild(b);cmdEl.style.display='flex';cmdU=u;$('view').classList.add('cmdon');placeCmd();}
+function placeCmd(){if(!cmdU||cmdEl.style.display==='none')return;const v=$('view').getBoundingClientRect();const mob=v.width<=600;cmdEl.classList.toggle('dockb',mob);
+ if(mob){cmdEl.style.left='6px';cmdEl.style.top='auto';return;}
+ const h=cmdEl.offsetHeight,w=cmdEl.offsetWidth;cmdEl.style.left=(v.width-w-64)+'px';cmdEl.style.top=Math.max(64,Math.min(v.height-h-8,(v.height-h)/2))+'px';}
 function skillBtns(){const H=HERO[sel.hid];return H.skills.map((s,i)=>{let ok=sel.cd[i]===0;if(s.kind==='atk')ok=ok&&targetsFrom(sel,sel.x,sel.y,s.r).length>0;
   if(s.id==='sweep')ok=ok&&alive('e').some(e=>dist(e,sel)===1);
   if(s.kind==='heal')ok=ok&&alive('a').some(a=>inRange(s.r,sel,a)&&a.hp<a.mhp);
@@ -1247,7 +1250,7 @@ function refreshActs(){
    html=`${a.name} → ${d.name}<br>피해 <b>${dm}</b>${dm>=d.hp?' (격파!)':` (남은 HP ${d.hp-dm})`}${skill&&skill.ignite?' · 불길 발생':''}<br>${cnt?`반격 <b>${calcDmg(d,a)}</b>`:'반격 없음'}`;}
   setActs([]);const at={fx:d.x,fy:d.y,fh:tileTop(d.x,d.y)};
   const sup=skill&&skill.kind==='heal';showCmd(at,skill?skill.name:'공격',[cbtn(sup?'sup':'atk',sup?'heal':'check','확정','',doAction),cbtn('neu','undo','뒤로','',()=>{state='target';pending=null;showCard(sel);refreshActs();})],html);}}
-function back(){state=origin.moved?'action':'menu';targets=null;skill=null;reach=null;showCard(sel);refreshActs();}
+function back(){state=origin.moved?'action':'menu';skill=null;reach=state==='menu'?bfs(sel):null;targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);showCard(sel);refreshActs();}
 function enterTarget(sk){skill=sk;state='target';reach=null;const r=sk?sk.r:[sel.rmin,sel.rmax];
  if(sk&&sk.kind==='area')targets=rangeTiles(sel.x,sel.y,r).map(t=>({x:t.x,y:t.y,tile:1}));
  else if(sk&&sk.kind==='heal')targets=alive('a').filter(a=>inRange(r,sel,a));
@@ -1270,13 +1273,13 @@ async function doAction(){const a=sel,d=pending,s=skill;busy=true;state='busy';s
  else if(s&&s.kind==='heal'){faceTo(a,d);setAnim(a,'skill');await sleep(250);await heal(d,12,a);setAnim(a,null);}
  else await attack(a,d,s?{ignite:!!s.ignite,bonus:s.bonus}:{});
  busy=false;skill=null;if(await checkEnd())return;finishUnit(a);}
-function cancel(){if(state==='action'&&origin.moved){Object.assign(sel,{x:origin.x,y:origin.y,fx:origin.x,fy:origin.y,face:origin.face});sel.fh=tileTop(sel.x,sel.y);origin.moved=false;state='menu';reach=null;showCard(sel);refreshActs();return;}
+function cancel(){if(state==='action'&&origin.moved){Object.assign(sel,{x:origin.x,y:origin.y,fx:origin.x,fy:origin.y,face:origin.face});sel.fh=tileTop(sel.x,sel.y);origin.moved=false;state='menu';reach=bfs(sel);targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);showCard(sel);refreshActs();return;}
  if(state==='move'){state='menu';reach=null;showCard(sel);refreshActs();return;}
  sel=null;reach=null;targets=null;skill=null;state='idle';showCard(null);refreshActs();}
 function nextAlly(){return [leader(),...alive('a')].find(u=>u&&!u.dead&&!u.acted&&!u.npc&&!u.ghost);}
 function finishUnit(u){u.acted=true;sel=null;reach=null;targets=null;pending=null;skill=null;state='idle';showCard(null);refreshActs();setTimeout(()=>centerOn(nextAlly()),250);
  if(!alive('a').some(x=>!x.acted))setTimeout(endTurn,350);}
-function selectUnit(u){centerOn(u);sel=u;origin={x:u.x,y:u.y,face:u.face,moved:false};reach=null;state='menu';snd('sel');showCard(u);refreshActs();}
+function selectUnit(u){centerOn(u);sel=u;origin={x:u.x,y:u.y,face:u.face,moved:false};reach=bfs(u);state='menu';targets=targetsFrom(u,u.x,u.y,[u.rmin,u.rmax]);snd('sel');showCard(u);refreshActs();}
 function banner(txt,cls){const b=$('banner');b.className=cls===true?'enemy':cls||'';b.firstChild.textContent=txt;void b.offsetWidth;b.className+=' show';}
 async function checkEnd(){const L=leader();if(!L||L.dead){defeat();return true;}
  if(!alive('e').length){scene='story';busy=true;setActs([]);banner('승리!','gold');await sleep(1500);busy=false;
@@ -1416,8 +1419,8 @@ async function onTap(ev){
   if(u){inspect=u;state='inspect';showCard(u);refreshActs();return;}
   if(gas){showCard(gas);state='idle';return;}state='idle';showCard(null);return;}
  if(state==='move'||state==='action'||state==='menu'){
-  if(state==='move'&&reach&&reach.has(K(p.x,p.y))&&(!u||u===sel)){if(u===sel)return;
-   busy=true;setActs([]);const path=pathTo(reach,p.x,p.y);reach=null;await moveAlong(sel,path);origin.moved=true;busy=false;state='action';refreshActs();showCard(sel);return;}
+  if((state==='move'||state==='menu')&&reach&&reach.has(K(p.x,p.y))&&(!u||u===sel)){if(u===sel)return;
+   busy=true;setActs([]);targets=null;const path=pathTo(reach,p.x,p.y);reach=null;await moveAlong(sel,path);origin.moved=true;busy=false;state='action';centerOn(sel);targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);refreshActs();showCard(sel);return;}
   if(u&&u.side==='a'&&!u.acted&&u!==sel&&(state==='move'||state==='menu')){selectUnit(u);return;}
   if(u===sel&&state==='menu'){state='move';reach=bfs(sel);refreshActs();return;}
   const tg=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);const t=u||gas;
@@ -1492,6 +1495,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  for(const [k] of fires){const [x,y]=k.split(',').map(Number);hl(x,y,`rgba(255,60,20,${.35+Math.sin(t*6+x)*.1})`,'rgba(255,120,60,.95)');}
  if(scene==='battle'){
   if(reach&&sel){const en=sel.side==='e';for(const [,n] of reach)hl(n.x,n.y,en?'rgba(255,80,60,.22)':'rgba(80,200,255,.24)',en?'rgba(255,140,120,.8)':'rgba(150,235,255,.9)');}
+  if(sel&&targets&&(state==='menu'||state==='action'||state==='move'))for(const tg of targets)if(!tg.tile)hl(tg.x,tg.y,`rgba(255,60,40,${.3+Math.sin(t*6)*.12})`,'rgba(255,120,90,.95)');
   if(sel&&(state==='target'||state==='confirm')){const r=skill?skill.r:[sel.rmin,sel.rmax];const heal=skill&&skill.kind==='heal';
    for(const tl of rangeTiles(sel.x,sel.y,r))hl(tl.x,tl.y,heal?'rgba(80,255,120,.2)':'rgba(255,70,50,.22)',heal?'rgba(120,255,160,.75)':'rgba(255,110,80,.75)');
    if(skill&&skill.kind==='area'&&pending)for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const x=pending.x+dx,y=pending.y+dy;if(inB(x,y)&&ter[y][x].t!=='X')hl(x,y,'rgba(255,200,40,.4)','#ffe080');}}
