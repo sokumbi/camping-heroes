@@ -7,7 +7,7 @@
 <style>
 html,body{margin:0;height:100%;background:#07090a;overflow:hidden;color:#f3ead8;
  font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
- touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #app{position:absolute;inset:0;display:flex;flex-direction:column}
 #hud{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;
  background:linear-gradient(#1c1610,#0d0b09);border-bottom:1px solid #4a3a22}
@@ -16,8 +16,8 @@ html,body{margin:0;height:100%;background:#07090a;overflow:hidden;color:#f3ead8;
 #turn{font-size:12px;white-space:nowrap}#turn b{color:#ffd36a}
 #phase{font-size:11px;padding:2px 8px;border-radius:10px;background:#2b6a4a;white-space:nowrap}
 #phase.enemy{background:#8a2b22}
-#view{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-canvas#cv{display:block;image-rendering:pixelated;image-rendering:crisp-edges;flex:none}
+#view{touch-action:none;flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas#cv{touch-action:none;display:block;image-rendering:pixelated;image-rendering:crisp-edges;flex:none}
 #panel{flex:0 0 auto;min-height:94px;display:flex;gap:10px;align-items:stretch;padding:8px 10px;
  background:linear-gradient(#15110d,#0b0908);border-top:1px solid #4a3a22;box-sizing:border-box}
 #card{display:flex;gap:8px;align-items:center;min-width:0;flex:1}
@@ -299,7 +299,7 @@ button .sv{margin-right:6px;vertical-align:-3px}
 "use strict";
 {
 // ================= 유틸 =================
-const LW=480,LH=300,OX=240;let MW=12,MH=12,OY=78;
+let LW=480,LH=300,OX=240;let MW=12,MH=12,OY=78;
 const RS=2;const cv=document.getElementById('cv'),ctx=cv.getContext('2d');cv.width=LW*RS;cv.height=LH*RS;
 const SPR=new Image();SPR.src='sprites.png';const SMAP={"bear_atk":[0,0,153,146],"sebi_skill":[155,0,49,146],"bear":[206,0,98,140,50],"hongi_atk":[306,0,98,133],"hongi_bbq":[406,0,98,133],"bandal_skill":[0,148,73,114],"bandal_atk":[75,148,56,105],"wani_skill":[133,148,79,101],"wani":[214,148,51,100,27],"camper2":[267,148,43,98,24],"fisher":[312,148,56,98,29],"owner":[370,148,54,98,25],"sol_skill":[426,148,61,98],"wani_walk":[0,264,52,98],"shop":[54,264,49,96,22],"sol":[105,264,43,96,21],"sol_run":[150,264,51,96],"sol_walk":[203,264,48,96],"wani_run":[253,264,54,96],"hongi":[309,264,56,95,28],"sebi":[367,264,47,95,18],"sick":[416,264,39,94,21],"hongi_walk":[0,364,64,94],"hongi_run":[66,364,67,92],"sol_atk":[135,364,93,91],"hongi_shield":[230,364,88,90],"sebi_walk":[320,364,47,88],"sebi_atk":[369,364,86,87],"wani_atk":[0,460,59,77],"kid":[61,460,31,76,16],"hongi_ko":[94,460,113,66],"catfish_atk":[209,460,68,64],"bandal":[279,460,56,62,39],"bandal_walk":[337,460,86,61],"catfish":[0,539,88,56,47],"bandal_run":[90,539,90,55],"dog":[182,539,70,50,35],"cat":[254,539,45,48,38],"cat_atk":[301,539,46,47],"piglet":[349,539,64,46,33],"piglet_atk":[415,539,51,45],"snakehead_atk":[468,539,40,45],"snake":[0,597,49,44,17],"bandal_ko":[51,597,93,44],"dog_atk":[146,597,62,44],"raccoon":[210,597,52,42,26],"wani_ko":[264,597,93,42],"snake_atk":[359,597,33,41],"crow":[394,597,48,40,25],"snakehead":[444,597,63,40,18],"squirrel":[0,643,41,40,23],"raccoon_atk":[43,643,52,40],"mole_atk":[97,643,39,39],"otter_atk":[138,643,103,39],"sol_ko":[243,643,78,37],"squirrel_atk":[323,643,39,37],"mole":[364,643,44,36,21],"otter":[410,643,50,36,31],"crow_atk":[462,643,30,35],"rat_atk":[0,685,38,33],"rat":[40,685,55,32,25],"sebi_ko":[97,685,90,32],"drone":[189,685,23,11,12]};
 const sprOK=()=>SPR.complete&&SPR.naturalWidth>0;
@@ -477,9 +477,7 @@ const WORLD=[
  {id:'jiri',name:'지리산 캠핑장',x:224,y:198,desc:'깊은 숲의 캠핑장. 멧돼지 무리가 사납다. (다음 업데이트)'},
  {id:'jeju',name:'제주 오름 캠핑장',x:222,y:281,desc:'바람의 오름. 돌하르방이 움직인다는 소문. (다음 업데이트)'},
 ];
-(function(){for(const C of CH){const W=C.walk;if(!W)continue;const R=rng(77);const T=W.T,h=T.length,w=T[0].length;const taken=new Set(W.objs.map(o=>o.x+','+o.y));for(const f of W.foes)taken.add(f.x+','+f.y);
- const dist=(x,y)=>{let m=9;for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)if(T[yy][xx]==='D')m=Math.min(m,Math.abs(xx-x)+Math.abs(yy-y));return m;};
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(T[y][x]!=='G'||taken.has(x+','+y))continue;const d=dist(x,y);if(d>=2&&R()<(d>=3?.5:.28))W.objs.push({k:'tree',x,y,g:R()<.4?1:0});}}})();
+
 const KOR=[[178,22],[200,18],[230,24],[262,14],[292,20],[300,40],[306,70],[318,105],[326,140],[330,172],[322,198],[304,214],[282,222],[262,236],[240,240],[222,248],[204,244],[190,236],[178,222],[184,206],[172,192],[176,172],[166,150],[172,132],[160,118],[168,100],[176,82],[170,62],[182,44]];
 const WORLD_INTRO=[['N','며칠 뒤. 캠핑히어로즈는 서비의 낡은 SUV에 짐을 싣고 있었다.'],['N','그때, 숲에서 커다란 그림자가 어슬렁어슬렁 다가왔다.'],
  ['wani','고, 곰이다! …어? 가슴에 반달… 그때 그 곰이잖아?'],['bandal','크르릉…♪'],
@@ -530,6 +528,7 @@ const CAMP={gapyeong:{name:'가평 계곡 캠핑장',pal:()=>G.flags.gapyeong_cl
    pre:[['N','매점 창고 앞. 들쥐 떼가 과자 상자를 갉아 먹고 있다.'],['hongi','과자를 훔쳐 먹는 건 명백한 범죄야! 증거도 확실하고!']],
    post:[['N','창고의 들쥐들을 모두 쫓아냈다! 매점 사장님께 알리자.']],onWin:()=>{G.q.storage=2;}},
  }}};
+
 const QDEF={storage:{name:'매점 창고의 들쥐',st:['','매점 왼쪽 뒤 창고의 들쥐를 쫓아내자','매점 사장님께 알리자','완료']},
  kite:{name:'준이의 연',st:['','계곡 쪽 큰 나무에서 연을 꺼내자','놀이터의 준이에게 돌려주자','완료']},
  bag:{name:'낚시꾼의 가방',st:['','하류 갈대숲에서 가방을 찾자','낚시꾼에게 돌려주자','완료']}};
@@ -543,15 +542,54 @@ let soundOn=true,view='iso',fogOn=false,zoom=1,panX=0,panY=0;
 
 // ================= 지도 =================
 const terr=document.createElement('canvas');terr.width=LW*RS;terr.height=LH*RS;
+function setLogical(w,h){if(w===LW&&h===LH)return;LW=w;LH=h;cv.width=LW*RS;cv.height=LH*RS;terr.width=LW*RS;terr.height=LH*RS;}
 const TOP={A:'#d8c08a',G:'#6f9436',B:'#5c8a2e',D:'#a5845a',M:'#5e4a32',P:'#a06c3a',C:'#4c4460',X:'#5a5068',W:'#2b5f7c'};
 function loadMap(C){
- view='iso';MH=C.T.length;MW=C.T[0].length;OY=MH>12?60:78;ter=[];
+ view='iso';MH=C.T.length;MW=C.T[0].length;ter=[];let mh=1;for(const r of (C.H||[]))for(const ch of r)mh=Math.max(mh,+ch);
+ setLogical(Math.max(480,(MW+MH)*16+48),Math.max(300,(MW+MH)*8+mh*8+80));OX=Math.round(LW/2+(MH-MW)*8);OY=40+mh*8+Math.max(0,Math.round((LH-((MW+MH)*8+mh*8+80))/2));
  for(let y=0;y<MH;y++){ter.push([]);for(let x=0;x<MW;x++){const t=C.T[y][x];let h=C.H?+C.H[y][x]:(t==='X'?5:1);if(t==='W')h=0;ter[y].push({t,h});}}
  OBJ=C.objs.map(o=>Object.assign({alive:1},o));
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[y][x].t==='B')OBJ.push({k:'bush',x,y,alive:1});
- fires=new Map();fogOn=!!C.fog;{const v=$('view');if(v.clientHeight>v.clientWidth*1.2){zoom=1.7;}else if(zoom<1.01){zoom=1;}panX=panY=0;camT=null;}curPal=typeof C.pal==='function'?C.pal():C.pal;prerender();if(typeof fit==='function')fit();
+ fires=new Map();fogOn=!!C.fog;{const v=$('view');if(v.clientHeight>v.clientWidth*1.2){zoom=Math.min(3.2,1.7*LW/480);}else if(zoom<1.01){zoom=1;}panX=panY=0;camT=null;}curPal=typeof C.pal==='function'?C.pal():C.pal;prerender();if(typeof fit==='function')fit();
 }
 const BLOCK={tree:1,rock:1,tent:1,bigtent:1,fire:1,gas:1,box:1,crystal:1,chair:1,shop:1,bld:1,cave:1,car:1,crate:1,bench:1,trash:1,slide:1,swing:1,sign:1};
+
+// ================= 맵 1.5배 확장 + 지형 높낮이 =================
+const MSC=1.5;
+function scaleMap(C,hills){if(!C||C._sc)return;C._sc=1;const T0=C.T,H0=C.H,h0=T0.length,w0=T0[0].length,h1=Math.round(h0*MSC),w1=Math.round(w0*MSC);
+ const sx=x=>Math.min(w0-1,Math.floor(x/MSC)),sy=y=>Math.min(h0-1,Math.floor(y/MSC));
+ C.T=[];for(let y=0;y<h1;y++){let r='';for(let x=0;x<w1;x++)r+=T0[sy(y)][sx(x)];C.T.push(r);}
+ if(H0){C.H=[];for(let y=0;y<h1;y++){let r='';for(let x=0;x<w1;x++)r+=H0[sy(y)][sx(x)];C.H.push(r);}}
+ const P=v=>Math.min(Math.floor(v*MSC+.25),w1-1);
+ C.objs=C.objs.map(o=>Object.assign({},o,{x:P(o.x),y:Math.min(Math.floor(o.y*MSC+.25),h1-1)}));
+ const BL=new Set();for(const o of C.objs){if(!BLOCK[o.k])continue;for(let yy=0;yy<(o.h||1);yy++)for(let xx=0;xx<(o.w||1);xx++)BL.add((o.x+xx)+','+(o.y+yy));}
+ const used=new Set();
+ const free=(x,y,swim)=>x>=0&&y>=0&&x<w1&&y<h1&&!BL.has(x+','+y)&&!used.has(x+','+y)&&C.T[y][x]!=='X'&&(swim||C.T[y][x]!=='W');
+ const place=(x,y,swim)=>{x=Math.min(Math.floor(x*MSC+.25),w1-1);y=Math.min(Math.floor(y*MSC+.25),h1-1);
+  for(let r=0;r<6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(free(x+dx,y+dy,swim)){used.add((x+dx)+','+(y+dy));return [x+dx,y+dy];}}return [x,y];};
+ const mv=(o,swim)=>{const [x,y]=place(o.x,o.y,swim);o.x=x;o.y=y;};
+ if(C.allies)C.allies=C.allies.map(a=>{const b=Object.assign({},a);mv(b);return b;});
+ if(C.enemies)C.enemies=C.enemies.map(a=>{const b=Object.assign({},a);const M=MON[a.t]||{};mv(b,M.swim||M.fly);return b;});
+ if(C.spawn)C.spawn=C.spawn.map(([x,y])=>place(x,y));
+ if(C.npcs)C.npcs=C.npcs.map(a=>{const b=Object.assign({},a);mv(b);return b;});
+ if(C.foes)C.foes=C.foes.map(a=>{const b=Object.assign({},a);mv(b);return b;});
+ if(C.events)C.events=C.events.map(a=>{const b=Object.assign({},a);b.x=Math.min(Math.floor(a.x*MSC+.25),w1-1);b.y=Math.min(Math.floor(a.y*MSC+.25),h1-1);return b;});
+ if(C.start){const s0=place(C.start[0],C.start[1]);used.delete(s0.join(','));C.start=s0;}
+ if(hills&&!H0)makeHills(C,BL);}
+function makeHills(C,BL){const h=C.T.length,w=C.T[0].length;const R=rng(w*31+h*7+C.T[0].charCodeAt(0));
+ const P=[];for(let i=0;i<4;i++)P.push({x:R()*w,y:R()*h,r:2.5+R()*4,a:1+R()*1.6});
+ const H=[];for(let y=0;y<h;y++){H.push([]);for(let x=0;x<w;x++){const t=C.T[y][x];if(t==='W'){H[y].push(0);continue;}if(t==='X'){H[y].push(5);continue;}
+  let v=1;for(const p of P){const d=Math.hypot(x-p.x,y-p.y);v+=p.a*Math.max(0,1-d/p.r);}if(t==='D'||t==='P'||t==='A')v=1+(v-1)*.45;H[y].push(Math.max(1,Math.min(3,Math.round(v))));}}
+ for(let it=0;it<8;it++)for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(C.T[y][x]==='W'||C.T[y][x]==='X')continue;let mn=9;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h||C.T[ny][nx]==='X')continue;mn=Math.min(mn,C.T[ny][nx]==='W'?0:H[ny][nx]);}
+  if(H[y][x]>mn+1)H[y][x]=mn+1;}
+ C.H=H.map(r=>r.join(''));}
+for(const k in MON)if(MON[k].ar)MON[k].ar=Math.ceil(MON[k].ar*MSC);
+for(const C of CH){scaleMap(C,true);if(C.walk)scaleMap(C.walk,true);}
+for(const k in CAMP){const Cm=CAMP[k];scaleMap(Cm,true);for(const b in Cm.battles)scaleMap(Cm.battles[b],!/cave/.test(Cm.battles[b].pal));}
+(function(){for(const C of CH){const W=C.walk;if(!W)continue;const R=rng(77);const T=W.T,h=T.length,w=T[0].length;const taken=new Set(W.objs.map(o=>o.x+','+o.y));for(const f of W.foes)taken.add(f.x+','+f.y);
+ const dist=(x,y)=>{let m=9;for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)if(T[yy][xx]==='D')m=Math.min(m,Math.abs(xx-x)+Math.abs(yy-y));return m;};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(T[y][x]!=='G'||taken.has(x+','+y))continue;const d=dist(x,y);if(d>=2&&R()<(d>=3?.5:.28))W.objs.push({k:'tree',x,y,g:R()<.4?1:0});}}})();
 function blockAt(x,y){for(const o of OBJ){if(!BLOCK[o.k]||!o.alive)continue;const w=o.w||1,h=o.h||1;if(x>=o.x&&x<o.x+w&&y>=o.y&&y<o.y+h)return o;}return null;}
 const inB=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
 function bricks(c,sx,sy,sd,face,col){
@@ -1011,17 +1049,17 @@ function startBattle(saved){scene='battle';phase='player';
   saved.units.forEach((s,i)=>{const u=units[i];if(!u)return;Object.assign(u,s);u.cd=[...(u.cd||[]),0,0,0].slice(0,3);u.fx=u.x;u.fy=u.y;u.fh=tileTop(u.x,u.y);if(u.dead)u.alpha=0;});}
  else{turn=1;partyAtStart=clone(G.party);}
  if(!partyAtStart)partyAtStart=clone(G.party);
- G.battle=null;hud();showCard(null);refreshActs();autosave();if(zoom<1.4){zoom=1.4;fit();}setTimeout(()=>centerOn(leader()),50);setTimeout(autoSel,1500);banner(saved?'전투 재개':'전투 시작',false);}
+ G.battle=null;hud();showCard(null);refreshActs();autosave();{const zt=Math.min(3.2,Math.max(1.4,1.3*LW/480));if(zoom<zt){zoom=zt;fit();}}setTimeout(()=>centerOn(leader()),50);setTimeout(autoSel,1500);banner(saved?'전투 재개':'전투 시작',false);}
 function loadGame(s){if(!s)return;G=clone(s);if(G.mode==='end'){G.mode='world';}partyAtStart=null;enterScene();toast('불러왔어요');}
 function toTitle(){hideOv();scene='title';$('dlg').style.display='none';dlgLines=null;G=null;loadMap(CH[3]);units=[];uid=0;
- const demo={hongi:[5,6],sebi:[4,7],wani:[6,8],sol:[3,8]};G={party:{sebi:{lv:1},wani:{lv:1},hongi:{lv:1},sol:{lv:1}}};
+ const demo={hongi:[8,9],sebi:[6,11],wani:[9,12],sol:[5,12]};G={party:{sebi:{lv:1},wani:{lv:1},hongi:{lv:1},sol:{lv:1}}};
  for(const k in demo){const u=mkHero(k,demo[k][0],demo[k][1]);u.face=k==='wani'?-1:1;}G=null;
  $('title').style.display='flex';$('menuBtn').style.display='none';$('chap').textContent='캠핑히어로즈';$('turn').textContent='';$('phase').style.display='none';
  $('bCont').disabled=!latestSave();$('bLoad').disabled=!latestSave();setActs([]);$('info').innerHTML='<div class="hint">40대 아저씨 셋의 캠핑 생존기. 전국 캠핑장의 던전을 정화하라!</div>';portrait($('portrait'),null);}
 
 // ================= 전국 지도 =================
 let wsel='gapyeong',travelAnim=null;
-function enterWorld(){G.mode='world';view='world';units=[];OBJ=[];fires=new Map();scene='world';hud();
+function enterWorld(){G.mode='world';view='world';setLogical(480,300);fit();units=[];OBJ=[];fires=new Map();scene='world';hud();
  if(!G.flags.worldIntro){scene='story';showCard(null);setActs([]);autosave();
   playDialogue(WORLD_INTRO,()=>{G.flags.worldIntro=1;G.idx=0;if(!G.joined.includes('bandal'))G.joined.push('bandal');
    if(!G.party.bandal)G.party.bandal={lv:Math.max(2,G.party[G.hero].lv),exp:0};enterWorld();},true);return;}
@@ -1072,7 +1110,7 @@ function enterField(){const C=fdef();scene='field';if(G.mode!=='walk')G.mode='fi
  for(const f of (C.foes||[])){const m=mkMon(f.t,f.x,f.y);m.sym=1;}
  leaderU=mkHero(G.hero,G.pos[0],G.pos[1]);
  followers=G.joined.filter(h=>h!==G.hero).map(h=>{const u=mkHero(h,G.pos[0],G.pos[1]);u.ghost=1;return u;});
- placeFollowers();hud();autosave();fieldPanel();setTimeout(()=>centerOn(leaderU),50);
+ placeFollowers();hud();autosave();fieldPanel();{const zt=Math.min(3.2,Math.max(1.2,1.2*LW/480));if(zoom<zt){zoom=zt;fit();}}setTimeout(()=>centerOn(leaderU),50);
  const ik=(C.key||G.camp)+'_intro';if(!G.flags[ik]){G.flags[ik]=1;say(C.intro).then(fieldPanel);}}
 function placeFollowers(){const used=new Set([K(leaderU.x,leaderU.y)]);for(const u of units)if(u.npc)used.add(K(u.x,u.y));
  const q=[[leaderU.x,leaderU.y]],seen=new Set(q.map(a=>K(...a)));const free=[];
@@ -1435,7 +1473,7 @@ const ptrs=new Map();let drag=null,pinch=null;
 let camT=null;
 function centerOn(u){if(!u)return;const r=cv.getBoundingClientRect(),v=$('view').getBoundingClientRect();const [sx,sy]=iso(u.fx,u.fy,u.fh);
  const ux=r.left+sx*r.width/LW,uy=r.top+(sy-14)*r.height/LH;camT={x:panX+(v.left+v.width/2-ux),y:panY+(v.top+v.height/2-uy)};}
-function setZoom(z,cx,cy){camT=null;z=Math.max(1,Math.min(3,z));const v=$('view').getBoundingClientRect();const vx=v.left+v.width/2,vy=v.top+v.height/2;
+function setZoom(z,cx,cy){camT=null;z=Math.max(1,Math.min(4,z));const v=$('view').getBoundingClientRect();const vx=v.left+v.width/2,vy=v.top+v.height/2;
  if(cx==null){cx=vx;cy=vy;}const r=z/zoom;panX=cx-vx-(cx-vx-panX)*r;panY=cy-vy-(cy-vy-panY)*r;zoom=z;fit();}
 cv.addEventListener('pointerdown',ev=>{try{cv.setPointerCapture(ev.pointerId);}catch(e){}ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:zoom};drag=null;}
@@ -1444,7 +1482,11 @@ cv.addEventListener('pointermove',ev=>{if(!ptrs.has(ev.pointerId))return;ptrs.se
  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];setZoom(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);return;}
  if(drag&&zoom>1){const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>8)drag.moved=true;if(drag.moved){camT=null;panX=drag.px+dx;panY=drag.py+dy;fit();}}});
 function ptrEnd(ev,tap){ptrs.delete(ev.pointerId);if(pinch){if(ptrs.size<2){pinch=null;drag=null;}return;}const d=drag;drag=null;if(tap&&d&&!d.moved)onTap(ev);}
-cv.addEventListener('pointerup',ev=>ptrEnd(ev,true));cv.addEventListener('pointercancel',ev=>ptrEnd(ev,false));
+cv.addEventListener('pointerup',ev=>ptrEnd(ev,true));
+for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});cv.addEventListener('pointercancel',ev=>ptrEnd(ev,false));
 $('view').addEventListener('wheel',ev=>{if(!['battle','field','story'].includes(scene)||view!=='iso')return;ev.preventDefault();setZoom(zoom*(ev.deltaY<0?1.2:1/1.2),ev.clientX,ev.clientY);},{passive:false});
 $('zIn').onclick=e=>{e.stopPropagation();snd('sel');setZoom(zoom*1.3);};$('zOut').onclick=e=>{e.stopPropagation();snd('sel');setZoom(zoom/1.3);};
 
@@ -1533,9 +1575,9 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
   const g=ctx.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,'rgba(225,220,210,.22)');g.addColorStop(1,'rgba(225,220,210,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}}
  const vg=ctx.createRadialGradient(LW/2,LH/2,LH*.35,LW/2,LH/2,LH*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,curPal==='cave'?'rgba(0,0,0,.75)':'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,LW,LH);
  requestAnimationFrame(frame);}
-function fit(){const v=$('view');const vw=v.clientWidth,vh=v.clientHeight;const s=(vw<vh?Math.min(vw/(MW>12?452:392),vh/LH):Math.min(vw/LW,vh/LH))*zoom;
+function fit(){const v=$('view');const vw=v.clientWidth,vh=v.clientHeight;const s=(vw<vh?Math.min(vw/(LW*.84),vh/LH):Math.min(vw/LW,vh/LH))*zoom;
  const w=Math.floor(LW*s),h=Math.floor(LH*s);cv.style.width=w+'px';cv.style.height=h+'px';
- {const mx=Math.max(0,(w-vw)/2)+(scene==='battle'||scene==='field'?w*.28:0),my=Math.max(0,(h-vh)/2)+(scene==='battle'||scene==='field'?h*.28:0);panX=Math.max(-mx,Math.min(mx,panX));panY=Math.max(-my,Math.min(my,panY));cv.style.transform=`translate(${panX}px,${panY}px)`;$('zLbl').textContent=Math.round(zoom*100)+'%';placeCmd();}}
+ {const ex=(scene==='battle'||scene==='field')?Math.min(1,(zoom-1)*3)*.28:0;const mx=Math.max(0,(w-vw)/2)+w*ex,my=Math.max(0,(h-vh)/2)+h*ex;panX=Math.max(-mx,Math.min(mx,panX));panY=Math.max(-my,Math.min(my,panY));cv.style.transform=`translate(${panX}px,${panY}px)`;$('zLbl').textContent=Math.round(zoom*100)+'%';placeCmd();}}
 window.addEventListener('resize',fit);
 SPR.onload=()=>{if(scene==='title')toTitle();};fit();toTitle();requestAnimationFrame(frame);
 }
