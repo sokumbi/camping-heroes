@@ -347,7 +347,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 
 // ================= 데이터: 캐릭터 =================
 const HERO={
- sebi:{name:'서비',cls:'화공 캠퍼',pers:'침착하고 현명한 팀의 중심. 위기일수록 차분하다. 단, 캠핑장 화장실부터 찾는 똥싸개.',wep:'부탄 토치 · 착화제',
+ sebi:{name:'서비',cls:'화공 캠퍼',pers:'침착하고 현명한 팀의 중심. 위기일수록 차분하다.',wep:'부탄 토치 · 착화제',
   base:{hp:24,atk:9,def:3,mv:4},r:[1,2],atkName:'토치 화염',fx:'flame',
   skills:[{id:'ignite',name:'착화제',kind:'atk',ignite:1,r:[2,4],bonus:2,cd:2,desc:'맞힌 칸에 2턴 불길'}]},
  wani:{name:'와니',cls:'메카 캠퍼',pers:'깐족거리고 우기지만 불리하면 운다. 기계는 잘 다룬다.',wep:'RC카 · 드론',
@@ -523,7 +523,7 @@ const WORLD=[
 ];
 
 const KOR=[[178,22],[200,18],[230,24],[262,14],[292,20],[300,40],[306,70],[318,105],[326,140],[330,172],[322,198],[304,214],[282,222],[262,236],[240,240],[222,248],[204,244],[190,236],[178,222],[184,206],[172,192],[176,172],[166,150],[172,132],[160,118],[168,100],[176,82],[170,62],[182,44]];
-const WORLD_INTRO=[['N','며칠 뒤. 캠핑히어로즈는 서비의 낡은 SUV에 짐을 싣고 있었다.'],['sebi','출발 전에 휴게소 위치부터 확인하자. 침착하게… 최대한 빨리.'],['wani','아직 시동도 안 걸었는데?!'],['N','그때, 숲에서 커다란 그림자가 어슬렁어슬렁 다가왔다.'],
+const WORLD_INTRO=[['N','며칠 뒤. 캠핑히어로즈는 서비의 낡은 SUV에 짐을 싣고 있었다.'],['N','그때, 숲에서 커다란 그림자가 어슬렁어슬렁 다가왔다.'],
  ['wani','고, 곰이다! …어? 가슴에 반달… 그때 그 곰이잖아?'],['bandal','크르릉…♪'],
  ['hongi','은혜를 갚으러 온 거야? 곰이? 논리적으로는 말이 안 되는데… 감동적이네.'],['sebi','같이 가자는 거구나. 환영한다, 반달이.'],
  ['N','반달이가 동료로 합류했다! 이제 5명이 함께 싸운다.'],['sol','첫 목적지는 가평 계곡 캠핑장이에요. 아픈 사람이 제일 많이 나왔대요!'],
@@ -1043,7 +1043,8 @@ async function explode(o,src){if(!o.alive)return;o.alive=0;snd('boom');shake=.5;
  const hits=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=o.x+dx,y=o.y+dy;if(!inB(x,y)||ter[y][x].t==='W'||ter[y][x].t==='X')continue;fires.set(K(x,y),2);
   const u=unitAt(x,y);if(u)hits.push(u);for(const b of OBJ)if(b!==o&&b.k==='gas'&&b.alive&&b.x===x&&b.y===y)hits.push(b);}
  await sleep(250);for(const u of hits){if(u.k==='gas')await explode(u,src);else await damage(u,12,'#ffb02a',src);}}
-async function attack(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
+async function attack(a,d,opt){await actionCam(a,d);try{await attack0(a,d,opt);}finally{await actionCamEnd();}}
+async function attack0(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
  const fx=a.hid?HERO[a.hid].fx:(MON[a.type].fx||'melee');const dd=dist(a,d);
  if(opt.ignite){a.pose=1;setAnim(a,'skill');await sleep(260);snd('whoosh');await proj(a,d,'fireball');await sleep(120);a.pose=0;setAnim(a,null);}
  else if(fx==='slam')await slamAnim(a,d);
@@ -1055,7 +1056,8 @@ async function attack(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
  await damage(d,dm,opt.ignite||fx==='flame'?'#ffb02a':'#fff',a);
  if(fx==='slam'&&!opt.noCounter&&!opt.ignite&&!d.dead&&dist(a,d)===1)await knock(a,d);
  if(!opt.noCounter&&!d.dead&&!a.dead&&inRange([d.rmin,d.rmax],d,a)){await sleep(150);await attack(d,a,{noCounter:true});}}
-async function droneStrike(a,tx,ty,s){s=s||{};faceTo(a,{x:tx,y:ty});a.pose=1;setAnim(a,'skill');await sleep(250);snd('whoosh');await proj(a,{x:tx,y:ty},s.pfx||'drone');a.pose=0;setAnim(a,null);snd('boom');shake=.3;
+async function droneStrike(a,tx,ty,s){await actionCam(a,{x:tx,y:ty});try{await droneStrike0(a,tx,ty,s);}finally{await actionCamEnd();}}
+async function droneStrike0(a,tx,ty,s){s=s||{};faceTo(a,{x:tx,y:ty});a.pose=1;setAnim(a,'skill');await sleep(250);snd('whoosh');await proj(a,{x:tx,y:ty},s.pfx||'drone');a.pose=0;setAnim(a,null);snd('boom');shake=.3;
  const [cx,cy]=tileCenter(tx,ty);for(let i=0;i<40;i++){const an=Math.random()*Math.PI*2,s=20+Math.random()*80;parts.push({x:cx,y:cy-6,vx:Math.cos(an)*s,vy:Math.sin(an)*s*.5-30,life:.6,max:.6,col:['#fff2a0','#ffb02a','#aaa'][i%3],s:2,g:60});}
  for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const x=tx+dx,y=ty+dy;if(!inB(x,y))continue;const u=unitAt(x,y);
   if(u&&u.side==='e'){await damage(u,Math.max(1,a.atk+(s.pow||1)-defOf(u)),'#ffd04a',a);}
@@ -1279,7 +1281,7 @@ const SCRIPTS={
  async kitetree(){const q=G.q;if(q.kite===1){await say([['N','나무 꼭대기에 걸린 노란 연을 조심스럽게 꺼냈다.']]);give('kite');q.kite=2;}
   else if(!q.kite)await say([['N','커다란 나무. 꼭대기에 노란 연이 걸려 있다.']]);else await say([['N','계곡 바람이 시원한 커다란 나무다.']]);},
  async reeds(){const q=G.q;if(q.bag===1){await say([['N','갈대숲을 헤치자 물에 젖은 낚시 가방이 나왔다!']]);give('bag');q.bag=2;}else await say([['N','갈대가 바람에 사각사각 흔들린다.']]);},
- async toilet(){await say([['N','화장실과 개수대. 다행히 막혀 있지는 않다.'],['sebi','…다행이군. 잠깐 침착하게 다녀오겠다.'],['wani','또?! 캠핑장 도착하자마자 벌써 세 번째잖아!'],['hongi','서비가 들어가면 최소 20분이야. 이건 통계적으로 검증된 사실이라고!'],['N','(서비가 화장실로 사라졌다. 팀의 중심은 지금 다른 곳에 집중하고 있다…)']]);},
+ async toilet(){await say([['N','화장실과 개수대. 다행히 막혀 있지는 않다.'],['wani','…여기서 또 사건 터지는 거 아니지?']]);},
  async storage(){const q=G.q;if(!q.storage)return say([['N','자물쇠가 걸린 창고. 안에서 찍찍 소리가 난다.']]);
   if(q.storage>=2)return say([['N','깨끗하게 정리된 창고다.']]);
   if(await ask('창고에 들어가 들쥐 떼를 쫓아낼까요?',['들어간다','나중에'])===0)enterBattle('storage');},
@@ -1368,7 +1370,7 @@ function enterTarget(sk){skill=sk;state='target';reach=null;const r=sk?sk.r:[sel
  else targets=targetsFrom(sel,sel.x,sel.y,r);
  refreshActs();infoEl.innerHTML=`<div class="hint">${sk&&sk.kind==='area'?'폭격할 <b>칸</b>을 누르세요.':sk&&sk.kind==='heal'?'회복할 <b>아군</b>을 누르세요.':'붉은 칸 안의 <b>대상</b>을 누르세요.'}</div>`;}
 async function useSkill(i){const s=heroSkills(sel.hid)[i];skill=s;skill.idx=i;const sfx=skFx(s);
- if(s.kind==='self'){busy=true;setActs([]);const u=sel;u.cd[i]=s.cd;await cutin(u,s);
+ if(s.kind==='self'){busy=true;setActs([]);const u=sel;u.cd[i]=s.cd;await actionCam(u,null);await cutin(u,s);
   if(sfx==='shield'){setAnim(u,'shield');u.buff=1;snd('heal');const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-30,s.name+'!','#9ad8ff');await sleep(700);setAnim(u,null);}
   else if(sfx==='sweep'){const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-36,s.name+'!','#ffb04a');snd('whoosh');
    u.pose=2;setAnim(u,'atk');await sleep(140);setAnim(u,'sweep');for(let k=0;k<3;k++){u.face*=-1;await sleep(70);}u.pose=3;shake=.25;
@@ -1384,13 +1386,14 @@ async function useSkill(i){const s=heroSkills(sel.hid)[i];skill=s;skill.idx=i;co
    await sleep(800);for(const e of hit)setAnim(e,null);if(!hit.length)popText(px,py-64,'…아무도 없었다','#aab2c2');}
   else if(sfx==='aoeheal'){const [px,py]=iso(u.fx,u.fy,u.fh);setAnim(u,'bbq');popText(px,py-34,s.name+'!','#ffcf6a');for(let k=0;k<20;k++)parts.push({x:px+(Math.random()-.5)*10,y:py-8,vx:(Math.random()-.5)*10,vy:-20,life:1,max:1,col:'#ddd',s:2,g:-5});
    await sleep(600);for(const a of alive('a'))if(dist(a,u)<=(s.rad??1)&&a.hp<a.mhp)await heal(a,s.amt||7,u);setAnim(u,null);}
-  busy=false;skill=null;if(await checkEnd())return;finishUnit(u);return;}
+  await actionCamEnd();busy=false;skill=null;if(await checkEnd())return;finishUnit(u);return;}
  enterTarget(s);}
 async function doAction(){const a=sel,d=pending,s=skill;busy=true;state='busy';setActs([]);targets=null;
- if(s){a.cd[s.idx]=s.cd;await cutin(a,s);}
+ if(s){a.cd[s.idx]=s.cd;await actionCam(a,d);await cutin(a,s);}
  if(s&&s.kind==='area')await droneStrike(a,d.x,d.y,s);
  else if(s&&s.kind==='heal'){faceTo(a,d);setAnim(a,'skill');await sleep(250);await heal(d,s.amt||12,a);setAnim(a,null);}
  else await attack(a,d,s?{ignite:!!s.ignite,bonus:s.bonus}:{});
+ if(s)await actionCamEnd();
  busy=false;skill=null;if(await checkEnd())return;finishUnit(a);}
 function cancel(){if(state==='action'&&origin.moved){Object.assign(sel,{x:origin.x,y:origin.y,fx:origin.x,fy:origin.y,face:origin.face});sel.fh=tileTop(sel.x,sel.y);origin.moved=false;state='menu';reach=bfs(sel);targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);showCard(sel);refreshActs();return;}
  if(state==='move'){state='menu';reach=null;showCard(sel);refreshActs();return;}
@@ -1566,7 +1569,16 @@ async function onTap(ev){
   if(t){if(state==='confirm'&&pending&&pending.x===t.x&&pending.y===t.y){doAction();return;}pending=t;state='confirm';refreshActs();}}}
 // ---- 줌/드래그 ----
 const ptrs=new Map();let drag=null,pinch=null;
-let camT=null;
+let camT=null,camDepth=0,camSave=null;
+function camPan(z,wx,wy){const v=$('view');const vw=v.clientWidth,vh=v.clientHeight;const s0=(vw<vh?Math.min(vw/(LW*.84),vh/LH):Math.min(vw/LW,vh/LH))*z;return [-(wx-LW/2)*s0,-(wy-LH/2)*s0];}
+async function camTo(z,wx,wy,ms){camT=null;const z0=zoom,p0=[panX,panY];const p1=camPan(z,wx,wy);
+ await tween(ms,k=>{const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;zoom=z0+(z-z0)*e;const pz=camPan(zoom,wx,wy);panX=p0[0]+(pz[0]-p0[0])*e;panY=p0[1]+(pz[1]-p0[1])*e;fit();});}
+async function actionCam(a,d){if(scene!=='battle')return;camDepth++;if(camDepth>1)return;camSave={z:zoom,x:panX,y:panY};
+ const [ax,ay]=iso(a.fx,a.fy,a.fh);let wx=ax,wy=ay-18;if(d){const [bx,by]=iso(d.x,d.y,tileTop(d.x,d.y));wx=(ax+bx)/2;wy=(ay+by)/2-16;}
+ const span=d?Math.hypot(...[0,1].map(i=>[ax,ay][i]-(iso(d.x,d.y,tileTop(d.x,d.y)))[i])):0;const zt=Math.min(4,Math.max(zoom*1.15,(span>90?2.2:2.8)*LW/480*.75));
+ await camTo(zt,wx,wy,260);}
+async function actionCamEnd(){if(camDepth<=0)return;camDepth--;if(camDepth>0)return;await sleep(180);const c=camSave;camSave=null;if(!c)return;
+ const z0=zoom,p0=[panX,panY];await tween(300,k=>{const e=k*k*(3-2*k);zoom=z0+(c.z-z0)*e;panX=p0[0]+(c.x-p0[0])*e;panY=p0[1]+(c.y-p0[1])*e;fit();});}
 function centerOn(u){if(!u)return;const r=cv.getBoundingClientRect(),v=$('view').getBoundingClientRect();const [sx,sy]=iso(u.fx,u.fy,u.fh);
  const ux=r.left+sx*r.width/LW,uy=r.top+(sy-14)*r.height/LH;camT={x:panX+(v.left+v.width/2-ux),y:panY+(v.top+v.height/2-uy)};}
 function setZoom(z,cx,cy){camT=null;z=Math.max(1,Math.min(4,z));const v=$('view').getBoundingClientRect();const vx=v.left+v.width/2,vy=v.top+v.height/2;
