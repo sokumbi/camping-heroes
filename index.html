@@ -379,7 +379,7 @@ const MON={
  snakehead:{name:'가물치',hp:14,atk:8,def:2,mv:3,r:[1,1],ar:6,ht:24,swim:1},
  catfish:{name:'메기 대왕',hp:85,atk:13,def:5,mv:3,r:[1,2],ar:7,ht:36,boss:1,swim:1},
 };
-for(const k in MON){const M=MON[k];if(M.boss){M.hp=Math.round(M.hp*2.2);M.atk+=3;M.def+=1;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}}
+for(const k in MON){const M=MON[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}}
 const SKP={
  sebi:[{id:'flamer',name:'화염 방사',kind:'atk',r:[1,2],bonus:5,ignite:1,cd:3,desc:'가까운 적에게 강한 불길'},{id:'firework',name:'불꽃 폭죽',kind:'area',r:[2,4],pow:3,pfx:'fireball',cd:3,desc:'십자 범위 불꽃 폭발'},
   {id:'campfire',name:'모닥불 응원',kind:'self',fx:'aoeheal',amt:8,rad:1,cd:3,desc:'주변 1칸 아군 회복 8'},{id:'heatwall',name:'열기의 벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
@@ -1061,7 +1061,12 @@ async function explode(o,src){if(!o.alive)return;o.alive=0;snd('boom');shake=.5;
  const hits=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=o.x+dx,y=o.y+dy;if(!inB(x,y)||ter[y][x].t==='W'||ter[y][x].t==='X')continue;fires.set(K(x,y),2);
   const u=unitAt(x,y);if(u)hits.push(u);for(const b of OBJ)if(b!==o&&b.k==='gas'&&b.alive&&b.x===x&&b.y===y)hits.push(b);}
  await sleep(250);for(const u of hits){if(u.k==='gas')await explode(u,src);else await damage(u,12,'#ffb02a',src);}}
-async function attack(a,d,opt){await actionCam(a,d);try{await attack0(a,d,opt);}finally{await actionCamEnd();}}
+function assistants(a,d){if(a.side!=='a'||d.k)return [];return alive('a').filter(h=>h!==a&&!h.dead&&dist(h,a)<=2&&inRange([h.rmin,h.rmax],h,d)).slice(0,2);}
+async function attack(a,d,opt){opt=opt||{};await actionCam(a,d);try{await attack0(a,d,opt);
+  if(!opt.noCounter&&!opt.assist&&a.side==='a'&&!d.dead&&!d.k&&!a.dead){for(const h of assistants(a,d)){if(d.dead)break;const [hx,hy]=iso(h.fx,h.fy,h.fh);
+    fx({t:'text',x:hx,y:hy-52,txt:'협공!',col:'#ffd34a',max:1});fx({t:'ring',x:hx,y:hy+6,r0:4,r1:26,col:'#ffd34a',max:.5,w:3});snd('lv');await sleep(250);
+    await attack0(h,d,{noCounter:true,assist:true,mul:.6});}}}
+ finally{await actionCamEnd();}}
 async function attack0(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
  const fx=a.hid?HERO[a.hid].fx:(MON[a.type].fx||'melee');const dd=dist(a,d);
  if(opt.ignite){a.pose=1;setAnim(a,'skill');await sleep(260);snd('whoosh');await proj(a,d,'fireball');await sleep(120);a.pose=0;setAnim(a,null);}
@@ -1069,7 +1074,7 @@ async function attack0(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
  else if(fx==='melee'||(fx==='acorn'&&dd===1)||(fx==='throw'&&dd===1))await lunge(a,d);
  else{a.pose=1;setAnim(a,'atk');await sleep(200);snd('whoosh');await proj(a,d,fx);await sleep(100);a.pose=0;setAnim(a,null);}
  if(d.k==='gas'){await explode(d,a);return;}
- const dm=calcDmg(a,d,opt.bonus);if(d.side==='e'&&MON[d.type]&&MON[d.type].boss){const [bx,by]=iso(d.fx,d.fy,d.fh);if(bossFlank(d)>=2){popText(bx,by-56,'협공!','#ffd34a',1);screenFlash(.2,'255,220,120');}else popText(bx,by-56,'튕겨냄! (협공 필요)','#9ad8ff',1);}
+ let dm=calcDmg(a,d,opt.bonus);if(opt.mul)dm=Math.max(1,Math.round(dm*opt.mul));if(d.side==='e'&&MON[d.type]&&MON[d.type].boss){const [bx,by]=iso(d.fx,d.fy,d.fh);if(bossFlank(d)>=2){popText(bx,by-56,'협공!','#ffd34a',1);screenFlash(.2,'255,220,120');}else popText(bx,by-56,'튕겨냄! (협공 필요)','#9ad8ff',1);}
  if(opt.ignite){fires.set(K(d.x,d.y),2);const [cx,cy]=tileCenter(d.x,d.y);for(let i=0;i<25;i++)parts.push({x:cx,y:cy-8,vx:(Math.random()-.5)*80,vy:-20-Math.random()*60,life:.6,max:.6,col:i%2?'#ffb02a':'#ff4a1a',s:2,g:60});}
  await damage(d,dm,opt.ignite||fx==='flame'?'#ffb02a':'#fff',a);
  if(fx==='slam'&&!opt.noCounter&&!opt.ignite&&!d.dead&&dist(a,d)===1)await knock(a,d);
@@ -1385,7 +1390,7 @@ function refreshActs(){
   else if(skill&&skill.kind==='heal')html=`${d.name}에게 ${skill.name} → 회복 <b style="color:#7aff8a">+${Math.min(skill.amt||12,d.mhp-d.hp)}</b>`;
   else if(d.k==='gas')html='<b>부탄가스통</b>을 맞힌다 → 대폭발!';
   else{const bonus=skill?skill.bonus:0;const dm=calcDmg(a,d,bonus);const cnt=inRange([d.rmin,d.rmax],d,a)&&dm<d.hp;
-   html=`${a.name} → ${d.name}<br>피해 <b>${dm}</b>${dm>=d.hp?' (격파!)':` (남은 HP ${d.hp-dm})`}${skill&&skill.ignite?' · 불길 발생':''}<br>${cnt?`반격 <b>${calcDmg(d,a)}</b>`:'반격 없음'}`;}
+   const as=assistants(a,d);html=`${a.name} → ${d.name}${as.length?`<br><span style="color:#ffd34a">협공: ${as.map(h=>h.name).join(', ')} (각 60%)</span>`:''}<br>피해 <b>${dm}</b>${dm>=d.hp?' (격파!)':` (남은 HP ${d.hp-dm})`}${skill&&skill.ignite?' · 불길 발생':''}<br>${cnt?`반격 <b>${calcDmg(d,a)}</b>`:'반격 없음'}`;}
   setActs([]);const at={fx:d.x,fy:d.y,fh:tileTop(d.x,d.y)};
   const sup=skill&&skill.kind==='heal';showCmd(at,skill?skill.name:'공격',[cbtn(sup?'sup':'atk',sup?'heal':'check','확정','',doAction),cbtn('neu','undo','뒤로','',()=>{state='target';pending=null;showCard(sel);refreshActs();})],html);}}
 function back(){state=origin.moved?'action':'menu';skill=null;reach=state==='menu'?bfs(sel):null;targets=targetsFrom(sel,sel.x,sel.y,[sel.rmin,sel.rmax]);showCard(sel);refreshActs();}
@@ -1445,7 +1450,7 @@ $('eTitle').onclick=()=>{snd('sel');toTitle();};
 async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
  sel=null;reach=null;targets=null;inspect=null;state='busy';busy=true;showCard(null);setActs([]);
  phase='enemy';hud();banner('적군 차례',true);await sleep(1000);
- for(const u of alive('e')){u.buff=0;if(MON[u.type].boss&&u.hp<u.mhp){const v=Math.min(u.mhp-u.hp,Math.ceil(u.mhp*.07));u.hp+=v;const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-40,'재생 +'+v,'#c080ff');}}
+ for(const u of alive('e')){u.buff=0;if(MON[u.type].boss&&u.hp<u.mhp){const v=Math.min(u.mhp-u.hp,Math.ceil(u.mhp*.04));u.hp+=v;const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-40,'재생 +'+v,'#c080ff');}}
  await burnTick('e');if(await checkEnd())return;
  for(const e of alive('e')){if(e.dead)continue;await enemyAct(e);if(await checkEnd())return;}
  turn++;phase='player';hud();
