@@ -282,7 +282,7 @@ button .sv{margin-right:6px;vertical-align:-3px}
  </div>
  <div id="view">
   <canvas id="cv"></canvas>
-  <div id="banner"><span>아군 차례</span></div>
+  <div id="banner"><span>MY TURN</span></div>
   <div id="toast"></div>
   <div id="cmd"></div>
   <div id="cutin"><div class="band"></div><div class="ci"><canvas width="72" height="72"></canvas><div><div class="cs">SKILL</div><div class="cn"></div></div></div></div>
@@ -1361,7 +1361,7 @@ function hud(){$('menuBtn').style.display='';const p=$('phase');
  if(G.mode==='walk'){$('chap').textContent=CH[G.ch].title+' · '+CH[G.ch].walk.name;$('turn').textContent='';p.style.display='none';return;}
  if(G.mode==='world'||G.mode==='field'){$('chap').textContent=G.mode==='world'?'전국 캠핑장 지도':CAMP[G.camp].name+(G.flags[G.camp+'_clean']?' · 정화 완료':'');$('turn').textContent='';p.style.display='none';return;}
  const C=battleDef();$('chap').textContent=C.title;const ib=scene==='battle';
- $('turn').innerHTML=ib?`제 <b>${turn}</b> 턴`:'';p.style.display=ib?'':'none';p.textContent=phase==='player'?'아군 차례':'적군 차례';p.className=phase==='player'?'':'enemy';}
+ $('turn').innerHTML=ib?`제 <b>${turn}</b> 턴`:'';p.style.display=ib?'':'none';p.textContent=phase==='player'?'MY TURN':'ENEMY TURN';p.className=phase==='player'?'':'enemy';}
 function fillText(s){const o=HEROES.filter(h=>h!==G.hero);return s.replace(/\{L\}/g,HERO[G.hero].name).replace(/\{A\}/g,HERO[o[0]].name).replace(/\{B\}/g,HERO[o[1]].name);}
 function setupUnits(C){units=[];uid=0;
  if(C.allies){for(const a of C.allies){const id=roleId(a.r);mkHero(id,a.x,a.y);if(!G.joined.includes(id))G.joined.push(id);}}
@@ -1707,14 +1707,14 @@ $('eTitle').onclick=()=>{snd('sel');toTitle();};
 
 async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
  sel=null;reach=null;targets=null;inspect=null;state='busy';busy=true;showCard(null);setActs([]);
- phase='enemy';hud();banner('적군 차례',true);await sleep(1000);
+ phase='enemy';hud();banner('ENEMY TURN',true);await sleep(1000);
  for(const u of alive('e')){u.buff=0;if(MON[u.type].boss&&u.hp<u.mhp){const v=Math.min(u.mhp-u.hp,Math.ceil(u.mhp*.04));u.hp+=v;const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-40,'재생 +'+v,'#c080ff');}}
  await burnTick('e');if(await checkEnd())return;
  for(const e of alive('e')){if(e.dead)continue;await enemyAct(e);if(await checkEnd())return;}
  turn++;phase='player';hud();
  for(const [k,v] of [...fires]){if(v<=1)fires.delete(k);else fires.set(k,v-1);}
  for(const u of alive('a')){u.acted=false;u.buff=0;u.cd=u.cd.map(c=>Math.max(0,c-1));}
- banner('아군 차례',false);centerOn(nextAlly());await sleep(800);
+ banner('MY TURN',false);centerOn(nextAlly());await sleep(800);
  await burnTick('a');await campTick();await curseTick();if(await checkEnd())return;
  await battleEvent();if(await checkEnd())return;
  busy=false;state='idle';showCard(null);refreshActs();autosave();autoSel();}
