@@ -1460,7 +1460,7 @@ let pickHero=null;
 function openSelect(){hideOv();$('select').style.display='flex';pickHero=null;$('selGo').disabled=true;const C=$('cards');C.innerHTML='';
  for(const h of HEROES){const H=HERO[h];const d=document.createElement('div');d.className='hc';const cn=document.createElement('canvas');cn.width=96;cn.height=96;
   d.appendChild(cn);d.insertAdjacentHTML('beforeend',`<div class="n">${H.name}</div><div class="c">${H.cls} · ${H.wep}</div><p>${H.pers}</p>`);
-  d.onclick=()=>{snd('sel');pickHero=h;for(const x of C.children)x.classList.remove('on');d.classList.add('on');$('selGo').disabled=false;};
+  d.onclick=()=>{if(pickHero===h){$('selGo').click();return;}snd('sel');pickHero=h;for(const x of C.children)x.classList.remove('on');d.classList.add('on');$('selGo').disabled=false;};
   C.appendChild(d);portrait(cn,h,true);}}
 $('selBack').onclick=()=>{snd('sel');toTitle();};
 $('selGo').onclick=()=>{if(!pickHero)return;snd('sel');
