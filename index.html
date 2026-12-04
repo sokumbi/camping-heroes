@@ -349,7 +349,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const HERO={
  sebi:{name:'서비',cls:'화공 캠퍼',pers:'침착하고 현명한 팀의 중심. 위기일수록 차분하다.',wep:'부탄 토치 · 착화제',
   base:{hp:24,atk:9,def:3,mv:4},r:[1,2],atkName:'토치 화염',fx:'flame',
-  skills:[{id:'ignite',name:'착화제',kind:'atk',ignite:1,r:[2,4],bonus:2,cd:2,desc:'맞힌 칸에 2턴 불길'}]},
+  skills:[{id:'ignite',name:'착화제',kind:'atk',ignite:1,r:[2,4],bonus:2,cd:2,desc:'맞힌 칸에 2턴 불길'},{id:'poo',name:'똥 던지기',kind:'area',r:[2,4],pow:3,pfx:'poo',cd:3,desc:'십자 범위 똥 폭격 · 맞은 적 기절 1턴'}]},
  wani:{name:'와니',cls:'메카 캠퍼',pers:'깐족거리고 우기지만 불리하면 운다. 기계는 잘 다룬다.',wep:'RC카 · 드론',
   base:{hp:22,atk:8,def:2,mv:4},r:[1,3],atkName:'RC카 돌격',fx:'rc',
   skills:[{id:'drone',name:'드론 폭격',kind:'area',r:[2,5],cd:3,desc:'십자 범위 폭격'},{id:'pee',name:'노상방뇨',kind:'self',fx:'pee',cd:4,desc:'2칸 안의 적 전부 기절 1턴 · 방어 -3'}]},
@@ -1058,9 +1058,12 @@ async function attack0(a,d,opt){opt=opt||{};faceTo(a,d);if(!d.k)faceTo(d,a);
  if(!opt.noCounter&&!d.dead&&!a.dead&&inRange([d.rmin,d.rmax],d,a)){await sleep(150);await attack(d,a,{noCounter:true});}}
 async function droneStrike(a,tx,ty,s){await actionCam(a,{x:tx,y:ty});try{await droneStrike0(a,tx,ty,s);}finally{await actionCamEnd();}}
 async function droneStrike0(a,tx,ty,s){s=s||{};faceTo(a,{x:tx,y:ty});a.pose=1;setAnim(a,'skill');await sleep(250);snd('whoosh');await proj(a,{x:tx,y:ty},s.pfx||'drone');a.pose=0;setAnim(a,null);snd('boom');shake=.3;
- const [cx,cy]=tileCenter(tx,ty);for(let i=0;i<40;i++){const an=Math.random()*Math.PI*2,s=20+Math.random()*80;parts.push({x:cx,y:cy-6,vx:Math.cos(an)*s,vy:Math.sin(an)*s*.5-30,life:.6,max:.6,col:['#fff2a0','#ffb02a','#aaa'][i%3],s:2,g:60});}
+ const [cx,cy]=tileCenter(tx,ty);const poo=s.pfx==='poo';if(poo){popText(cx,cy-40,'철퍽!!','#c8a060',1);for(let i=0;i<30;i++){const an=Math.random()*Math.PI*2,v=20+Math.random()*60;parts.push({x:cx,y:cy-6,vx:Math.cos(an)*v,vy:Math.sin(an)*v*.5-30,life:.8,max:.8,col:['#6a4a22','#8a5a2a','#4a3218'][i%3],s:2.5,g:90});}
+  for(let k=0;k<14;k++)parts.push({x:cx+(Math.random()-.5)*24,y:cy-10,vx:(Math.random()-.5)*10,vy:-12-Math.random()*14,life:1.2,max:1.2,col:k%2?'#9acd32':'#c8e070',s:2,g:-6});}
+ for(let i=0;i<(poo?0:40);i++){const an=Math.random()*Math.PI*2,s=20+Math.random()*80;parts.push({x:cx,y:cy-6,vx:Math.cos(an)*s,vy:Math.sin(an)*s*.5-30,life:.6,max:.6,col:['#fff2a0','#ffb02a','#aaa'][i%3],s:2,g:60});}
  for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const x=tx+dx,y=ty+dy;if(!inB(x,y))continue;const u=unitAt(x,y);
-  if(u&&u.side==='e'){await damage(u,Math.max(1,a.atk+(s.pow||1)-defOf(u)),'#ffd04a',a);}
+  if(u&&u.side==='e'){await damage(u,Math.max(1,a.atk+(s.pow||1)-defOf(u)),poo?'#c8a060':'#ffd04a',a);
+   if(poo&&!u.dead){u.stun=1;const [ux,uy]=iso(u.fx,u.fy,u.fh);popText(ux,uy-34,['우웩!!','이게 뭐야?!','냄새 미쳤다','…방금 그거 똥?'][Math.floor(Math.random()*4)],'#c8e070');}}
   const g=OBJ.find(o=>o.k==='gas'&&o.alive&&o.x===x&&o.y===y);if(g)await explode(g,a);}}
 async function burnTick(side){for(const u of alive(side))if(fires.has(K(u.x,u.y)))await damage(u,4,'#ff8a3a');}
 async function campTick(){for(const u of alive('a')){if(u.hp<u.mhp&&OBJ.some(o=>o.k==='fire'&&Math.abs(o.x-u.x)+Math.abs(o.y-u.y)===1))await heal(u,4);}}
@@ -1667,6 +1670,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
   else if(p.kind==='drone'){const dy=y-26+Math.sin(k*Math.PI)*-6;rect(ctx,x-4,dy-1,8,3,'#3a3a44');line(ctx,x-7,dy-3,x-2,dy-3,'#aaa');line(ctx,x+2,dy-3,x+7,dy-3,'#aaa');circ(ctx,x,dy+2,1,'#e03a2a');if(k>.7){rect(ctx,x-1,dy+4+(k-.7)*80,2,3,'#222');}}
   else if(p.kind==='flame'||p.kind==='fireball'){for(let j=0;j<6;j++){const kk=Math.max(0,k-j*.04);const [fx,fy]=P(kk);circ(ctx,fx,fy,(p.kind==='fireball'?4:3)-j*.4,j<2?'#fff0a0':j<4?'#ffa02a':'rgba(255,60,20,.7)');}
    parts.push({x,y,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20,life:.3,max:.3,col:Math.random()<.5?'#ffb02a':'#ff4a1a',s:1.5,g:0});}
+  else if(p.kind==='poo'){ctx.save();ctx.translate(x,y);ctx.rotate(k*10);ell(ctx,0,2,4,2,'#6a4a22');ell(ctx,0,0,3,1.8,'#7a5228');ell(ctx,0,-2,2,1.5,'#8a5a2a');rect(ctx,0,-4,1,1,'#8a5a2a');ctx.restore();
+   if(Math.random()<.5)parts.push({x,y,vx:(Math.random()-.5)*8,vy:-8,life:.5,max:.5,col:'#9acd32',s:1.5,g:-4});}
   else if(p.kind==='acorn'){ell(ctx,x,y,2,2.5,'#8a5a22');rect(ctx,x-2,y-3,4,1,'#5a3a10');}
   else if(p.kind==='throw'){ctx.save();ctx.translate(x,y);ctx.rotate(k*12);rect(ctx,-2,-4,4,8,'#ff8aa8');rect(ctx,-2,-5,4,2,'#ddd');ctx.restore();}
   if(k>=1){projs.splice(i,1);p.res();}}
