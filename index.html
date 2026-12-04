@@ -127,9 +127,6 @@ button:disabled{opacity:.4;filter:grayscale(.7)}
 #zoomUI{position:absolute;right:8px;top:8px;display:none;flex-direction:column;gap:4px;z-index:3}
 #zoomUI button{min-width:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center}
 #zoomUI .ic{margin:0}
-#zAll .sv{margin:0;width:22px;height:22px}
-#mini{position:absolute;left:8px;bottom:8px;width:150px;height:150px;z-index:3;display:none;border-radius:12px;background:rgba(10,13,19,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 16px rgba(0,0,0,.4);cursor:pointer;image-rendering:pixelated}
-@media (max-width:600px){#mini{left:auto;right:8px;bottom:auto;top:230px;width:96px;height:96px}}
 #zoomUI .zl{font-size:11px;text-align:center;color:#ffe9a8;text-shadow:0 1px 0 #000}
 
 /* ===== 모던 UI v2 ===== */
@@ -293,8 +290,7 @@ button .sv{margin-right:6px;vertical-align:-3px}
   <button id="lvBtn"></button>
   <div id="order"></div>
   <div id="stw" class="ov"><div class="sw" id="swIn"></div></div>
-  <div id="zoomUI"><button class="gray" id="zIn"><span class="ic" style="background-position:-144px 0"></span></button><div class="zl" id="zLbl">100%</div><button class="gray" id="zOut"><span class="ic" style="background-position:-168px 0"></span></button><button class="gray" id="zAll" title="전체 맵"><svg class="sv" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></button><div class="zl">전체</div></div>
-  <canvas id="mini" width="150" height="150"></canvas>
+  <div id="zoomUI"><button class="gray" id="zIn"><span class="ic" style="background-position:-144px 0"></span></button><div class="zl" id="zLbl">100%</div><button class="gray" id="zOut"><span class="ic" style="background-position:-168px 0"></span></button></div>
   <div id="dlg"><button id="dlgSkip" class="gray">건너뛰기 ≫</button><canvas id="dlgP" width="64" height="64"></canvas><div style="flex:1;min-width:0"><div id="dlgN"></div><div id="dlgT"></div></div><div id="dlgNext">▼</div></div>
   <div id="title" class="ov">
    <div id="logo">캠핑히어로즈<small>CAMPING HEROES</small></div>
@@ -1890,19 +1886,6 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});cv.addEventListener('pointercancel',ev=>ptrEnd(ev,false));
 $('view').addEventListener('wheel',ev=>{if(!['battle','field','story'].includes(scene)||view!=='iso')return;ev.preventDefault();setZoom(zoom*(ev.deltaY<0?1.2:1/1.2),ev.clientX,ev.clientY);},{passive:false});
-let ovSave=null;
-async function toggleOverview(){if(zoom>1.05||!ovSave){ovSave={z:zoom,x:panX,y:panY};await camTo(1,LW/2,LH/2,350);}else{const c=ovSave;ovSave=null;const z0=zoom,p0=[panX,panY];await tween(350,k=>{const e=k*k*(3-2*k);zoom=z0+(c.z-z0)*e;panX=p0[0]+(c.x-p0[0])*e;panY=p0[1]+(c.y-p0[1])*e;fit();});}}
-$('zAll').onclick=e=>{e.stopPropagation();snd('sel');toggleOverview();};
-const miniEl=$('mini'),mctx=miniEl.getContext('2d');let miniT=0;
-function drawMini(now){const show=(scene==='battle'||scene==='field')&&view==='iso'&&ter.length;if(!show){if(miniEl.style.display!=='none')miniEl.style.display='none';return;}
- if(miniEl.style.display!=='block')miniEl.style.display='block';if(now-miniT<200)return;miniT=now;const N=Math.max(MW,MH),cs=Math.floor(140/N),ox=Math.floor((150-cs*MW)/2),oy=Math.floor((150-cs*MH)/2);
- mctx.clearRect(0,0,150,150);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const T=ter[y][x];let col=TOP[T.t]||'#555';mctx.fillStyle=col;mctx.fillRect(ox+x*cs,oy+y*cs,cs,cs);if(T.h>1){mctx.fillStyle=`rgba(255,255,255,${(T.h-1)*.08})`;mctx.fillRect(ox+x*cs,oy+y*cs,cs,cs);}}
- for(const o of OBJ){if(!o.alive||!BLOCK[o.k])continue;mctx.fillStyle=o.k==='tree'?'#1f3a14':o.k==='cave'?'#2a1a3a':'#3a3028';mctx.fillRect(ox+o.x*cs,oy+o.y*cs,cs*(o.w||1),cs*(o.h||1));}
- for(const u of units){if(u.dead||u.ghost)continue;mctx.fillStyle=u.npc?'#ffd34a':u.side==='a'?'#4cf08a':'#ff5040';const r=Math.max(2,cs*.45);mctx.beginPath();mctx.arc(ox+(u.fx+.5)*cs,oy+(u.fy+.5)*cs,r,0,Math.PI*2);mctx.fill();
-  if(u===sel||u===leaderU){mctx.strokeStyle='#fff';mctx.lineWidth=1.5;mctx.stroke();}}
- miniEl._g={ox,oy,cs};}
-miniEl.addEventListener('pointerdown',e=>{e.stopPropagation();const g=miniEl._g;if(!g)return;const r=miniEl.getBoundingClientRect();const mx=(e.clientX-r.left)*150/r.width,my=(e.clientY-r.top)*150/r.height;
- const x=Math.floor((mx-g.ox)/g.cs),y=Math.floor((my-g.oy)/g.cs);if(!inB(x,y))return;snd('sel');const z=Math.max(zoom,1.6*LW/480);ovSave=null;const [wx,wy]=iso(x,y,tileTop(x,y));camTo(Math.min(4,z),wx,wy,350);});
 $('zIn').onclick=e=>{e.stopPropagation();snd('sel');setZoom(zoom*1.3);};$('zOut').onclick=e=>{e.stopPropagation();snd('sel');setZoom(zoom/1.3);};
 
 // ================= 메뉴 버튼 =================
@@ -1912,10 +1895,10 @@ function wantTrack(){if(!G||scene==='title'||$('select').style.display==='flex')
  if(scene==='end')return $('over').style.display==='flex'?'story':'victory';if(G.mode==='world')return 'title';if(G.mode==='field'||G.mode==='walk')return 'field';
  if(G.mode==='post')return 'victory';if(G.mode==='pre')return 'story';
  return units.some(u=>u.side==='e'&&!u.dead&&MON[u.type]&&MON[u.type].boss)?'boss':'battle';}
-function bgmTick(){if(!bgmOK)return;const w=soundOn?wantTrack():null;
- for(const k in BGM){const a=BGM[k];const tv=k===w?BGMV:0;if(Math.abs(a.volume-tv)<.01){a.volume=tv;if(tv===0&&!a.paused)a.pause();continue;}a.volume=Math.max(0,Math.min(1,a.volume+(tv>a.volume?.02:-.03)));}
- if(w&&bgmCur!==w){bgmCur=w;let a=BGM[w];if(!a){a=BGM[w]=new Audio('bgm/'+w+'.mp3');a.loop=true;a.volume=0;}if(w==='victory'||w==='story')a.currentTime=0;a.play().catch(()=>{});}
- if(!w)bgmCur=null;}
+function bgmTick(){if(!bgmOK)return;const w=soundOn&&!document.hidden?wantTrack():null;
+ if(w!==bgmCur){bgmCur=w;if(w){let a=BGM[w];if(!a){a=BGM[w]=new Audio('bgm/'+w+'.mp3');a.loop=true;}a.volume=BGMV;if(w==='victory'||w==='story')a.currentTime=0;a.play().catch(()=>{});}}
+ for(const k in BGM){const a=BGM[k];if(k!==bgmCur&&!a.paused)a.pause();}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in BGM)BGM[k].pause();bgmCur=null;}});
 document.addEventListener('pointerdown',()=>{if(!bgmOK){bgmOK=true;bgmTick();}},{capture:true});
 setInterval(bgmTick,50);
 function sndLabel(){const s='소리: '+(soundOn?'켜짐':'꺼짐');$('bSnd').textContent=s;$('sSnd').textContent=s;}
@@ -1944,7 +1927,7 @@ $('selGo').onclick=()=>{if(!pickHero)return;snd('sel');
 // ================= 렌더 루프 =================
 let last=performance.now();
 const hl=(x,y,fill,stroke)=>{const [hx,hy]=iso(x,y,tileTop(x,y));const d=diamond(hx,hy);poly(ctx,d,fill);ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(d[0][0],d[0][1]+1);ctx.lineTo(d[1][0]-1.5,d[1][1]);ctx.lineTo(d[2][0],d[2][1]-1);ctx.lineTo(d[3][0]+1.5,d[3][1]);ctx.closePath();ctx.stroke();};
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;updHud(now);drawMini(now);if(camT&&!drag&&!pinch){const dx=camT.x-panX,dy=camT.y-panY;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)camT=null;else{panX+=dx*.18;panY+=dy*.18;fit();}}const zv=(scene==='battle'||scene==='field'||scene==='story')&&view==='iso'?'flex':'none';if(zui.style.display!==zv){zui.style.display=zv;if(zv==='none'&&zoom!==1){zoom=1;panX=panY=0;fit();}}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;updHud(now);if(camT&&!drag&&!pinch){const dx=camT.x-panX,dy=camT.y-panY;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)camT=null;else{panX+=dx*.18;panY+=dy*.18;fit();}}const zv=(scene==='battle'||scene==='field'||scene==='story')&&view==='iso'?'flex':'none';if(zui.style.display!==zv){zui.style.display=zv;if(zv==='none'&&zoom!==1){zoom=1;panX=panY=0;fit();}}
  if(view==='world'){drawWorld(t);requestAnimationFrame(frame);return;}
  let sx=0,sy=0;if(shake>0){shake-=dt;sx=(Math.random()-.5)*12*shake;sy=(Math.random()-.5)*12*shake;}
  ctx.setTransform(RS,0,0,RS,Math.round(sx*RS),Math.round(sy*RS));ctx.drawImage(terr,0,0,LW,LH);
