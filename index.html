@@ -352,7 +352,7 @@ const HERO={
   skills:[{id:'ignite',name:'착화제',kind:'atk',ignite:1,r:[2,4],bonus:2,cd:2,desc:'맞힌 칸에 2턴 불길'}]},
  wani:{name:'와니',cls:'메카 캠퍼',pers:'깐족거리고 우기지만 불리하면 운다. 기계는 잘 다룬다.',wep:'RC카 · 드론',
   base:{hp:22,atk:8,def:2,mv:4},r:[1,3],atkName:'RC카 돌격',fx:'rc',
-  skills:[{id:'drone',name:'드론 폭격',kind:'area',r:[2,5],cd:3,desc:'십자 범위 폭격'}]},
+  skills:[{id:'drone',name:'드론 폭격',kind:'area',r:[2,5],cd:3,desc:'십자 범위 폭격'},{id:'pee',name:'노상방뇨',kind:'self',fx:'pee',cd:4,desc:'2칸 안의 적 전부 기절 1턴 · 방어 -3'}]},
  hongi:{name:'홍이',cls:'폴대 전사',pers:'조목조목 따지다 흥분하면 버벅인다. 싸움도 요리도 진심.',wep:'폴대 · 텐트 · 프라이팬',
   base:{hp:34,atk:9,def:5,mv:4},r:[1,2],atkName:'폴대 내려찍기',fx:'slam',
   skills:[{id:'sweep',name:'폴대 휩쓸기',kind:'self',cd:2,desc:'붙어 있는 적 전부 공격'},{id:'shield',name:'텐트 방패',kind:'self',cd:2,desc:'다음 차례까지 방어 +5'},{id:'bbq',name:'고기 굽기',kind:'self',cd:3,desc:'주변 1칸 아군 회복 7'}]},
@@ -395,7 +395,7 @@ function eqSkillIds(hid){const P=G.party[hid]||{};return P.eqs||HERO[hid].skills
 function heroSkills(hid){return eqSkillIds(hid).map(id=>skById(hid,id)).filter(Boolean);}
 function knownSkillIds(hid){const P=G.party[hid]||{};return [...HERO[hid].skills.map(s=>s.id),...(P.sk||[])];}
 function skFx(s){return s.fx||({shield:'shield',sweep:'sweep',bbq:'aoeheal'}[s.id])||s.kind;}
-function skKind(s){const f=skFx(s);return f==='shield'?'def':(f==='aoeheal'||s.kind==='heal')?'sup':'atk';}
+function skKind(s){const f=skFx(s);if(f==='pee')return 'atk';return f==='shield'?'def':(f==='aoeheal'||s.kind==='heal')?'sup':'atk';}
 function makeOffer(hid,lv){const P=G.party[hid];const pool=(SKP[hid]||[]).filter(s=>!knownSkillIds(hid).includes(s.id));if(pool.length<1)return null;
  const R=rng(lv*97+hid.length*13);const a=pool.splice(Math.floor(R()*pool.length),1)[0];const b=pool.length?pool[Math.floor(R()*pool.length)]:null;return [a.id,...(b?[b.id]:[])];}
 const RANK=lv=>lv>=20?'프로캠퍼':lv>=10?'숙련 캠퍼':'초보 캠퍼';
@@ -984,7 +984,7 @@ function bfs(u){const res=new Map();res.set(K(u.x,u.y),{x:u.x,y:u.y,c:0,prev:nul
  const all=new Map(res);for(const [k,v] of [...res]){const o=unitAt(v.x,v.y);if(o&&o!==u)res.delete(k);}res.all=all;return res;}
 function pathTo(R,x,y){const p=[];let k=K(x,y);const M=R.all||R;while(k){const n=M.get(k);p.unshift({x:n.x,y:n.y});k=n.prev;}return p;}
 function inRange(r,a,b){const d=dist(a,b);return d>=r[0]&&d<=r[1];}
-function defOf(u){let d=u.def;if(ter[u.y][u.x].t==='B')d+=2;if(u.buff)d+=5;return d;}
+function defOf(u){let d=u.def;if(u.stun)d-=3;if(ter[u.y][u.x].t==='B')d+=2;if(u.buff)d+=5;return d;}
 function calcDmg(a,d,bonus){if(d.k==='gas')return 1;let dm=a.atk+(bonus||0)-defOf(d);if(ter[a.y][a.x].h>ter[d.y][d.x].h)dm+=2;return Math.max(1,dm);}
 function targetsFrom(u,x,y,r){const P={x,y},out=[];for(const e of alive(u.side==='a'?'e':'a'))if(inRange(r,P,e))out.push(e);
  if(u.side==='a')for(const o of OBJ)if(o.k==='gas'&&o.alive&&inRange(r,P,o))out.push(o);return out;}
@@ -1367,14 +1367,22 @@ function enterTarget(sk){skill=sk;state='target';reach=null;const r=sk?sk.r:[sel
  else if(sk&&sk.kind==='heal')targets=alive('a').filter(a=>inRange(r,sel,a));
  else targets=targetsFrom(sel,sel.x,sel.y,r);
  refreshActs();infoEl.innerHTML=`<div class="hint">${sk&&sk.kind==='area'?'폭격할 <b>칸</b>을 누르세요.':sk&&sk.kind==='heal'?'회복할 <b>아군</b>을 누르세요.':'붉은 칸 안의 <b>대상</b>을 누르세요.'}</div>`;}
-async function useSkill(i){const s=heroSkills(sel.hid)[i];skill=s;skill.idx=i;const fx=skFx(s);
+async function useSkill(i){const s=heroSkills(sel.hid)[i];skill=s;skill.idx=i;const sfx=skFx(s);
  if(s.kind==='self'){busy=true;setActs([]);const u=sel;u.cd[i]=s.cd;await cutin(u,s);
-  if(fx==='shield'){setAnim(u,'shield');u.buff=1;snd('heal');const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-30,s.name+'!','#9ad8ff');await sleep(700);setAnim(u,null);}
-  else if(fx==='sweep'){const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-36,s.name+'!','#ffb04a');snd('whoosh');
+  if(sfx==='shield'){setAnim(u,'shield');u.buff=1;snd('heal');const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-30,s.name+'!','#9ad8ff');await sleep(700);setAnim(u,null);}
+  else if(sfx==='sweep'){const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-36,s.name+'!','#ffb04a');snd('whoosh');
    u.pose=2;setAnim(u,'atk');await sleep(140);setAnim(u,'sweep');for(let k=0;k<3;k++){u.face*=-1;await sleep(70);}u.pose=3;shake=.25;
    for(let i=0;i<30;i++){const an=i/30*Math.PI*2;parts.push({x:px+Math.cos(an)*14,y:py+8+Math.sin(an)*7,vx:Math.cos(an)*40,vy:Math.sin(an)*20-10,life:.4,max:.4,col:'#e8e0c8',s:1.5,g:40});}
    for(const e of alive('e'))if(dist(e,u)===1)await damage(e,calcDmg(u,e,s.bonus||1),'#ffd04a',u);u.pose=0;setAnim(u,null);await sleep(150);}
-  else if(fx==='aoeheal'){const [px,py]=iso(u.fx,u.fy,u.fh);setAnim(u,'bbq');popText(px,py-34,s.name+'!','#ffcf6a');for(let k=0;k<20;k++)parts.push({x:px+(Math.random()-.5)*10,y:py-8,vx:(Math.random()-.5)*10,vy:-20,life:1,max:1,col:'#ddd',s:2,g:-5});
+  else if(sfx==='pee'){const [px,py]=iso(u.fx,u.fy,u.fh);const f0=u.face;u.face=-u.face;popText(px,py-40,'쉬이이~♪','#ffe46a',1);snd('whoosh');
+   for(let k=0;k<26;k++)setTimeout(()=>parts.push({x:px-f0*3,y:py-14,vx:-f0*(25+Math.random()*25),vy:-20-Math.random()*20,life:.5,max:.5,col:k%3?'#ffe46a':'#fff6b0',s:1.2,g:160}),k*28);
+   await sleep(900);u.face=f0;popText(px,py-52,'후련~','#9ae0ff');
+   const hit=alive('e').filter(e=>dist(e,u)<=2);
+   for(const e of hit){const [ex,ey]=iso(e.fx,e.fy,e.fh);e.stun=1;e.flash=.6;fx({t:'ring',x:ex,y:ey,r0:2,r1:16,col:'#a8d84a',max:.6,w:2});
+    for(let k=0;k<12;k++)parts.push({x:ex+(Math.random()-.5)*14,y:ey-10,vx:(Math.random()-.5)*16,vy:-14-Math.random()*16,life:1,max:1,col:k%2?'#9acd32':'#c8e070',s:2.5,g:-6});
+    popText(ex,ey-34,['으악! 냄새!','캥!?','이건 반칙이야!','눈물이…'][Math.floor(Math.random()*4)],'#c8e070');setAnim(e,'hurt');}
+   await sleep(800);for(const e of hit)setAnim(e,null);if(!hit.length)popText(px,py-64,'…아무도 없었다','#aab2c2');}
+  else if(sfx==='aoeheal'){const [px,py]=iso(u.fx,u.fy,u.fh);setAnim(u,'bbq');popText(px,py-34,s.name+'!','#ffcf6a');for(let k=0;k<20;k++)parts.push({x:px+(Math.random()-.5)*10,y:py-8,vx:(Math.random()-.5)*10,vy:-20,life:1,max:1,col:'#ddd',s:2,g:-5});
    await sleep(600);for(const a of alive('a'))if(dist(a,u)<=(s.rad??1)&&a.hp<a.mhp)await heal(a,s.amt||7,u);setAnim(u,null);}
   busy=false;skill=null;if(await checkEnd())return;finishUnit(u);return;}
  enterTarget(s);}
@@ -1421,6 +1429,7 @@ async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
 function distField(e){const f=new Map(),q=[];for(const a of alive('a')){f.set(K(a.x,a.y),0);q.push(a);}
  while(q.length){const n=q.shift();const c=f.get(K(n.x,n.y));for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=n.x+dx,y=n.y+dy;if(f.has(K(x,y))||!canEnter(e,x,y,ter[n.y][n.x].h))continue;f.set(K(x,y),c+1);q.push({x,y});}}return f;}
 async function enemyAct(e){
+ if(e.stun){e.stun=0;const [px,py]=iso(e.fx,e.fy,e.fh);centerOn(e);popText(px,py-34,'기절 중… (멍)','#c8e070');await sleep(500);return;}
  if(!e.aggro){if(alive('a').some(a=>dist(a,e)<=e.ar))e.aggro=true;else return;}
  centerOn(e);await sleep(250);
  sel=e;const R=bfs(e);let best=null;
