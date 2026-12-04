@@ -69,7 +69,10 @@ button:disabled{opacity:.35}
 .menu{display:flex;flex-direction:column;gap:8px;width:220px;margin-top:10px}
 .menu button{font-size:16px;padding:11px;min-height:46px}
 #ver{position:absolute;bottom:8px;font-size:11px;color:#9a8a6a}
-#select{background:rgba(6,6,4,.9)}
+#select{position:fixed;inset:0;background:rgba(6,6,4,.96);justify-content:flex-start;overflow-y:auto;padding:16px 12px 0;z-index:20}
+#select>*{flex:none}
+#selBar{position:sticky;bottom:0;width:100%;display:flex;gap:8px;justify-content:center;padding:10px 0 14px;background:linear-gradient(transparent,rgba(6,6,4,.98) 30%);margin-top:auto}
+#selBar button{min-height:48px;font-size:16px;padding:10px 18px}
 #select h2{margin:0;font-size:22px}
 #cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:760px}
 .hc{width:220px;background:linear-gradient(#2a2016,#17110b);border:2px solid #6b5430;border-radius:12px;padding:12px;cursor:pointer;text-align:left;box-sizing:border-box}
@@ -77,6 +80,12 @@ button:disabled{opacity:.35}
 .hc canvas{width:96px;height:96px;image-rendering:pixelated;display:block;margin:0 auto 6px;background:#3a2e1e;border-radius:8px}
 .hc .n{font-size:18px;font-weight:900}.hc .c{font-size:12px;color:#ffcf5a;margin-bottom:4px}
 .hc p{margin:0;font-size:12px;color:#d9c9a4;line-height:1.5}
+@media (max-width:720px),(max-height:620px){
+ .hc{width:100%;max-width:460px;display:grid;grid-template-columns:72px 1fr;column-gap:10px;align-items:center;padding:8px 10px}
+ .hc canvas{width:72px;height:72px;margin:0;grid-row:1/4}
+ .hc .n{font-size:16px}.hc p{font-size:12px}
+ #cards{flex-direction:column;align-items:center;width:100%}
+ #select h2{font-size:18px}}
 .modal{background:rgba(0,0,0,.72)}
 .box{background:linear-gradient(#241b12,#140f0a);border:2px solid #b08a48;border-radius:12px;padding:16px;width:min(380px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
 .box h3{margin:0 0 4px;font-size:18px}
@@ -114,7 +123,7 @@ button:disabled{opacity:.35}
    <h2>주인공을 고르세요</h2>
    <div class="hint">고르지 않은 두 사람은 이야기 중에 합류해요.</div>
    <div id="cards"></div>
-   <div style="display:flex;gap:8px"><button class="gray" id="selBack">뒤로</button><button class="fire" id="selGo" disabled>이 캐릭터로 시작</button></div>
+   <div id="selBar"><button class="gray" id="selBack">뒤로</button><button class="fire" id="selGo" disabled>이 캐릭터로 시작</button></div>
   </div>
   <div id="slots" class="ov modal" style="z-index:8"><div class="box"><h3 id="slotsT">저장하기</h3><div id="slotList" style="display:flex;flex-direction:column;gap:6px"></div><button class="gray" id="slotsClose">닫기</button></div></div>
   <div id="sys" class="ov modal"><div class="box"><h3>메뉴</h3>
@@ -598,8 +607,9 @@ function renderSprite(u,t){sc.setTransform(1,0,0,1,0,0);sc.clearRect(0,0,80,80);
 function portrait(cnv,id,full){const c=cnv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cnv.width,cnv.height);if(!id||id==='N')return;
  if(SMAP[id]&&sprOK()){const [sx,sy,w,h,hx]=SMAP[id];c.imageSmoothingEnabled=false;const human=!MON[id]&&id!=='bandal'&&id!=='cat'&&id!=='bear';
   let cw,cx,cy;if(full){cw=Math.max(w,h);cx=sx+(w-cw)/2;cy=sy+(h-cw);}else if(human){cw=Math.round(h*.42);cx=sx+hx-cw/2;cy=sy-1;}else{cw=Math.max(w,h);cx=sx+(w-cw)/2;cy=sy+(h-cw)/2;}
-  if(!human&&!full&&baseFace(id)<0){c.save();c.translate(cnv.width,0);c.scale(-1,1);c.drawImage(SPR,cx,cy,cw,cw,0,0,cnv.width,cnv.height);c.restore();}
-  else c.drawImage(SPR,cx,cy,cw,cw,0,0,cnv.width,cnv.height);return;}
+  const k=cnv.width/cw;const x0=Math.max(cx,sx),y0=Math.max(cy,sy),x1=Math.min(cx+cw,sx+w),y1=Math.min(cy+cw,sy+h);
+  const flip=!human&&!full&&baseFace(id)<0;c.save();if(flip){c.translate(cnv.width,0);c.scale(-1,1);}
+  c.drawImage(SPR,x0,y0,x1-x0,y1-y0,(x0-cx)*k,(y0-cy)*k,(x1-x0)*k,(y1-y0)*k);c.restore();return;}
  const u={id:0,face:1,flash:0,dead:true,pose:0};if(HERO[id]||SPK[id]&&!MON[id]&&id!=='cat'&&id!=='bear')u.hid=id;else u.type=id;
  renderSprite(u,0);c.imageSmoothingEnabled=false;
  if(id==='bandal')c.drawImage(spr,26,22,40,40,0,0,cnv.width,cnv.height);
