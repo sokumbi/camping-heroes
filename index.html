@@ -2261,7 +2261,7 @@ $('clueClose').onclick=()=>{snd('sel');$('clueOv').style.display='none';};
 $('sClue').onclick=()=>{snd('sel');$('sys').style.display='none';openClues();};
 
 // ================= 미션 =================
-const MISS={CH0:{t:'rout'},CH1:{t:'grab',item:'떠내려온 아이스박스'},CH2:{t:'turns',n:10},CH3:{t:'survive',n:5},CH4:{t:'boss'},
+const MISS={CH0:{t:'rout'},CH1:{t:'grab',item:'떠내려온 아이스박스',drift:2},CH2:{t:'turns',n:10},CH3:{t:'survive',n:5},CH4:{t:'boss'},
  'gapyeong.caveA':{t:'rout',noloss:1},'gapyeong.caveB':{t:'rescue',who:'staff'},'gapyeong.caveC':{t:'boss'},'gapyeong.storage':{t:'grab',item:'매점 비상식량'},
  'gangwon.A':{t:'rescue',who:'gw_camper'},'gangwon.B':{t:'turns',n:10},'gangwon.C':{t:'boss',noloss:1},
  'taean.A':{t:'grab',item:'꽃게 통발'},'taean.B':{t:'protect',who:'ta_kid'},'taean.C':{t:'boss'},
@@ -2276,7 +2276,7 @@ function misBoss(){const b=units.find(u=>u.side==='e'&&MON[u.type]&&MON[u.type].
 function misTitle(){const M=MIS;switch(M.t){case 'turns':return `${M.n}턴 안에 적 전멸`;case 'boss':{const b=misBoss();return `${b?b.name:'보스'} 정화`+(M.n?` (${M.n}턴 안에)`:'');}
  case 'protect':return `${josa(M.name,'을','를')} 지켜라`;case 'rescue':return `${M.name} 구출`;case 'grab':return `적보다 먼저 ${josa(M.item,'을','를')} 확보`;case 'survive':return `${M.n}턴 동안 버텨라`;default:return '적 전멸';}}
 function misWinText(){const M=MIS;switch(M.t){case 'turns':return `${M.n}턴이 끝나기 전에 적을 모두 정화`;case 'boss':return `${josa(misBoss()?misBoss().name:'보스','을','를')} 정화하면 나머지는 도망가요`;
- case 'protect':return `${M.name} 곁을 지키며 적을 모두 정화`;case 'rescue':return `붙잡힌 ${M.name} 옆 칸으로 가면 구출 성공`;case 'grab':return `빛나는 ${josa(M.item,'을','를')} 우리 편이 먼저 밟기`;case 'survive':return `${M.n}턴이 끝날 때까지 버티기 (적을 다 쓰러뜨려도 승리)`;default:return '적을 모두 정화';}}
+ case 'protect':return `${M.name} 곁을 지키며 적을 모두 정화`;case 'rescue':return `붙잡힌 ${M.name} 옆 칸으로 가면 구출 성공`;case 'grab':return `빛나는 ${josa(M.item,'을','를')} 우리 편이 먼저 밟기`+(M.drift?` (${M.drift}턴마다 적 쪽으로 떠내려가요!)`:'')+' · 👟 표시 적이 노려요';case 'survive':return `${M.n}턴이 끝날 때까지 버티기 (적을 다 쓰러뜨려도 승리)`;default:return '적을 모두 정화';}}
 function misLoseList(){const M=MIS,L=[`${HERO[G.hero].name}(리더)이(가) 쓰러짐`];if(M.t==='protect')L.push(`${josa(M.name,'이','가')} 쓰러짐`);if(M.noloss)L.push('동료가 한 명이라도 쓰러짐');
  if(M.t==='grab')L.push(`적이 ${josa(M.item,'을','를')} 먼저 가져감`);if(M.t==='turns'||(M.t==='boss'&&M.n))L.push(`${M.n}턴 초과`);return L;}
 function misChip(){const el=$('misChip');if(scene!=='battle'||!MIS){el.style.display='none';return;}const M=MIS;let prog='';
@@ -2304,10 +2304,11 @@ function setupMission(){const C=battleDef();MIS=Object.assign({},C.mis||MISS[mis
   units.push(g);M.guest=g;}
  if(M.t==='grab'){const L=leader()||A[0];const DH=pathDist(L.x,L.y);const DE=E.map(e=>[e,pathDist(e.x,e.y)]);const mvH=L.mv||4;let best=null;
   for(const [k,dh] of DH){const [x,y]=k.split(',').map(Number);if(unitAt(x,y))continue;let de=99,ee=null;for(const [e,D] of DE){const v=D.get(k);if(v!=null&&v<de){de=v;ee=e;}}if(!ee)continue;
-   const turnsH=Math.ceil(dh/mvH),turnsE=Math.ceil(de/ee.mv);let sc=-Math.abs(turnsH-2)*10-(turnsE<=turnsH?40:0)-(turnsE<=turnsH-0?0:0)+Math.min(dh,mvH*2)*.5+(turnsE>turnsH?Math.min(3,turnsE-turnsH):0);
+   // 난이도: 우리 편 3턴 거리, 달리기 적(이동+1)도 똑같이 3턴 → 한 턴이라도 머뭇거리면 뺏김
+   const turnsH=Math.ceil(dh/mvH),turnsE=Math.ceil(de/(ee.mv+1));let sc=-Math.abs(turnsH-3)*12-(turnsE<turnsH?60:0)-(turnsE>turnsH?(turnsE-turnsH)*18:0)+(dh%mvH===0?3:0)+Math.min(dh,mvH*3)*.3;
    if(!best||sc>best.sc)best={sc,x,y,ee};}
   if(best){M.gx=best.x;M.gy=best.y;}else{const p=freeNear(Math.round((cA[0]+cE[0])/2),Math.round((cA[1]+cE[1])/2));M.gx=p[0];M.gy=p[1];}
-  const byD=E.filter(e=>!MON[e.type].boss).map(e=>[e,(pathDist(e.x,e.y).get(K(M.gx,M.gy))??99)]).sort((a,b)=>a[1]-b[1]);byD.slice(0,2).forEach(([e])=>{e.runner=1;});}
+  const byD=E.filter(e=>!MON[e.type].boss).map(e=>[e,(pathDist(e.x,e.y).get(K(M.gx,M.gy))??99)]).sort((a,b)=>a[1]-b[1]);byD.slice(0,3).forEach(([e])=>{e.runner=1;e.mv=(e.mv||3)+1;});}
  if(M.t==='turns'||M.t==='survive'||M.t==='grab'||M.t==='protect')for(const e of E)e.aggro=true;}
 function misHeroLost(){return units.some(u=>u.side==='a'&&u.hid&&!u.npc&&!u.guest&&!u.ghost&&u.dead);}
 function misFail(){const M=MIS;if(!M)return null;if(M.t==='protect'&&M.guest&&M.guest.dead)return `${josa(M.name,'이','가')} 쓰러졌다…`;
@@ -2319,9 +2320,16 @@ function misWin(){const M=MIS;if(!alive('e').length)return true;if(!M)return fal
  if(M.t==='rescue'&&M.guest&&alive('a').some(a=>!a.guest&&dist(a,M.guest)<=1)){M.done=1;return true;}
  if(M.t==='grab'&&alive('a').some(a=>!a.guest&&a.x===M.gx&&a.y===M.gy)){M.done=1;return true;}
  if(M.t==='survive'&&M.done)return true;return false;}
+async function misDrift(){const M=MIS;if(!M||M.t!=='grab'||!M.drift||M.done||M.gx==null||turn%M.drift)return;
+ const R=alive('e').filter(e=>e.runner);if(!R.length)return;const Ds=R.map(e=>pathDist(e.x,e.y));const sc=(x,y)=>Math.min(...Ds.map(D=>D.get(K(x,y))??99));
+ let best=null,bv=sc(M.gx,M.gy);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=M.gx+dx,ny=M.gy+dy;if(!inB(nx,ny)||!walkable(nx,ny)||unitAt(nx,ny)||Math.abs(tileTop(nx,ny)-tileTop(M.gx,M.gy))>1)continue;const v=sc(nx,ny);if(v<bv){bv=v;best=[nx,ny];}}
+ if(!best)return;const [ox,oy]=[M.gx,M.gy];centerOn({x:ox,y:oy});await sleep(250);await tween(420,k=>{M.dx=(best[0]-ox)*k;M.dy=(best[1]-oy)*k;});M.gx=best[0];M.gy=best[1];M.dx=M.dy=0;
+ const [px,py]=iso(M.gx,M.gy,tileTop(M.gx,M.gy));popText(px,py-30,'둥실~ 떠내려간다!','#9ad8ff',1);await sleep(450);}
 function misTurnTick(){const M=MIS;if(!M)return;if((M.t==='turns'||(M.t==='boss'&&M.n))&&turn>M.n)M.timeout=1;if(M.t==='survive'&&turn>M.n)M.done=1;
  if((M.t==='turns'||(M.t==='boss'&&M.n))&&M.n-turn+1===1)toast('마지막 턴이에요!');}
-function drawMisItem(c,t){const M=MIS;if(!M||M.t!=='grab'||M.gx==null||M.done)return;const [x,y]=iso(M.gx,M.gy,tileTop(M.gx,M.gy));const by=y-8+Math.sin(t*3)*2;
+function drawRunnerMarks(c,t){const M=MIS;if(!M||M.t!=='grab'||M.done||scene!=='battle')return;c.save();c.font='bold 10px sans-serif';c.textAlign='center';
+ for(const e of units){if(!e.runner||e.dead)continue;const [x,y]=iso(e.fx,e.fy,e.fh);const yy=Math.round(y+8+e.oy-unitHt(e)-20+Math.sin(t*6+e.id)*1.5);c.fillStyle='rgba(20,8,6,.75)';c.beginPath();c.arc(x+e.ox,yy,7,0,Math.PI*2);c.fill();c.strokeStyle='#ff6a4a';c.lineWidth=1.2;c.stroke();c.fillText('👟',x+e.ox,yy+3.5);}c.restore();}
+function drawMisItem(c,t){const M=MIS;if(!M||M.t!=='grab'||M.gx==null||M.done)return;const [x,y]=iso(M.gx+(M.dx||0),M.gy+(M.dy||0),tileTop(M.gx,M.gy));const by=y-8+Math.sin(t*3)*2;
  c.save();c.globalCompositeOperation='lighter';const g=c.createLinearGradient(0,y-46,0,y+6);g.addColorStop(0,'rgba(255,220,90,0)');g.addColorStop(1,'rgba(255,220,90,.45)');c.fillStyle=g;c.fillRect(x-7,y-46,14,52);
  c.translate(x,y+6);c.scale(1,.5);const rg=c.createRadialGradient(0,0,1,0,0,16);rg.addColorStop(0,'rgba(255,230,120,.6)');rg.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=rg;c.beginPath();c.arc(0,0,16,0,Math.PI*2);c.fill();c.restore();
  rect(c,x-7,by-7,14,10,'#3a2410');rect(c,x-6,by-6,12,8,'#e8862a');rect(c,x-6,by-6,12,2,'#ffc06a');rect(c,x-1,by-6,2,8,'#ffe9a8');rect(c,x-3,by-9,6,3,'#3a2410');rect(c,x-2,by-8,4,1,'#c86a1a');
@@ -2353,7 +2361,7 @@ async function endTurn(){if(phase!=='player'||scene!=='battle'||busy)return;
  sel=null;reach=null;targets=null;inspect=null;state='busy';busy=true;showCard(null);setActs([]);
  phase='enemy';hud();banner('ENEMY TURN',true);await sleep(1000);
  for(const u of alive('e')){u.buff=0;if(MON[u.type].boss&&u.hp<u.mhp){const v=Math.min(u.mhp-u.hp,Math.ceil(u.mhp*.04));u.hp+=v;const [px,py]=iso(u.fx,u.fy,u.fh);popText(px,py-40,'재생 +'+v,'#c080ff');fx({t:'swirl',x:px,y:py+8,r:24,col:'#c080ff',max:1});fx({t:'ring',x:px,y:py+8,r0:6,r1:36,col:'#a060ff',max:.7,w:2});}}
- await burnTick('e');await statusTick('e');if(await checkEnd())return;
+ await burnTick('e');await statusTick('e');if(await checkEnd())return;await misDrift();
  for(const e of alive('e')){if(e.dead)continue;await enemyAct(e);if(await checkEnd())return;}
  turn++;phase='player';hud();
  for(const [k,v] of [...fires]){if(v<=1)fires.delete(k);else fires.set(k,v-1);}
@@ -2635,7 +2643,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/
  for(const [k] of fires){const [x,y]=k.split(',').map(Number);D.push([dep(x,y)+.2,()=>drawFlames(ctx,x,y,t)]);}
  for(const [k] of poops){const [x,y]=k.split(',').map(Number);D.push([dep(x,y)+.3,()=>drawPoop(ctx,x,y,t)]);}
  for(const u of units)if(!u.dead||u.alpha>.01)D.push([dep(u.fx,u.fy)+.5,()=>{drawUnit(ctx,u,t);if(u.guest){const [gx,gy]=iso(u.fx,u.fy,u.fh);drawGuestMark(ctx,u,Math.round(gx),Math.round(gy),t);}}]);
- if(scene==='battle'&&MIS&&MIS.t==='grab'&&MIS.gx!=null)D.push([dep(MIS.gx,MIS.gy)+.4,()=>drawMisItem(ctx,t)]);
+ if(scene==='battle'&&MIS&&MIS.t==='grab'&&MIS.gx!=null)D.push([dep(MIS.gx,MIS.gy)+.4,()=>drawMisItem(ctx,t)]);if(scene==='battle'&&MIS&&MIS.t==='grab')D.push([1e9,()=>drawRunnerMarks(ctx,t)]);
  D.sort((a,b)=>a[0]-b[0]);for(const [,f] of D)f();
  if(scene==='battle'||scene==='field'){for(const u of units){if(u.dead||u.alpha<.5||u.npc||(scene==='field'&&u.ghost))continue;const [sx2,sy2]=iso(u.fx,u.fy,u.fh);ctx.globalAlpha=u.alpha*.36;const gw=u._glow;u._glow=null;blitSprite(ctx,u,Math.round(sx2+u.ox),Math.round(sy2+8+u.oy),t);u._glow=gw;ctx.globalAlpha=1;}}
  for(let i=projs.length-1;i>=0;i--){const p=projs[i];p.t+=dt/p.dur;const k=Math.min(1,p.t);
