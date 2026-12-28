@@ -606,19 +606,19 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 // ================= 데이터: 캐릭터 =================
 const HERO={
  sebi:{name:'서비',cls:'화공 캠퍼',pers:'침착하고 현명한 팀의 중심. 위기일수록 차분하다.',wep:'부탄 토치 · 착화제',
-  base:{hp:24,atk:9,def:3,mv:4,luk:5},r:[1,4],pat:'line',atkName:'토치 화염',fx:'flame',
+  base:{hp:36,atk:9,def:3,mv:4,luk:5},r:[1,4],pat:'line',atkName:'토치 화염',fx:'flame',
   skills:[{id:'ignite',name:'착화제',kind:'atk',ignite:1,r:[2,4],bonus:2,cd:2,desc:'맞힌 칸에 2턴 불길'},{id:'napalm',name:'불바다',kind:'area',shape:'square',ignite:1,r:[2,4],pow:0,pfx:'fireball',cd:4,desc:'3×3 범위 불꽃 + 2턴 불길'}]},
  wani:{name:'와니',cls:'메카 캠퍼',pers:'깐족거리고 우기지만 불리하면 운다. 기계는 잘 다룬다.',wep:'RC카 · 드론',
-  base:{hp:22,atk:8,def:2,mv:4,luk:8},r:[2,4],pat:'diamond',atkName:'RC카 돌격',fx:'rc',
+  base:{hp:33,atk:9,def:3,mv:4,luk:8},r:[2,4],pat:'diamond',atkName:'RC카 돌격',fx:'rc',
   skills:[{id:'drone',name:'드론 폭격',kind:'area',shape:'square',r:[2,5],cd:3,desc:'3×3 범위 폭격'},{id:'pee',name:'노상방뇨',kind:'self',fx:'pee',cd:4,desc:'2칸 안의 적 전부 기절 1턴 · 방어 -3'}]},
  hongi:{name:'홍이',cls:'폴대 전사',pers:'조목조목 따지다 흥분하면 버벅인다. 싸움도 요리도 진심.',wep:'폴대 · 텐트 · 프라이팬',
-  base:{hp:34,atk:9,def:5,mv:4,luk:3},r:[1,1],pat:'around',atkName:'폴대 내려찍기',fx:'slam',
-  skills:[{id:'sweep',name:'폴대 휩쓸기',kind:'self',cd:2,desc:'붙어 있는 적 전부 공격'},{id:'poop',name:'노상응가',kind:'self',fx:'poop',cd:4,desc:'2칸 안 적 중독·공격 -3 · 3턴 냄새 지대'},{id:'shield',name:'텐트 방패',kind:'self',cd:2,desc:'다음 차례까지 방어 +5'},{id:'bbq',name:'고기 굽기',kind:'self',cd:3,desc:'주변 1칸 아군 회복 7'}]},
+  base:{hp:51,atk:9,def:5,mv:4,luk:4},r:[1,1],pat:'around',atkName:'폴대 내려찍기',fx:'slam',
+  skills:[{id:'sweep',name:'폴대 휩쓸기',kind:'self',cd:2,desc:'붙어 있는 적 전부 공격'},{id:'poop',name:'노상응가',kind:'self',fx:'poop',cd:4,desc:'2칸 안 적 중독·공격 -3 · 3턴 냄새 지대'},{id:'shield',name:'텐트 방패',kind:'self',cd:2,desc:'다음 차례까지 방어 +5'},{id:'bbq',name:'고기 굽기',kind:'self',cd:3,desc:'주변 1칸 아군 회복 10'}]},
  sol:{name:'솔이',cls:'캠핑 바리스타',pers:'솔캠 유튜버. 허브티 한 잔이면 다 낫는다고 믿는다.',wep:'보온병 · 허브티',
-  base:{hp:20,atk:5,def:2,mv:4,luk:7},r:[2,4],pat:'skip',atkName:'보온병 던지기',fx:'throw',
-  skills:[{id:'tea',name:'허브티',kind:'heal',r:[0,2],cd:1,desc:'아군 1명 회복 12'},{id:'beans',name:'원두 산탄',kind:'area',r:[2,4],pow:1,pfx:'throw',cd:3,desc:'십자 범위 원두 폭탄'}]},
+  base:{hp:30,atk:7,def:3,mv:4,luk:7},r:[2,4],pat:'skip',atkName:'보온병 던지기',fx:'throw',
+  skills:[{id:'tea',name:'허브티',kind:'heal',r:[0,2],cd:1,desc:'아군 1명 회복 18'},{id:'beans',name:'원두 산탄',kind:'area',r:[2,4],pow:1,pfx:'throw',cd:3,desc:'십자 범위 원두 폭탄'}]},
  bandal:{name:'반달이',cls:'숲의 수호곰',pers:'정화된 반달곰. 말은 못 해도 은혜는 잊지 않는다.',wep:'앞발 · 포옹',
-  base:{hp:40,atk:10,def:5,mv:3,luk:4},r:[1,2],pat:'jump',atkName:'점프 앞발 치기',fx:'melee',
+  base:{hp:60,atk:9,def:4,mv:3,luk:4},r:[1,2],pat:'jump',atkName:'점프 앞발 치기',fx:'melee',
   skills:[{id:'hug',name:'곰 포옹',kind:'atk',r:[1,1],bonus:5,cd:2,desc:'강력한 일격'},{id:'stomp',name:'땅 구르기',kind:'self',fx:'sweep',bonus:2,cd:3,desc:'붙어 있는 적 전부 공격'}]},
 };
 const HEROES=['sebi','wani','hongi'];
@@ -640,14 +640,14 @@ const MON={
 for(const k in MON){const M=MON[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}}
 const SKP={
  sebi:[{id:'flamer',name:'화염 방사',kind:'atk',r:[1,2],bonus:5,ignite:1,cd:3,desc:'가까운 적에게 강한 불길'},{id:'firework',name:'불꽃 폭죽',kind:'area',shape:'big',r:[2,4],pow:2,pfx:'fireball',cd:3,desc:'반경 2칸 불꽃 폭발'},
-  {id:'campfire',name:'모닥불 응원',kind:'self',fx:'aoeheal',amt:8,rad:1,cd:3,desc:'주변 1칸 아군 회복 8'},{id:'heatwall',name:'열기의 벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
+  {id:'campfire',name:'모닥불 응원',kind:'self',fx:'aoeheal',amt:12,rad:1,cd:3,desc:'주변 1칸 아군 회복 12'},{id:'heatwall',name:'열기의 벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
  wani:[{id:'turbo',name:'RC 터보 돌진',kind:'atk',r:[1,3],bonus:4,cd:2,desc:'RC카 풀악셀 일격'},{id:'drone2',name:'드론 연속 폭격',kind:'area',shape:'big',r:[2,5],pow:3,cd:4,desc:'반경 2칸 대폭격'},
-  {id:'repair',name:'긴급 수리 키트',kind:'heal',r:[0,2],amt:12,cd:2,desc:'아군 1명 회복 12'},{id:'dshield',name:'드론 방어막',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
+  {id:'repair',name:'긴급 수리 키트',kind:'heal',r:[0,2],amt:18,cd:2,desc:'아군 1명 회복 18'},{id:'dshield',name:'드론 방어막',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
  hongi:[{id:'oven',name:'더치오븐 강타',kind:'atk',r:[1,1],bonus:7,cd:3,desc:'묵직한 무쇠 냄비 일격'},{id:'spin',name:'폴대 대회전',kind:'self',fx:'sweep',bonus:4,cd:3,desc:'주변 적 전부 강타'},
-  {id:'party',name:'바비큐 파티',kind:'self',fx:'aoeheal',amt:12,rad:1,cd:4,desc:'주변 1칸 아군 회복 12'},{id:'fort',name:'그라운드시트 철벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
- sol:[{id:'espresso',name:'에스프레소 샷',kind:'atk',r:[1,3],bonus:4,cd:2,desc:'뜨거운 커피 투척'},{id:'teatime',name:'캠핑 티타임',kind:'self',fx:'aoeheal',amt:10,rad:1,cd:3,desc:'주변 1칸 아군 회복 10'},
-  {id:'drip',name:'핸드드립 집중치료',kind:'heal',r:[0,2],amt:22,cd:3,desc:'아군 1명 크게 회복'},{id:'bottle',name:'보온병 폭탄',kind:'area',shape:'square',r:[2,3],pow:2,pfx:'throw',cd:3,desc:'3×3 범위 폭발'}],
- bandal:[{id:'roar',name:'곰 포효',kind:'self',fx:'sweep',bonus:3,cd:3,desc:'주변 적 전부 공격'},{id:'honeysnack',name:'꿀 냠냠',kind:'self',fx:'aoeheal',amt:14,rad:0,cd:3,desc:'자신 회복 14'},
+  {id:'party',name:'바비큐 파티',kind:'self',fx:'aoeheal',amt:18,rad:1,cd:4,desc:'주변 1칸 아군 회복 18'},{id:'fort',name:'그라운드시트 철벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
+ sol:[{id:'espresso',name:'에스프레소 샷',kind:'atk',r:[1,3],bonus:4,cd:2,desc:'뜨거운 커피 투척'},{id:'teatime',name:'캠핑 티타임',kind:'self',fx:'aoeheal',amt:15,rad:1,cd:3,desc:'주변 1칸 아군 회복 15'},
+  {id:'drip',name:'핸드드립 집중치료',kind:'heal',r:[0,2],amt:33,cd:3,desc:'아군 1명 크게 회복'},{id:'bottle',name:'보온병 폭탄',kind:'area',shape:'square',r:[2,3],pow:2,pfx:'throw',cd:3,desc:'3×3 범위 폭발'}],
+ bandal:[{id:'roar',name:'곰 포효',kind:'self',fx:'sweep',bonus:3,cd:3,desc:'주변 적 전부 공격'},{id:'honeysnack',name:'꿀 냠냠',kind:'self',fx:'aoeheal',amt:21,rad:0,cd:3,desc:'자신 회복 21'},
   {id:'shake',name:'나무 흔들기',kind:'area',shape:'square',r:[1,3],pow:2,pfx:'acorn',cd:3,desc:'3×3 도토리 폭격'},{id:'fur',name:'두꺼운 털',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}]};
 function skById(hid,id){return HERO[hid].skills.find(s=>s.id===id)||(SKP[hid]||[]).find(s=>s.id===id);}
 function eqSkillIds(hid){const P=G.party[hid]||{};return P.eqs||HERO[hid].skills.map(s=>s.id).slice(0,3);}
@@ -708,7 +708,7 @@ const CH=[
   ['sol','등산객 아저씨들도 그러더라고요. 산짐승들이 사람을 피하지 않고 덤빈대요.'],
   ['sol','다친 데 있으면 말해요. 제 허브티 한 잔이면 금방 나아요!'],
   ['N','솔이가 동료로 합류했다! 솔이의 안내로 일행은 원래 캠핑 예정지로 향했다.']]},
-{title:'4장 · 우리 텐트',pal:'eve',hint:'<b>모닥불</b> 옆 칸에 서면 매 턴 체력 +4. 텐트를 지키세요!',
+{title:'4장 · 우리 텐트',pal:'eve',hint:'<b>모닥불</b> 옆 칸에 서면 매 턴 체력 +6. 텐트를 지키세요!',
  T:["GGGGGGGGGBGG","GBGGGGGGGGGG","GGGGPPPPGGGG","GGGGPPPPGGGG","GGGGPPPPGGBG","GGGGPPPPGGGG","GGBGGDDGGGGG","GGGGGDDGGGGG","GGGGDDGGGGGG","GGGDDGGGBGGG","GGDDGGGGGGGG","GGDGGGGGGGGG"],
  H:["111111111111","111111111111","111122221111","111122221111","111122221111","111122221111","111111111111","111111111111","111111111111","111111111111","111111111111","111111111111"],
  objs:[{k:'tree',x:0,y:0},{k:'tree',x:11,y:2,g:1},{k:'tree',x:0,y:8},{k:'tree',x:11,y:11},{k:'tree',x:7,y:11,g:1},{k:'bigtent',x:5,y:2,w:2,h:2},{k:'fire',x:5,y:7},{k:'box',x:4,y:5},{k:'gas',x:2,y:4},{k:'gas',x:9,y:7},{k:'chair',x:7,y:5}],
@@ -752,24 +752,24 @@ const EQ={
  pan:{name:'스텐 프라이팬',slot:'wpn',r:2,atk:3,def:1,ic:1,desc:'때리면 깡! 막으면 탕!'},
  tpole:{name:'알루미늄 폴대',slot:'wpn',r:2,atk:4,ic:2,desc:'길고 단단한 텐트 폴대.'},
  hatchet:{name:'캠핑 손도끼',slot:'wpn',r:3,atk:6,ic:3,desc:'장작도 요괴도 한 방에.'},
- wind:{hue:2,name:'바람막이',slot:'arm',r:1,def:1,hp:3,ic:4,desc:'산바람을 막아 주는 기본 겉옷.'},
- vest:{hue:105,name:'패딩 조끼',slot:'arm',r:2,def:2,hp:6,ic:5,desc:'따뜻하고 푹신해서 맞아도 덜 아프다.'},
- rain:{hue:205,name:'방수 자켓',slot:'arm',r:3,def:4,hp:5,ic:6,desc:'비도 발톱도 튕겨 내는 고급 자켓.'},
- lantern:{name:'LED 랜턴',slot:'gear',r:1,atk:1,hp:4,ic:7,desc:'어둠 속에서도 시야 확보.'},
+ wind:{hue:2,name:'바람막이',slot:'arm',r:1,def:1,hp:5,ic:4,desc:'산바람을 막아 주는 기본 겉옷.'},
+ vest:{hue:105,name:'패딩 조끼',slot:'arm',r:2,def:2,hp:9,ic:5,desc:'따뜻하고 푹신해서 맞아도 덜 아프다.'},
+ rain:{hue:205,name:'방수 자켓',slot:'arm',r:3,def:4,hp:8,ic:6,desc:'비도 발톱도 튕겨 내는 고급 자켓.'},
+ lantern:{name:'LED 랜턴',slot:'gear',r:1,atk:1,hp:6,ic:7,desc:'어둠 속에서도 시야 확보.'},
  boots:{name:'등산화',slot:'gear',r:2,mv:1,def:1,ic:8,desc:'이동력 +1. 험한 길도 성큼성큼.'},
- sbag:{name:'침낭',slot:'gear',r:2,hp:12,ic:9,desc:'푹 자고 나면 체력이 넘친다.'},
- burner:{name:'휴대용 버너',slot:'gear',r:3,atk:3,hp:4,ic:10,desc:'화력 최고. 불맛 공격력 상승.'},
- chair:{name:'캠핑 의자',slot:'gear',r:1,def:2,hp:2,ic:11,desc:'앉아서 버티는 든든함.'},
+ sbag:{name:'침낭',slot:'gear',r:2,hp:18,ic:9,desc:'푹 자고 나면 체력이 넘친다.'},
+ burner:{name:'휴대용 버너',slot:'gear',r:3,atk:3,hp:6,ic:10,desc:'화력 최고. 불맛 공격력 상승.'},
+ chair:{name:'캠핑 의자',slot:'gear',r:1,def:2,hp:3,ic:11,desc:'앉아서 버티는 든든함.'},
 };
 const SLOT={wpn:'무기',arm:'의류',gear:'캠핑장비'},RAR=['','일반','희귀','영웅'],RCOL=['','#b8c0cc','#4aa8ff','#c77dff'];
 const ITEM={
  igniter:{name:'고급 착화제',for:'sebi',atk:1,desc:'서비 공격 +1'},
  battery:{name:'드론 예비 배터리',for:'wani',atk:1,desc:'와니 공격 +1'},
  pole:{name:'티타늄 폴대',for:'hongi',atk:1,def:1,desc:'홍이 공격·방어 +1'},
- herb:{name:'허브 블렌드',for:'sol',hp:4,atk:1,desc:'솔이 HP +4 · 공격 +1'},
- honey:{name:'야생 꿀',for:'bandal',hp:6,desc:'반달이 HP +6'},
+ herb:{name:'허브 블렌드',for:'sol',hp:6,atk:1,desc:'솔이 HP +6 · 공격 +1'},
+ honey:{name:'야생 꿀',for:'bandal',hp:9,desc:'반달이 HP +9'},
  gloves:{name:'방수 장갑',for:'all',def:1,desc:'전원 방어 +1'},
- tarp:{name:'방수 타프',for:'all',hp:4,desc:'전원 HP +4 · 가평 정화 보상'},
+ tarp:{name:'방수 타프',for:'all',hp:6,desc:'전원 HP +6 · 가평 정화 보상'},
  kite:{name:'노란 연',desc:'준이의 연 (퀘스트 물건)',quest:1},
  bag:{name:'낚시 가방',desc:'낚시꾼의 가방 (퀘스트 물건)',quest:1},
 };
@@ -822,7 +822,7 @@ const CAMP={gapyeong:{name:'가평 계곡 캠핑장',pal:()=>G.flags.gapyeong_cl
    enemies:[{t:'catfish',x:6,y:1},{t:'otter',x:2,y:5},{t:'otter',x:9,y:5},{t:'snakehead',x:6,y:8},{t:'snakehead',x:5,y:6}],
    pre:[['N','결계가 사라진 큰 동굴. 지하 호수 한가운데, 거대한 메기가 수염을 꿈틀거린다.'],['catfish','…꾸르르르륵…!'],['sebi','이 녀석이 이 캠핑장의 요기를 붙잡고 있었군. 끝내자!']],
    post:[['N','메기 대왕의 붉은 눈빛이 사라지고, 녀석은 조용히 호수 깊은 곳으로 헤엄쳐 갔다.'],['N','캠핑장을 뒤덮던 탁한 공기가 걷혔다. 가평 계곡 캠핑장 정화 완료!'],
-    ['sol','보세요! 사람들 얼굴에 혈색이 돌아와요!'],['N','보상: 방수 타프 획득! (전원 HP +4)'],['wani','다음은 어디야? 강원도? 제주도? 어디든 가자!']],
+    ['sol','보세요! 사람들 얼굴에 혈색이 돌아와요!'],['N','보상: 방수 타프 획득! (전원 HP +6)'],['wani','다음은 어디야? 강원도? 제주도? 어디든 가자!']],
    onWin:()=>{G.flags.caveC=1;G.flags.gapyeong_clean=1;if(!G.gear.includes('tarp'))G.gear.push('tarp');}},
   storage:{title:'서브 미션 · 매점 창고',pal:'day',hint:'창고의 들쥐를 모두 쫓아내세요!',
    T:["GGGGGGGGGGGG","GDDDDDDDDDDG","GDPPPPPPPPDG","GDPPPPPPPPDG","GDPPPPPPPPDG","GDPPPPPPPPDG","GDPPPPPPPPDG","GDDDDDDDDDDG","GGGGDDDDGGGG","GGGGDDDDGGGG","GGGGDDDDGGGG","GGGGGGGGGGGG"],
@@ -898,11 +898,11 @@ const MON2={
 for(const k in MON2){const M=MON2[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}MON[k]=M;}
 
 Object.assign(ITEM,{
- hotpack:{name:'고급 핫팩 세트',for:'all',def:1,hp:4,desc:'전원 방어 +1 · HP +4 · 강원 정화 보상'},
- compass:{name:'등대지기 나침반',for:'all',atk:1,hp:4,desc:'전원 공격 +1 · HP +4 · 태안 정화 보상'},
+ hotpack:{name:'고급 핫팩 세트',for:'all',def:1,hp:6,desc:'전원 방어 +1 · HP +6 · 강원 정화 보상'},
+ compass:{name:'등대지기 나침반',for:'all',atk:1,hp:6,desc:'전원 공격 +1 · HP +6 · 태안 정화 보상'},
  powerbank:{name:'대용량 파워뱅크',for:'all',atk:1,def:1,desc:'전원 공격·방어 +1 · 도심 정화 보상'},
- honeycomb:{name:'지리산 토종꿀',for:'all',hp:8,desc:'전원 HP +8 · 지리산 정화 보상'},
- stonecharm:{name:'돌하르방 부적',for:'all',atk:1,def:1,hp:4,desc:'전원 공격·방어 +1 · HP +4 · 제주 정화 보상'},
+ honeycomb:{name:'지리산 토종꿀',for:'all',hp:12,desc:'전원 HP +12 · 지리산 정화 보상'},
+ stonecharm:{name:'돌하르방 부적',for:'all',atk:1,def:1,hp:6,desc:'전원 공격·방어 +1 · HP +6 · 제주 정화 보상'},
 });
 
 const CAMP2={
@@ -923,7 +923,7 @@ const CAMP2={
    C:{title:'보스 · 부엉이 바위',pal:'snowc',boss:1,hint:'보스 <b>흑화 수리부엉이</b>는 날아다녀요. 둘 이상 붙어서 <b>협공</b>하세요!',map:[103,{base:'S',cave:1,alt:[['I',2,2],['C',1,2]],objs:[['crystal',3],['gas',2],['rock',2]]}],
     foes:['owl','goral','weasel','weasel','gorani','crow'],
     pre:[['N','부엉이 바위. 거대한 수리부엉이가 노란 눈을 번뜩이며 날개를 펼쳤다.'],['owl','부우우… 부우…!'],['sol','저 눈… 캠퍼들 꿈에 나왔다는 그 노란 눈이에요!'],['sebi','협공으로 몰아붙인다. 혼자 덤비면 튕겨 나갈 거야!']],
-    post:[['N','수리부엉이의 눈빛이 맑아지더니, 녀석은 한 바퀴 크게 돌고 숲으로 날아갔다.'],['N','부엉이가 앉아 있던 바위에는… 사람 머리만 한 거대한 발자국이 찍혀 있었다.'],['hongi','이, 이건 고양이과 발자국이야. 근데 크기가… 논리적으로 고양이일 리가 없어!'],['sebi','…호랑이다.'],['N','강원 고랭지 캠핑장 정화 완료! 보상: 고급 핫팩 세트 (전원 방어 +1 · HP +4)']]}}},
+    post:[['N','수리부엉이의 눈빛이 맑아지더니, 녀석은 한 바퀴 크게 돌고 숲으로 날아갔다.'],['N','부엉이가 앉아 있던 바위에는… 사람 머리만 한 거대한 발자국이 찍혀 있었다.'],['hongi','이, 이건 고양이과 발자국이야. 근데 크기가… 논리적으로 고양이일 리가 없어!'],['sebi','…호랑이다.'],['N','강원 고랭지 캠핑장 정화 완료! 보상: 고급 핫팩 세트 (전원 방어 +1 · HP +6)']]}}},
 
  taean:{name:'태안 해변 캠핑장',pal:['dayc','day'],start:[4,12],reward:'compass',
   T:fieldT('Y','P',[['W',fill(12,0,13,13)],['M',fill(9,10,11,13)],['G',fill(0,0,3,1)]]),
@@ -941,7 +941,7 @@ const CAMP2={
    C:{title:'보스 · 대왕 꽃게 소굴',pal:'cave',boss:1,hint:'보스 <b>대왕 꽃게</b>는 방어가 매우 높아요. <b>협공</b>과 가스통 폭발을 노리세요.',map:[203,{base:'C',cave:1,alt:[['W',3,1.6],['Y',1,2]],objs:[['crystal',3],['gas',2],['rock',2]]}],
     foes:['kingcrab','crab','crab','starfish','gull','gull'],
     pre:[['N','바닷물이 고인 해식 동굴. 집채만 한 꽃게가 집게발을 부딪쳤다. 딱! 딱!'],['kingcrab','…딱딱딱딱!!'],['hongi','저 껍질은 폴대로는 무리야! 동시에 여러 방향에서 쳐야 해!']],
-    post:[['N','대왕 꽃게의 등껍질에서 보랏빛 연기가 빠져나가고, 녀석은 옆걸음으로 바다로 돌아갔다.'],['N','동굴 벽에는 발톱으로 긁은 거대한 줄무늬 자국이 있었다.'],['wani','또 그 발자국 주인이야? 전국을 돌아다니는 거야?'],['N','태안 해변 캠핑장 정화 완료! 보상: 등대지기 나침반 (전원 공격 +1 · HP +4)']]}}},
+    post:[['N','대왕 꽃게의 등껍질에서 보랏빛 연기가 빠져나가고, 녀석은 옆걸음으로 바다로 돌아갔다.'],['N','동굴 벽에는 발톱으로 긁은 거대한 줄무늬 자국이 있었다.'],['wani','또 그 발자국 주인이야? 전국을 돌아다니는 거야?'],['N','태안 해변 캠핑장 정화 완료! 보상: 등대지기 나침반 (전원 공격 +1 · HP +6)']]}}},
 
  seoul:{name:'도심 글램핑장',pal:['city','cityok'],start:[4,12],reward:'powerbank',
   T:fieldT('G','K',[['P',fill(6,9,8,10)],['K',fill(0,12,2,13)]]),
@@ -978,7 +978,7 @@ const CAMP2={
    C:{title:'보스 · 멧돼지 대장의 굴',pal:'forestc',boss:1,hint:'보스 <b>멧돼지 대장</b>! 정면 돌격이 강해요. 사방에서 협공하세요.',map:[403,{base:'D',cave:1,alt:[['B',3,2],['M',2,1.5]],objs:[['tree',3,{g:1}],['rock',3],['gas',2]]}],
     foes:['boarking','boar','boar','badger','hornet','hornet'],
     pre:[['N','굴 안쪽. 트럭만 한 멧돼지가 앞발로 땅을 긁는다.'],['boarking','꾸에에에엑!!'],['wani','저거 트럭보다 커! 트럭보다!'],['sebi','돌진은 피하고, 옆과 뒤를 잡는다!']],
-    post:[['N','멧돼지 대장이 콧김을 한 번 길게 내쉬더니, 새끼들을 이끌고 깊은 산으로 사라졌다.'],['mudang','잘했다. 산군의 기운이 한결 약해졌어.'],['N','지리산 캠핑장 정화 완료! 보상: 지리산 토종꿀 (전원 HP +8)']]}}},
+    post:[['N','멧돼지 대장이 콧김을 한 번 길게 내쉬더니, 새끼들을 이끌고 깊은 산으로 사라졌다.'],['mudang','잘했다. 산군의 기운이 한결 약해졌어.'],['N','지리산 캠핑장 정화 완료! 보상: 지리산 토종꿀 (전원 HP +12)']]}}},
 
  jeju:{name:'제주 오름 캠핑장',pal:['windc','wind'],start:[4,12],reward:'stonecharm',
   T:fieldT('G','A',[['B',fill(0,0,2,2)],['Y',fill(11,10,13,13)],['W',fill(13,0,13,9)]]),
@@ -996,7 +996,7 @@ const CAMP2={
    C:{title:'보스 · 돌하르방의 길',pal:'windc',boss:1,hint:'보스 <b>돌하르방</b>은 방어가 매우 높아요. 가스통 폭발과 협공으로!',map:[503,{base:'A',alt:[['G',3,2],['B',2,1.5]],objs:[['rock',6],['gas',2]]}],
     foes:['hareubang','pony','pony','centipede','centipede','roe'],
     pre:[['N','큰 동굴 앞 돌길. 집채만 한 돌하르방이 두 손을 배에 모은 채 일행을 내려다본다.'],['hareubang','…돌아…가…라… 산군께서… 노하셨…다…'],['sebi','알고 있습니다. 그래서 가는 겁니다. 산군을 낫게 하러!']],
-    post:[['N','돌하르방의 눈에서 보랏빛이 사라졌다. 돌할아버지는 천천히 북쪽을 가리켰다.'],['hareubang','…백두대간… 영산… 산군께서… 기다리신다…'],['N','돌하르방은 다시 돌이 되어, 원래 자리에서 섬을 지키기 시작했다.'],['N','제주 오름 캠핑장 정화 완료! 보상: 돌하르방 부적 (전원 공격·방어 +1 · HP +4)'],['N','전국 지도에 새로운 장소가 나타났다: 백두대간 영산']]}}},
+    post:[['N','돌하르방의 눈에서 보랏빛이 사라졌다. 돌할아버지는 천천히 북쪽을 가리켰다.'],['hareubang','…백두대간… 영산… 산군께서… 기다리신다…'],['N','돌하르방은 다시 돌이 되어, 원래 자리에서 섬을 지키기 시작했다.'],['N','제주 오름 캠핑장 정화 완료! 보상: 돌하르방 부적 (전원 공격·방어 +1 · HP +6)'],['N','전국 지도에 새로운 장소가 나타났다: 백두대간 영산']]}}},
 
  sangun:{name:'백두대간 영산',pal:['spirit','dawn'],start:[4,12],reward:null,final:1,
   T:fieldT('R','D',[['C',fill(4,0,9,1)],['X',[[0,0],[13,0],[12,0],[0,1],[13,1]]]]),
@@ -1911,9 +1911,10 @@ function drawFlames(c,x,y,t){const [cx,cy]=tileCenter(x,y);const R=rng(x*7+y*11)
 
 // ================= 유닛 생성 =================
 let uid=0;
-function heroStats(hid){const B=HERO[hid].base,lv=(G.party[hid]||{lv:1}).lv;const s={hp:B.hp+(lv-1)*3,atk:B.atk+(lv-1),def:B.def+Math.floor((lv-1)/2),mv:B.mv+1,luk:(B.luk||5)+Math.floor((lv-1)/4)};
+const lvHp=lv=>Math.round((lv-1)*4.5); // 레벨당 체력 +4.5
+function heroStats(hid){const B=HERO[hid].base,lv=(G.party[hid]||{lv:1}).lv;const s={hp:B.hp+lvHp(lv),atk:B.atk+(lv-1),def:B.def+Math.floor((lv-1)/2),mv:B.mv+1,luk:(B.luk||5)+Math.floor((lv-1)/4)};
  for(const g of (G.gear||[])){const I=ITEM[g];if(!I||I.quest)continue;if(I.for==='all'||I.for===hid){s.hp+=I.hp||0;s.atk+=I.atk||0;s.def+=I.def||0;}}
- const P=G.party[hid]||{};const al=P.al||{};s.hp+=(al.hp||0)*3;s.atk+=al.atk||0;s.def+=al.def||0;s.luk+=(al.luk||0)*2;
+ const P=G.party[hid]||{};const al=P.al||{};s.hp+=(al.hp||0)*5;s.atk+=al.atk||0;s.def+=al.def||0;s.luk+=(al.luk||0)*2;
  for(const sl in (P.eq||{})){const it=invGet(P.eq[sl]);if(!it)continue;const E=EQ[it.id];s.hp+=E.hp||0;s.atk+=E.atk||0;s.def+=E.def||0;s.mv+=E.mv||0;}return s;}
 function invGet(u){return u==null?null:(G.inv||[]).find(i=>i.u===u)||null;}
 function eqBonus(hid){const r={hp:0,atk:0,def:0,mv:0};const P=G.party[hid]||{};for(const sl in (P.eq||{})){const it=invGet(P.eq[sl]);if(!it)continue;const E=EQ[it.id];for(const k in r)r[k]+=E[k]||0;}return r;}
@@ -2034,7 +2035,7 @@ async function kill(u){u.dead=true;setAnim(u,'ko');snd('ko');const [px,py]=iso(u
 function avgLv(){const L=partyList?partyList().map(k=>(G.party[k]||{}).lv||1):[1];return L.reduce((a,b)=>a+b,0)/Math.max(1,L.length);}
 function expNeed(lv){return Math.round(100+(lv-1)*55+(lv-1)*(lv-1)*6);}
 function gainExp(u,n){if(!u||!u.hid||!G.party[u.hid])return;const P=G.party[u.hid];const gap=(P.lv||1)-avgLv();n=Math.max(1,Math.round(n*(gap>=3?.3:gap>=2?.5:gap>=1?.75:gap<=-2?1.3:1)));P.exp+=n;let up=false;
- while(P.exp>=expNeed(P.lv)&&P.lv<30){P.exp-=expNeed(P.lv);P.lv++;up=true;P.pts=(P.pts||0)+2;if(P.lv%5===0&&!P.offer){P.offer=makeOffer(u.hid,P.lv);}u.mhp+=3;u.hp+=3;u.atk+=1;if((P.lv-1)%2===0)u.def+=1;}
+ while(P.exp>=expNeed(P.lv)&&P.lv<30){P.exp-=expNeed(P.lv);P.lv++;up=true;P.pts=(P.pts||0)+2;if(P.lv%5===0&&!P.offer){P.offer=makeOffer(u.hid,P.lv);}{const g=lvHp(P.lv)-lvHp(P.lv-1);u.mhp+=g;u.hp+=g;}u.atk+=1;if((P.lv-1)%2===0)u.def+=1;}
  if(up){snd('lv');const [px,py]=iso(u.fx,u.fy,u.fh);fx({t:'beam',x:px,y:py+8,h:110,w:22,col:'#ffd34a',max:1.2});fx({t:'circle',x:px,y:py+8,r:24,col:'#ffd34a',max:1.3});for(let r=0;r<3;r++)setTimeout(()=>fx({t:'ring',x:px,y:py+6,r0:4,r1:40,col:'#ffe08a',max:.7,w:3}),r*180);fx({t:'text',x:px,y:py-58,txt:'LEVEL UP!',col:'#ffd34a',max:1.8});screenFlash(.35,'255,220,120');
   for(let i=0;i<40;i++)parts.push({x:px+(Math.random()-.5)*26,y:py+6,vx:(Math.random()-.5)*20,vy:-60-Math.random()*80,life:1.1,max:1.1,col:i%3?'#ffe08a':'#fff',s:1.5,g:-10});setTimeout(()=>popText(px,py-52,'스탯 포인트 +2','#ffe08a'),300);for(let i=0;i<20;i++)parts.push({x:px,y:py-10,vx:(Math.random()-.5)*50,vy:-40-Math.random()*40,life:.9,max:.9,col:'#9ae0ff',s:1.5,g:30});}}
 async function damage(u,dm,col,src){if(u.captive)return;if(CINE&&src&&src.side==='a'){cineFlash();shake=Math.max(shake,.3);await sleep(90);}if(RES&&src&&src.side==='a'&&src.hid&&u.side==='e')RES.dmg[src.hid]=(RES.dmg[src.hid]||0)+Math.min(u.hp,dm);u.hp=Math.max(0,u.hp-dm);u.aggro=true;await hurt(u,dm,col);
@@ -2152,7 +2153,7 @@ const EVFN={
   await tween(500,k=>{p.alpha=1-k;});units.splice(units.indexOf(p),1);
   const [ax,ay]=iso(bear.fx,bear.fy,bear.fh);popText(ax,ay-60,'분노! 공격 +2','#ff5a5a',1);bear.atk+=2;autoSel();},
 };
-async function campTick(){for(const u of alive('a')){if(u.hp<u.mhp&&OBJ.some(o=>o.k==='fire'&&Math.abs(o.x-u.x)+Math.abs(o.y-u.y)===1))await heal(u,4);}}
+async function campTick(){for(const u of alive('a')){if(u.hp<u.mhp&&OBJ.some(o=>o.k==='fire'&&Math.abs(o.x-u.x)+Math.abs(o.y-u.y)===1))await heal(u,6);}}
 
 // ================= 저장 =================
 const SKEY='campheroes_save_v1';let memStore={};
@@ -2224,7 +2225,7 @@ function scaleFoes(){const A=alive('a').filter(u=>!u.npc);if(!A.length)return;co
   e.atk=atk;e.def=def;e.mhp=e.hp=hp;}}
 function startBattle(saved){scene='battle';phase='player';evFired=new Set();
  if(saved){turn=saved.turn;if(saved.mis){MIS.done=saved.mis.done;MIS.timeout=saved.mis.timeout;}fires=new Map(saved.fires);poops=new Map(saved.poops||[]);saved.objs.forEach((a,i)=>{if(OBJ[i])OBJ[i].alive=a;});
-  saved.units.forEach((s,i)=>{const u=units[i];if(!u)return;Object.assign(u,s);u.cd=[...(u.cd||[]),0,0,0].slice(0,3);u.fx=u.x;u.fy=u.y;u.fh=tileTop(u.x,u.y);if(u.dead)u.alpha=0;});}
+  saved.units.forEach((s,i)=>{const u=units[i];if(!u)return;Object.assign(u,s);u.cd=[...(u.cd||[]),0,0,0].slice(0,3);u.fx=u.x;u.fy=u.y;u.fh=tileTop(u.x,u.y);if(u.dead)u.alpha=0;if(u.hid&&u.side==='a'&&!u.npc&&!u.guest&&HERO[u.hid]){const n=heroStats(u.hid);if(u.mhp!==n.hp){u.hp=u.dead?0:Math.max(1,Math.round(u.hp/u.mhp*n.hp));u.mhp=n.hp;}u.atk=n.atk;u.def=n.def;u.luk=n.luk;}});}
  else{turn=1;partyAtStart=clone(G.party);scaleFoes();}
  resStart();
  if(!partyAtStart)partyAtStart=clone(G.party);
@@ -2498,7 +2499,7 @@ function refreshActs(){
  if(state==='target'){setActs([[ibtn('cancel','뒤로','gray',back)]]);return;}
  if(state==='confirm'){const a=sel,d=pending;let html;
   if(skill&&skill.kind==='area'){const hit=AOFF(skill).map(([dx,dy])=>unitAt(d.x+dx,d.y+dy)).filter(u=>u&&u.side==='e');html=`${skill.name}: 적 <b>${hit.length}</b>명 명중 예상 (반격 없음)`;}
-  else if(skill&&skill.kind==='heal')html=`${d.name}에게 ${skill.name} → 회복 <b style="color:#7aff8a">+${Math.min(skill.amt||12,d.mhp-d.hp)}</b>`;
+  else if(skill&&skill.kind==='heal')html=`${d.name}에게 ${skill.name} → 회복 <b style="color:#7aff8a">+${Math.min(skill.amt||18,d.mhp-d.hp)}</b>`;
   else if(d.k==='gas')html='<b>부탄가스통</b>을 맞힌다 → 대폭발!';
   else{const bonus=skill?skill.bonus:0;const dm=Math.round(calcDmg(a,d,bonus)*(a.hid==='hongi'&&!skill?1.3:1));const cnt=inRange(atkR(d),d,a)&&dm<d.hp&&!d.k;
    const as=assistants(a,d);html=`${a.name} → ${d.name}${angleOf(a,d)?` <span style="color:#ffb04a">(${ANGN[angleOf(a,d)]} ×${ANGM[angleOf(a,d)]})</span>`:''}${affMul(a,d)!==1?` <span style="color:${affMul(a,d)>1?'#ffe066':'#9ab0c8'}">(상성 ${affMul(a,d)>1?'유리 ×1.4':'불리 ×0.7'})</span>`:''}${as.length?`<br><span style="color:#ffd34a">협공: ${as.map(h=>h.name).join(', ')} (각 60%)</span>`:''}<br>피해 <b>${dm}</b>${dm>=d.hp?' (격파!)':` (남은 HP ${d.hp-dm})`}${skill&&skill.ignite?' · 불길 발생':''}<br>${cnt?`반격 확률 <b>${Math.round(counterChance(d))}%</b> (피해 ${calcDmg(d,a)})`:'반격 없음'}`;}
@@ -2535,13 +2536,13 @@ async function useSkill(i){const s=heroSkills(sel.hid)[i];skill=s;skill.idx=i;co
    for(const e of hit){const [ex,ey]=iso(e.fx,e.fy,e.fh);e.poison=2;e.weak=2;e.flash=.6;setAnim(e,'hurt');popText(ex,ey-34,['우웩!','코가… 코가!','이건 반칙이야!','눈이 따가워!','저리 치워!'][Math.floor(Math.random()*5)],'#c8e070');}
    await sleep(800);for(const e of hit)setAnim(e,null);if(!hit.length)popText(px,py-64,'…아무도 없었다','#aab2c2');}
   else if(sfx==='aoeheal'){const [px,py]=iso(u.fx,u.fy,u.fh);setAnim(u,'bbq');popText(px,py-34,s.name+'!','#ffcf6a');{const rr=((s.rad??1)+.5)*26;fx({t:'ring',x:px,y:py+8,r0:6,r1:rr,col:'#5fe08a',max:1,w:3});fx({t:'circle',x:px,y:py+8,r:rr*.8,col:'#7aff8a',max:1.2});for(let j=0;j<16;j++)parts.push({x:px+(Math.random()-.5)*rr*1.6,y:py+8+(Math.random()-.5)*rr*.6,vx:0,vy:-18-Math.random()*14,life:1,max:1,col:j%2?'#9aff9a':'#e8fff0',s:1.5,g:0});}for(let k=0;k<20;k++)parts.push({x:px+(Math.random()-.5)*10,y:py-8,vx:(Math.random()-.5)*10,vy:-20,life:1,max:1,col:'#ddd',s:2,g:-5});
-   await sleep(600);for(const a of alive('a'))if(dist(a,u)<=(s.rad??1)&&a.hp<a.mhp)await heal(a,s.amt||7,u);setAnim(u,null);}
+   await sleep(600);for(const a of alive('a'))if(dist(a,u)<=(s.rad??1)&&a.hp<a.mhp)await heal(a,s.amt||10,u);setAnim(u,null);}
   await actionCamEnd();busy=false;skill=null;if(await checkEnd())return;finishUnit(u);return;}
  enterTarget(s);}
 async function doAction(){const a=sel,d=pending,s=skill;busy=true;state='busy';setActs([]);targets=null;
  if(s){a.cd[s.idx]=s.cd;await actionCam(a,d,1);await cutin(a,s);}
  if(s&&s.kind==='area')await droneStrike(a,d.x,d.y,s);
- else if(s&&s.kind==='heal'){faceTo(a,d);setAnim(a,'skill');await sleep(250);await heal(d,s.amt||12,a);setAnim(a,null);}
+ else if(s&&s.kind==='heal'){faceTo(a,d);setAnim(a,'skill');await sleep(250);await heal(d,s.amt||18,a);setAnim(a,null);}
  else await attack(a,d,s?{ignite:!!s.ignite,bonus:s.bonus,sk:s.id}:{});
  if(s)await actionCamEnd();
  busy=false;skill=null;if(await checkEnd())return;finishUnit(a);}
@@ -2811,7 +2812,7 @@ function renderStatus(){const h=swHero,H=HERO[h],P=G.party[h];P.eq=P.eq||{};cons
   <div class="card hero" style="--hc:${HCOL[h]||'#333'}"><canvas width="180" height="180" id="swArt"></canvas><div><div class="hn">${H.name}</div><div class="chips"><span class="chip">${H.cls}</span><span class="chip g">${RANK(P.lv)}</span></div>
    <div class="lvl"><span>레벨 <b>${P.lv}</b></span><span>EXP ${P.exp}/100</span></div><div class="bar"><i style="width:${P.exp}%;background:linear-gradient(90deg,#4aa8ff,#9ae0ff)"></i></div></div></div>
   <div class="card"><h4>능력치</h4>${P.pts?`<div class="pts"><span>남은 스탯 포인트</span><b>${P.pts}</b></div>`:''}
-   ${row('hp','hp','var(--sup)','체력 (1P=+3)',s.hp-eb.hp,eb.hp,al.hp,1)}${row('atk','atk','var(--atk)','공격력',s.atk-eb.atk,eb.atk,al.atk,1)}${row('def','shield','var(--def)','방어력',s.def-eb.def,eb.def,al.def,1)}${row('luk','luck','#e0b020','행운 (1P=+2)',s.luk,0,al.luk,1)}${row('mv','move','var(--mv)','이동력',s.mv-eb.mv,eb.mv,0,0)}
+   ${row('hp','hp','var(--sup)','체력 (1P=+5)',s.hp-eb.hp,eb.hp,al.hp,1)}${row('atk','atk','var(--atk)','공격력',s.atk-eb.atk,eb.atk,al.atk,1)}${row('def','shield','var(--def)','방어력',s.def-eb.def,eb.def,al.def,1)}${row('luk','luck','#e0b020','행운 (1P=+2)',s.luk,0,al.luk,1)}${row('mv','move','var(--mv)','이동력',s.mv-eb.mv,eb.mv,0,0)}
    <p class="empt" style="padding:4px 0 0">공격 범위: <b>${PATN[H.pat||'diamond']}</b> ${H.r[0]}~${H.r[1]}칸 · 반격 확률 ${Math.round(Math.max(8,Math.min(60,6+s.luk*3)))}% · 치명타 ${Math.round(Math.min(30,s.luk*1.2))}%</p>
    <h4 style="margin-top:12px">기술 슬롯 (3)</h4>${skillUI(h)}
    <p class="empt" style="padding:8px 0 0">레벨이 오르면 포인트 3을 받아요. 초록 숫자는 장비, ★는 투자한 포인트예요.</p></div>
@@ -3071,7 +3072,7 @@ function showBust(sp,tx){const m=SMAP[sp];if(sp==='N'||!m||!sprOK()){bustEl.styl
  bustEl.style.width=bustEl.width*k+'px';bustEl.style.height=bustEl.height*k+'px';bustEl.style.display='block';bustEl.className=(side?'r ':'')+(isNew?'in':/[!?]/.test(tx)?'':'');if(!isNew&&/!/.test(tx)){void bustEl.offsetWidth;bustEl.className=(side?'r ':'')+'hop';}
  {const d=$('dlg').offsetHeight;bustEl.style.bottom=`calc(${d+4}px + var(--sab))`;}}
 // ---- 캐릭터 선택 ----
-let pickHero=null,selT0=0;const SMX={hp:40,atk:12,def:6,mv:6};
+let pickHero=null,selT0=0;const SMX={hp:60,atk:12,def:6,mv:6};
 function openSelect(){hideOv();$('select').style.display='flex';const C=$('cards');C.innerHTML='';
  for(const h of HEROES){const H=HERO[h];const d=document.createElement('div');d.className='hc';d.dataset.h=h;d.innerHTML=`<canvas width="96" height="96"></canvas><div class="n">${H.name}</div>`;d.onclick=()=>{snd('sel');pickSel(h);};C.appendChild(d);portrait(d.querySelector('canvas'),h);}
  pickSel(pickHero||HEROES[0]);}
