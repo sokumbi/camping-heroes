@@ -637,7 +637,7 @@ const MON={
  snakehead:{name:'가물치',hp:14,atk:8,def:2,mv:3,r:[1,1],ar:6,ht:24,swim:1},
  catfish:{name:'메기 대왕',hp:85,atk:13,def:5,mv:3,r:[1,2],ar:7,ht:36,boss:1,swim:1},
 };
-for(const k in MON){const M=MON[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}}
+for(const k in MON){const M=MON[k];if(M.boss){M.hp=Math.round(M.hp*1.8);M.atk+=5;}else{M.hp=Math.round(M.hp*1.4);M.atk+=3;M.def+=1;}}
 const SKP={
  sebi:[{id:'flamer',name:'화염 방사',kind:'atk',r:[1,2],bonus:5,ignite:1,cd:3,desc:'가까운 적에게 강한 불길'},{id:'firework',name:'불꽃 폭죽',kind:'area',shape:'big',r:[2,4],pow:2,pfx:'fireball',cd:3,desc:'반경 2칸 불꽃 폭발'},
   {id:'campfire',name:'모닥불 응원',kind:'self',fx:'aoeheal',amt:12,rad:1,cd:3,desc:'주변 1칸 아군 회복 12'},{id:'heatwall',name:'열기의 벽',kind:'self',fx:'shield',cd:2,desc:'다음 차례까지 방어 +5'}],
@@ -895,7 +895,7 @@ const MON2={
  dokkaebi:{name:'도깨비',hp:44,atk:20,def:9,mv:4,r:[1,1],ar:8,ht:40,fx:'slam',t:7},
  tiger:{name:'흑화 산군',hp:210,atk:25,def:12,mv:5,r:[1,2],ar:12,ht:60,boss:1,t:7},
 };
-for(const k in MON2){const M=MON2[k];if(M.boss){M.hp=Math.round(M.hp*1.7);M.atk+=3;}else{M.hp=Math.round(M.hp*1.4);M.atk+=2;M.def+=1;}MON[k]=M;}
+for(const k in MON2){const M=MON2[k];if(M.boss){M.hp=Math.round(M.hp*1.8);M.atk+=6;}else{M.hp=Math.round(M.hp*1.5);M.atk+=4;M.def+=1;}MON[k]=M;}
 
 Object.assign(ITEM,{
  hotpack:{name:'고급 핫팩 세트',for:'all',def:1,hp:6,desc:'전원 방어 +1 · HP +6 · 강원 정화 보상'},
@@ -2219,9 +2219,10 @@ function enterScene0(){hideOv();resetSel();$('dlg').style.display='none';dlgLine
  else if(G.mode==='battle')startBattle(G.battle||null);
  else{for(const u of alive('e')){u.dead=true;u.alpha=0;}scene='story';hud();showCard(null);setActs([]);autosave();playDialogue(C.post,afterPost,true);}}
 function afterPost(){G.idx=0;if(G.bref){const B=battleDef();G.bref=null;G.mode='field';if(B&&B.end){showEnding();return;}}else{G.ch++;G.mode=G.ch>=CH.length?'world':'pre';}enterScene();}
-function scaleFoes(){const A=alive('a').filter(u=>!u.npc);if(!A.length)return;const av=k=>A.reduce((s2,u)=>s2+u[k],0)/A.length*.5+Math.max(...A.map(u=>u[k]))*.5;const aA=av('atk'),aD=av('def');
+function scaleFoes(){if(G.ch===0&&!G.bref)for(const e of alive('e'))e.atk-=1; // 첫 전투는 서비 혼자라 살짝 봐준다
+ const A=alive('a').filter(u=>!u.npc);if(!A.length)return;const av=k=>A.reduce((s2,u)=>s2+u[k],0)/A.length*.5+Math.max(...A.map(u=>u[k]))*.5;const aA=av('atk'),aD=av('def');
  for(const e of alive('e')){const M=MON[e.type];if(!M||!M.t)continue;const b=M.boss?1:0;const tb=(M.t-2)*.6;
-  const atk=Math.round(Math.max(e.atk,aD+6+tb+b*4)),def=Math.round(Math.max(e.def,b?aA-15+tb*.5:aA-12+tb*.5));const hp=Math.round(Math.max(e.mhp,(aA-def)*(b?10:2.6)));
+  const atk=Math.round(Math.max(e.atk,aD+8.6+tb+b*4.6)),def=Math.round(Math.max(e.def,b?aA-15+tb*.5:aA-12+tb*.5));const hp=Math.round(Math.max(e.mhp,(aA-def)*(b?10.8:2.8)));
   e.atk=atk;e.def=def;e.mhp=e.hp=hp;}}
 function startBattle(saved){scene='battle';phase='player';evFired=new Set();
  if(saved){turn=saved.turn;if(saved.mis){MIS.done=saved.mis.done;MIS.timeout=saved.mis.timeout;}fires=new Map(saved.fires);poops=new Map(saved.poops||[]);saved.objs.forEach((a,i)=>{if(OBJ[i])OBJ[i].alive=a;});
